@@ -1,0 +1,17 @@
+.store-container {
+  display: flex;
+  justify-content: center;
+  padding-left: 300px;
+  padding-right: 300px;
+  padding-top: 100px;
+  width: 99vw;
+  box-sizing: border-box;
+}
+
+.store-grid {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+

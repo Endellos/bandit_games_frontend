@@ -1,0 +1,14 @@
+stages:
+  - build
+
+build:
+  image: node:18
+  stage: build
+  script:
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - build/
+  only:
+    - main

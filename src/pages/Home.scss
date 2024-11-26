@@ -1,0 +1,46 @@
+@import "../styles/variables.scss";
+@import "../styles/global.scss";
+
+.home {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  height: calc(100vh - 100px);
+  width: 100vw;
+  padding: 50px;
+  margin-top: 40px;
+  margin-bottom: 50px;
+  overflow: hidden;
+  background-color: #2b2b2b;
+  color: #e0e0e0;
+}
+
+.home .landingPageBox {
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid rgb(33, 187, 15);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  background-color: #3b3b3b;
+  color: #e0e0e0;
+  grid-column: span 3;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+@media (min-width: 768px) {
+  .home {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 1fr;
+  }
+}
