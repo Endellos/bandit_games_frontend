@@ -8,5 +8,3 @@ export function TruckBox() {
         </div>
     );
 }
-
-export default TruckBox;
