@@ -2,7 +2,7 @@ import {Grid} from "@mui/material";
 import {GameCard} from "../components/GameCard";
 import games from "../model/Games.ts";
 import {Game} from "../model/Game.ts";
-import "./store.scss";
+import "./Store.scss";
 
 export const Store = () => {
     return (
