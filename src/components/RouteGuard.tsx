@@ -1,16 +1,30 @@
-import {ReactNode, useContext} from 'react'
-import SecurityContext from '../context/SecurityContext.ts'
+import {ReactNode, useContext} from 'react';
+import SecurityContext from '../context/SecurityContext.ts';
+import {Navigate} from "react-router-dom";
 
 export interface RouteGuardProps {
-    children: ReactNode
+    children: ReactNode;
+    allowedRoles?: string[];
 }
 
-export function RouteGuard({children}: RouteGuardProps) {
-    const {isAuthenticated, login} = useContext(SecurityContext)
-
-    if (isAuthenticated()) {
-        return children
-    } else { // fallback, the security context will already redirect to KC...
-        return <button onClick={login}>Login</button>
+export function RouteGuard({children, allowedRoles = []}: RouteGuardProps) {
+    const {isAuthenticated, loggedInUser} = useContext(SecurityContext);
+    console.log("Authenticated:", isAuthenticated());
+    console.log("User roles:", loggedInUser?.roles);
+    console.log("Allowed roles:", allowedRoles);
+    if (!isAuthenticated()) {
+        console.log("User not authenticated. Redirecting to /");
+        return <Navigate to="/" replace/>;
     }
+
+    // Role-based access check
+    const roles = loggedInUser?.roles || [];
+    const hasAccess = allowedRoles.length === 0 || roles.some(role => allowedRoles.includes(role));
+
+    if (!hasAccess) {
+        console.log("User lacks required roles. Redirecting to root.");
+        return <Navigate to="/" replace/>;
+    }
+
+    return <>{children}</>;
 }
