@@ -16,59 +16,82 @@ const keycloakConfig = {
 const keycloak: Keycloak = new Keycloak(keycloakConfig);
 
 export default function SecurityContextProvider({children}: IWithChildren) {
-    const [loggedInUser, setLoggedInUser] = useState<{ name: string; sellerId: string; roles: string[] } | undefined>(
+    const [loggedInUser, setLoggedInUser] = useState<{ name: string; userId: string; roles: string[] } | undefined>(
         undefined
     );
 
+    console.log("Logged In User:", loggedInUser);
+
+
     useEffect(() => {
-        let isInitialized = false;
+        keycloak.init({onLoad: 'check-sso'}).then((authenticated) => {
+            if (authenticated) {
+                const token = keycloak.token!;
+                storeToken(token);
+                addAccessTokenToAuthHeader(token);
 
-        if (!isInitialized) {
-            keycloak.init({onLoad: 'login-required'}).then((authenticated) => {
-                if (authenticated) {
-                    const token = keycloak.token!;
-                    storeToken(token);  // Store token in localStorage
-                    addAccessTokenToAuthHeader(token);  // Attach token to axios requests
+                const name = keycloak.tokenParsed?.given_name as string;
+                const userId = keycloak.tokenParsed?.sub as string;
+                const roles = keycloak.tokenParsed?.realm_access?.roles || [];
 
-                    const name = keycloak.tokenParsed?.given_name as string;
-                    const sellerId = keycloak.tokenParsed?.sub as string;  // Use 'sub' as the sellerId
+                setLoggedInUser({name, userId, roles});
 
-                    const roles = keycloak.tokenParsed?.realm_access?.roles || [];
-                    setLoggedInUser({name, sellerId, roles});
-
-                    // Handle token refresh
-                    keycloak.onTokenExpired = () => {
-                        keycloak.updateToken(30).then((refreshed) => {
+                // Handle token refresh
+                keycloak.onTokenExpired = () => {
+                    keycloak.updateToken(30)
+                        .then((refreshed) => {
                             if (refreshed) {
                                 const refreshedToken = keycloak.token!;
-                                storeToken(refreshedToken);  // Store new token
-                                addAccessTokenToAuthHeader(refreshedToken);  // Attach new token
+                                storeToken(refreshedToken);
+                                addAccessTokenToAuthHeader(refreshedToken);
                             } else {
                                 console.warn('Token not refreshed, user needs to re-login');
-                                keycloak.login();
+                                keycloak.login().catch(error => console.error("Keycloak re-login failed", error));
                             }
-                        }).catch(() => {
+                        })
+                        .catch(() => {
                             console.error('Failed to refresh token');
-                            keycloak.login();  // Optionally redirect to login
+                            keycloak.login().catch(error => console.error("Keycloak re-login failed", error));
                         });
-                    };
-                } else {
-                    keycloak.login();
-                }
-            }).catch((error) => {
-                console.error('Keycloak initialization failed', error);
-            });
-
-            isInitialized = true;
-        }
+                };
+            }
+        }).catch((error) => {
+            console.error('Keycloak initialization failed', error);
+        });
     }, []);
+
+    const logout = (callback?: () => void) => {
+        keycloak.logout().then(() => {
+            setLoggedInUser(undefined);
+            if (callback) {
+                callback();
+            }
+        }).catch(error => console.error("Keycloak logout failed", error));
+    };
+
+    const login = async () => {
+        try {
+            await keycloak.login();
+        } catch (error) {
+            console.error("Keycloak login failed", error);
+        }
+    };
+
+    const register = async () => {
+        try {
+            await keycloak.register();
+        } catch (error) {
+            console.error("Keycloak registration failed", error);
+        }
+    };
 
     return (
         <SecurityContext.Provider value={{
             isAuthenticated: () => !!loggedInUser,
             loggedInUser,
-            login: () => keycloak.login(),
-            logout: () => keycloak.logout()
+            login,
+            logout,
+            register,
         }}>
             {children}
         </SecurityContext.Provider>

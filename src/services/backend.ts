@@ -1,11 +1,17 @@
 import axios from "axios";
 import {Game} from "../model/Game.ts";
+import {addAccessTokenToAuthHeader, getToken} from "./auth.ts";
 
 
 const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL
 
+// Setup Axios defaults
+const token = getToken() || undefined;  // Convert null to undefined if no token exists
+addAccessTokenToAuthHeader(token); // Add the token to the default axios headers if it exists
+
+
 export async function fetchGameById(id: string): Promise<Game> {
-    try{
+    try {
         const response = await axios.get<Game>(`${BACKEND_CORE_URL}/games/${id}`);
         return response.data;
     } catch (error) {
