@@ -1,10 +1,24 @@
 import "./Home.scss";
-import {useContext} from "react";
+import {useContext, useEffect} from "react";
+import {useNavigate} from "react-router-dom";
 import SecurityContext from "../context/SecurityContext.ts";
 
 export const Home = () => {
-    const {login} = useContext(SecurityContext); // Access logout, login, register, and loggedInUser
+    const {login, loggedInUser} = useContext(SecurityContext); // Access the login function and user state
+    const navigate = useNavigate();
 
+    // Watch for `loggedInUser` updates and redirect to store page
+    useEffect(() => {
+        if (loggedInUser) {
+            console.log("User logged in, redirecting to /store");
+            navigate("/store");
+        }
+    }, [loggedInUser, navigate]); // Dependency array ensures this runs when `loggedInUser` changes
+
+    const handleLogin = () => {
+        console.log("Logging in...");
+        login(); // Perform login, the effect will handle redirection
+    };
 
     return (
         <div className="home">
@@ -13,7 +27,7 @@ export const Home = () => {
                 <p className="subtitle">Join the largest board game community and challenge your friends online.</p>
                 <button
                     className="playNowButton"
-                    onClick={() => login()} // Redirect to sign-up page
+                    onClick={handleLogin}
                 >
                     Play Now
                 </button>
