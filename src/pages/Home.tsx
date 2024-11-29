@@ -7,11 +7,24 @@ export const Home = () => {
     const {login, loggedInUser} = useContext(SecurityContext); // Access the login function and user state
     const navigate = useNavigate();
 
+    // Helper function to check if the user has a specific role
+    const hasRole = (role: string) => {
+        return loggedInUser?.roles.includes(role);
+    };
+
     // Watch for `loggedInUser` updates and redirect to store page
     useEffect(() => {
-        if (loggedInUser) {
-            console.log("User logged in, redirecting to /store");
+        console.log("User logged in:", loggedInUser);
+
+        if (hasRole("normal-player")) {
+            console.log("Redirecting to /store for normal player");
             navigate("/store");
+        } else if (hasRole("admin")) {
+            console.log("Redirecting to /admin-dashboard for admin");
+            navigate("/analytics");
+        } else {
+            console.log("User role is undefined or unsupported");
+            // Handle unsupported roles if needed
         }
     }, [loggedInUser, navigate]); // Dependency array ensures this runs when `loggedInUser` changes
 
