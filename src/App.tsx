@@ -11,6 +11,7 @@ import {Home} from "./pages/Home";
 import {SignIn} from "./pages/SignIn";
 import {Chatbot} from "./components/ChatBot.tsx";
 import GameDetail from "./pages/GameDetail";
+import GameAnalytics from "./pages/GameAnalytics.tsx"
 import {
     Button,
     Dialog,
@@ -179,6 +180,11 @@ function App() {
                             <Route
                                 path="/analytics"
                                 element={<RouteGuard allowedRoles={["admin"]}><Analytics/></RouteGuard>}
+                            />
+
+                            <Route
+                                path="/game-analytics"
+                                element={<RouteGuard allowedRoles={["admin", "normal-player"]}><GameAnalytics/></RouteGuard>}
                             />
                         </Route>
                     </Routes>

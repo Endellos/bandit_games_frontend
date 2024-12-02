@@ -45,7 +45,7 @@ export const Navbar = () => {
                                 onClick={() => navigate("/analytics")}
                                 style={{cursor: "pointer"}}
                             >
-                                Game Analytics
+                                Analytics
                             </button>
                         )}
                         <span className="nav-greeting">Hello, {loggedInUser.name}</span>
