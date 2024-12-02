@@ -5,7 +5,7 @@ import {BrowserRouter, Outlet, Route, Routes} from "react-router-dom";
 import {Navbar} from "./components/Navbar.tsx";
 import Footer from "./components/Footer.tsx";
 import {Store} from "./pages/Store";
-import {Analytics} from "./pages/Analytics";
+import Analytics from "./pages/Analytics";
 import {SignUp} from "./pages/SignUp";
 import {Home} from "./pages/Home";
 import {SignIn} from "./pages/SignIn";
