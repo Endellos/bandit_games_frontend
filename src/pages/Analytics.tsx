@@ -1,3 +1,10 @@
-export const Analytics = () => {
-    return <div>Game Analytics Page</div>;
+import {Analytics} from '../components/Analytics.tsx';
+
+const AnalyticsPage = () => {
+    return (
+        <Analytics/>
+    );
 };
+
+export default AnalyticsPage;
+
