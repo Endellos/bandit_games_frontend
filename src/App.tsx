@@ -5,13 +5,13 @@ import {BrowserRouter, Outlet, Route, Routes} from "react-router-dom";
 import {Navbar} from "./components/Navbar.tsx";
 import Footer from "./components/Footer.tsx";
 import {Store} from "./pages/Store";
-import Analytics from "./pages/Analytics";
+import StatisticsPage from "./pages/StatisticsPage.tsx";
 import {SignUp} from "./pages/SignUp";
 import {Home} from "./pages/Home";
 import {SignIn} from "./pages/SignIn";
 import {Chatbot} from "./components/ChatBot.tsx";
 import GameDetail from "./pages/GameDetail";
-import GameAnalytics from "./pages/GameAnalytics.tsx"
+import AnalyticsPage from "./pages/AnalyticsPage.tsx"
 import {
     Button,
     Dialog,
@@ -178,13 +178,13 @@ function App() {
                                 element={<RouteGuard allowedRoles={["normal-player"]}><GameDetail/></RouteGuard>}
                             />
                             <Route
-                                path="/analytics"
-                                element={<RouteGuard allowedRoles={["admin"]}><Analytics/></RouteGuard>}
+                                path="/statistics"
+                                element={<RouteGuard allowedRoles={["admin"]}><StatisticsPage/></RouteGuard>}
                             />
 
                             <Route
-                                path="/game-analytics"
-                                element={<RouteGuard allowedRoles={["admin", "normal-player"]}><GameAnalytics/></RouteGuard>}
+                                path="/analytics"
+                                element={<RouteGuard allowedRoles={["admin", "normal-player"]}><AnalyticsPage/></RouteGuard>}
                             />
                         </Route>
                     </Routes>

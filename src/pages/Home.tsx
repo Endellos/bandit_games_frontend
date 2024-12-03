@@ -21,7 +21,7 @@ export const Home = () => {
             navigate("/store");
         } else if (hasRole("admin")) {
             console.log("Redirecting to /admin-dashboard for admin");
-            navigate("/analytics");
+            navigate("/statistics");
         } else {
             console.log("User role is undefined or unsupported");
             // Handle unsupported roles if needed

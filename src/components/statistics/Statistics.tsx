@@ -1,8 +1,8 @@
 import {Box, Button} from '@mui/material';
 import StatisticsTable from "./StatisticsTable.tsx";
-import {downloadCSV} from "../utils/csvUtils.ts";
+import {downloadCSV} from "../../utils/csvUtils.ts";
 
-export const Analytics = () => {
+export const Statistics = () => {
     const data = [
         {
             playerId: 'player1',
@@ -16,6 +16,7 @@ export const Analytics = () => {
             numberOfMoves: 5000,
             duration: {minutes: 45, seconds: 30},
             age: 25,
+            country: 'Venezuela',
             gender: 'Male',
         },
         {
@@ -30,6 +31,7 @@ export const Analytics = () => {
             numberOfMoves: 4000,
             duration: {minutes: 30, seconds: 15},
             age: 28,
+            country: 'Belgium',
             gender: 'Female',
         },
         // Add more rows as necessary
@@ -62,8 +64,6 @@ export const Analytics = () => {
                     marginTop: '10%', // Use percentage to control vertical spacing from top
                 }}
             >
-                <Button variant="contained">Start Date</Button>
-                <Button variant="contained">End Date</Button>
                 <Button variant="contained">Game ID</Button>
                 <Button variant="contained">Player ID</Button>
                 <Button variant="contained">Age</Button>

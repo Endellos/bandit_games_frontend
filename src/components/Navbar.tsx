@@ -42,10 +42,10 @@ export const Navbar = () => {
                         {hasRole("admin") && (
                             <button
                                 className="nav-button"
-                                onClick={() => navigate("/analytics")}
+                                onClick={() => navigate("/statistics")}
                                 style={{cursor: "pointer"}}
                             >
-                                Analytics
+                                Statistics
                             </button>
                         )}
 
@@ -54,10 +54,10 @@ export const Navbar = () => {
                         {hasRole("admin") && (
                             <button
                                 className="nav-button"
-                                onClick={() => navigate("/game-analytics")}
+                                onClick={() => navigate("/analytics")}
                                 style={{cursor: "pointer"}}
                             >
-                                Game Analytics
+                                Analytics
                             </button>
                         )}
 

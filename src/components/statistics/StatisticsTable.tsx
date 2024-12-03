@@ -13,6 +13,7 @@ type StatisticsData = {
     numberOfMoves: number;
     duration: { minutes: number, seconds: number };
     age: number;
+    country: string;
     gender: string;
 };
 
@@ -46,6 +47,7 @@ const StatisticsTable: React.FC<GameTableProps> = ({data}) => {
                         <TableCell>Number of Moves</TableCell>
                         <TableCell>Duration</TableCell>
                         <TableCell>Age</TableCell>
+                        <TableCell>Country</TableCell>
                         <TableCell>Gender</TableCell>
                     </TableRow>
                 </TableHead>
@@ -63,6 +65,7 @@ const StatisticsTable: React.FC<GameTableProps> = ({data}) => {
                             <TableCell>{row.numberOfMoves}</TableCell>
                             <TableCell>{formatDuration(row.duration)}</TableCell>
                             <TableCell>{row.age}</TableCell>
+                            <TableCell>{row.country}</TableCell>
                             <TableCell>{row.gender}</TableCell>
                         </TableRow>
                     ))}
