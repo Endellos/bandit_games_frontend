@@ -3,7 +3,7 @@ import {useContext, useEffect} from "react";
 import {useNavigate} from "react-router-dom";
 import SecurityContext from "../context/SecurityContext.ts";
 
-export const Home = () => {
+const Home = () => {
     const {login, loggedInUser} = useContext(SecurityContext); // Access the login function and user state
     const navigate = useNavigate();
 
@@ -48,3 +48,5 @@ export const Home = () => {
         </div>
     );
 };
+
+export default Home;

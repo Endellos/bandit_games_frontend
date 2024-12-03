@@ -3,7 +3,7 @@ import {useParams} from "react-router-dom";
 import {CircularProgress, Typography} from "@mui/material";
 import axios from "axios";
 
-const GameDetailPage: React.FC = () => {
+const GameDetail: React.FC = () => {
     const {id} = useParams<{ id: string }>();
     const [details, setDetails] = useState<any>(null);
     const [loading, setLoading] = useState(true);
@@ -56,4 +56,4 @@ const GameDetailPage: React.FC = () => {
     );
 };
 
-export default GameDetailPage;
+export default GameDetail;
