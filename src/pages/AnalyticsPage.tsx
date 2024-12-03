@@ -1,4 +1,4 @@
-import {Analytics} from '../components/Analytics.tsx';
+import Analytics from '../components/Analytics.tsx';
 
 const AnalyticsPage = () => {
     return (

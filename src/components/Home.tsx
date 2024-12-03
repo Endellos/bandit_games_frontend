@@ -18,7 +18,7 @@ export const Home = () => {
 
         if (hasRole("normal-player")) {
             console.log("Redirecting to /store for normal player");
-            navigate("/store");
+            navigate("/profile");
         } else if (hasRole("admin")) {
             console.log("Redirecting to /admin-dashboard for admin");
             navigate("/analytics");
