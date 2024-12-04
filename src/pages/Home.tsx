@@ -2,6 +2,9 @@ import "./Home.scss";
 import {useContext, useEffect} from "react";
 import {useNavigate} from "react-router-dom";
 import SecurityContext from "../context/SecurityContext.ts";
+import battleshipImage from "../assets/battleship-image.jpeg";
+import secondBattleshipImage from "../assets/Battleships.jpeg";
+import bismarckImage from "../assets/Bismarck Ship.jpeg";
 
 export const Home = () => {
     const {login, loggedInUser} = useContext(SecurityContext); // Access the login function and user state
@@ -36,13 +39,30 @@ export const Home = () => {
     return (
         <div className="home">
             <div className="landingPageBox">
+                <div className="imageContainer">
+                    <img
+                        src={battleshipImage}
+                        alt="Battleship Game"
+                        className="battleshipImage"
+                    />
+                    <img
+                        src={bismarckImage}
+                        alt="Bismarck Ship"
+                        className="battleshipImage"
+                    />
+                    <img
+                        src={secondBattleshipImage}
+                        alt="Another Battleship Game"
+                        className="battleshipImage"
+                    />
+                </div>
                 <h1 className="title">Welcome to Bandit Online Games!</h1>
                 <p className="subtitle">Join the largest board game community and challenge your friends online.</p>
                 <button
                     className="playNowButton"
                     onClick={handleLogin}
                 >
-                    Play Now
+                    Play BattleShip Now!
                 </button>
             </div>
         </div>
