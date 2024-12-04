@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { CircularProgress, Typography } from "@mui/material";
+import React, {useEffect, useState} from "react";
+import {useParams} from "react-router-dom";
+import {CircularProgress, Typography} from "@mui/material";
 import axios from "axios";
 
 const GameDetail: React.FC = () => {
-    const { id } = useParams<{ id: string }>();
+    const {id} = useParams<{ id: string }>();
     const [details, setDetails] = useState<any>(null);
     const [loading, setLoading] = useState(true);
 
@@ -15,7 +15,7 @@ const GameDetail: React.FC = () => {
                 setDetails(response.data);
             } catch (error) {
                 console.error("Error fetching game details:", error);
-                setDetails({ error: "Failed to load game details." });
+                setDetails({error: "Failed to load game details."});
             } finally {
                 setLoading(false);
             }
@@ -25,7 +25,7 @@ const GameDetail: React.FC = () => {
     }, [id]);
 
     if (loading) {
-        return <CircularProgress />;
+        return <CircularProgress/>;
     }
 
     if (details?.error) {
@@ -33,12 +33,12 @@ const GameDetail: React.FC = () => {
     }
 
     return (
-        <div style={{ padding: "20px" }}>
+        <div style={{padding: "20px"}}>
             <Typography variant="h4">{details.name}</Typography>
             <img
                 src={details.image}
                 alt={details.name}
-                style={{ width: "100%", maxHeight: "400px", objectFit: "cover" }}
+                style={{width: "100%", maxHeight: "400px", objectFit: "cover"}}
             />
             <Typography variant="body1">
                 <strong>Description:</strong> {details.description}
