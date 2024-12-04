@@ -1,11 +1,13 @@
 import "./Home.scss";
 import {useContext, useEffect} from "react";
-import {useNavigate} from "react-router-dom";
+import {useLocation, useNavigate} from "react-router-dom";
 import SecurityContext from "../context/SecurityContext.ts";
 
 const Home = () => {
     const {login, loggedInUser} = useContext(SecurityContext); // Access the login function and user state
     const navigate = useNavigate();
+    const location = useLocation();
+
 
     // Helper function to check if the user has a specific role
     const hasRole = (role: string) => {
@@ -15,6 +17,9 @@ const Home = () => {
     // Watch for `loggedInUser` updates and redirect to store page
     useEffect(() => {
         console.log("User logged in:", loggedInUser);
+
+        // Prevent redirection if already on the home page
+        if (location.pathname === "/") return;
 
         if (hasRole("normal-player")) {
             console.log("Redirecting to /store for normal player");
@@ -26,7 +31,7 @@ const Home = () => {
             console.log("User role is undefined or unsupported");
             // Handle unsupported roles if needed
         }
-    }, [loggedInUser, navigate]); // Dependency array ensures this runs when `loggedInUser` changes
+    }, [loggedInUser, navigate, location.pathname]); // Dependency array ensures this runs when `loggedInUser` changes
 
     const handleLogin = () => {
         console.log("Logging in...");
