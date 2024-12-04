@@ -1,10 +1,10 @@
 import {Grid} from "@mui/material";
-import {GameCard} from "../components/GameCard";
+import {GameCard} from "./GameCard.tsx";
 import games from "../model/Games.ts";
 import {Game} from "../model/Game.ts";
 import "./Store.scss";
 
-export const Store = () => {
+const Store = () => {
     return (
         <div className="store-container">
             <Grid
@@ -28,3 +28,5 @@ export const Store = () => {
         </div>
     );
 };
+
+export default Store;
