@@ -1,4 +1,4 @@
-import {createContext} from 'react';
+import { createContext } from 'react';
 
 export interface ISecurityContext {
     isAuthenticated: () => boolean;
@@ -7,19 +7,15 @@ export interface ISecurityContext {
         userId: string;
         roles: string[];
     } | undefined;
-    login: () => Promise<void>;  // Update to handle async
+    login: () => Promise<void>;
     logout: (callback?: () => void) => void;
-    register: () => Promise<void>; // Add the register method
+    register: () => Promise<void>;
 }
 
-// Initialize the context with default values
 export default createContext<ISecurityContext>({
     isAuthenticated: () => false,
     loggedInUser: undefined,
-    login: async () => {
-    },
-    logout: () => {
-    },
-    register: async () => {
-    },  // Add the register method to the default context values
+    login: async () => { },
+    logout: () => { },
+    register: async () => { },
 });
