@@ -31,25 +31,25 @@ export const Navbar = () => {
                 {loggedInUser ? (
                     <>
                         {/* Show only if logged in */}
-                        {hasRole("normal-player") && (
+                        <button
+                            className="nav-button"
+                            onClick={() => navigate("/store")}
+                            style={{cursor: 'pointer'}}
+                        >
+                            Game Store
+                        </button>
+                        {/* Show only to admin users */}
+                        {hasRole("admin") && (
                             <button
                                 className="nav-button"
-                                onClick={() => navigate("/store")}
-                                style={{cursor: 'pointer'}}
+                                onClick={() => navigate("/statistics")}
+                                style={{cursor: "pointer"}}
                             >
-                                Game Store
+                                Statistics
                             </button>
                         )}
-                        {/* Show only to normal-player */}
-                        {hasRole("normal-player") && (
-                            <button
-                                className="nav-button"
-                                onClick={() => navigate("/profile")}
-                                style={{cursor: 'pointer'}}
-                            >
-                                My Profile
-                            </button>
-                        )}
+
+
                         {/* Show only to admin users */}
                         {hasRole("admin") && (
                             <button
@@ -57,33 +57,19 @@ export const Navbar = () => {
                                 onClick={() => navigate("/analytics")}
                                 style={{cursor: "pointer"}}
                             >
-                                Game Analytics
+                                Analytics
                             </button>
                         )}
-                        {/*<button*/}
-                        {/*    className="nav-button"*/}
-                        {/*    onClick={() => logout(() => navigate("/"))}  // Wrap the function call*/}
-                        {/*    style={{cursor: 'pointer'}}*/}
-                        {/*>*/}
-                        {/*    Logout*/}
-                        {/*</button>*/}
-                        {/*<span className="nav-greeting">Hello, {loggedInUser.name}</span>*/}
+
+                        <span className="nav-greeting">Hello, {loggedInUser.name}</span>
 
                         <button
                             className="nav-button"
-                            onClick={() => {
-                                logout(() => {
-                                    // Remove authToken from localStorage when logging out
-                                    localStorage.removeItem("authToken");
-                                    navigate("/");  // Redirect to home page after logging out
-                                });
-                            }}
+                            onClick={() => logout(() => navigate("/"))}  // Wrap the function call
                             style={{cursor: 'pointer'}}
                         >
                             Logout
                         </button>
-                        <span className="nav-greeting">Hello, {loggedInUser.name}</span>
-
                     </>
                 ) : (
                     <>
