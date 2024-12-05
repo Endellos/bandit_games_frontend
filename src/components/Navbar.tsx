@@ -60,9 +60,24 @@ export const Navbar = () => {
                                 Game Analytics
                             </button>
                         )}
+                        {/*<button*/}
+                        {/*    className="nav-button"*/}
+                        {/*    onClick={() => logout(() => navigate("/"))}  // Wrap the function call*/}
+                        {/*    style={{cursor: 'pointer'}}*/}
+                        {/*>*/}
+                        {/*    Logout*/}
+                        {/*</button>*/}
+                        {/*<span className="nav-greeting">Hello, {loggedInUser.name}</span>*/}
+
                         <button
                             className="nav-button"
-                            onClick={() => logout(() => navigate("/"))}  // Wrap the function call
+                            onClick={() => {
+                                logout(() => {
+                                    // Remove authToken from localStorage when logging out
+                                    localStorage.removeItem("authToken");
+                                    navigate("/");  // Redirect to home page after logging out
+                                });
+                            }}
                             style={{cursor: 'pointer'}}
                         >
                             Logout
