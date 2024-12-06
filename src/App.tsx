@@ -38,7 +38,7 @@ function App() {
                             <Route index element={<HomePage/>}/>
                             <Route
                                 path="/store"
-                                element={<RouteGuard allowedRoles={["normal-player"]}><StorePage/></RouteGuard>}
+                                element={<RouteGuard allowedRoles={["normal-player", "admin"]}><StorePage/></RouteGuard>}
                             />
                             <Route
                                 path="/store/:id"

@@ -64,13 +64,11 @@ const Statistics = () => {
                     marginTop: '10%', // Use percentage to control vertical spacing from top
                 }}
             >
-                <Button variant="contained">Start Date</Button>
-                <Button variant="contained">End Date</Button>
                 <Button variant="contained">Game ID</Button>
                 <Button variant="contained">Player ID</Button>
                 <Button variant="contained">Age</Button>
                 <Button variant="contained">Gender</Button>
-                <Button variant="contained">Location</Button>
+                <Button variant="contained">Country</Button>
 
                 <Button variant="contained" onClick={handleDownload}>
                     Download CSV
