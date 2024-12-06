@@ -41,13 +41,23 @@ export const Navbar = () => {
                             </button>
                         )}
                         {/* Show only to normal-player */}
-                        {hasRole("normal-player") && (
+                        {hasRole("normal-player") && !hasRole("admin") && (
                             <button
                                 className="nav-button"
                                 onClick={() => navigate("/profile")}
                                 style={{cursor: 'pointer'}}
                             >
                                 My Profile
+                            </button>
+                        )}
+                        {/* Show only to admin users */}
+                        {hasRole("admin") && (
+                            <button
+                                className="nav-button"
+                                onClick={() => navigate("/statistics")}
+                                style={{cursor: "pointer"}}
+                            >
+                                Game Statistics
                             </button>
                         )}
                         {/* Show only to admin users */}
