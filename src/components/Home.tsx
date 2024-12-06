@@ -21,19 +21,20 @@ const Home = () => {
     useEffect(() => {
         console.log("User logged in:", loggedInUser);
 
-        // Prevent redirection if already on the home page
-        if (location.pathname === "/") return;
+        if(loggedInUser && !localStorage.getItem("alreadyDirected")) {
 
+            localStorage.setItem("alreadyDirected", "yes");
 
-        if (hasRole("normal-player")) {
-            console.log("Redirecting to /store for normal player");
-            navigate("/profile");
-        } else if (hasRole("admin")) {
-            console.log("Redirecting to /admin-dashboard for admin");
-            navigate("/analytics");
-        } else {
-            console.log("User role is undefined or unsupported");
-            // Handle unsupported roles if needed
+            if (hasRole("normal-player")) {
+                console.log("Redirecting to /store for normal player");
+                navigate("/profile");
+            } else if (hasRole("admin")) {
+                console.log("Redirecting to /admin-dashboard for admin");
+                navigate("/analytics");
+            } else {
+                console.log("User role is undefined or unsupported");
+                // Handle unsupported roles if needed
+            }
         }
     }, [loggedInUser, navigate, location.pathname]); // Dependency array ensures this runs when `loggedInUser` changes
 
