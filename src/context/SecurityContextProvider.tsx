@@ -28,60 +28,51 @@ export default function SecurityContextProvider({ children }: IWithChildren) {
     console.log("Logged In User:", loggedInUser);
 
 
+
     useEffect(() => {
+        const initializeKeycloak = async () => {
+            try {
+                const authenticated = await keycloak.init({ onLoad: 'check-sso' });
 
+                if (authenticated) {
+                    const token = keycloak.token!;
+                    storeToken(token);
+                    addAccessTokenToAuthHeader(token);
 
-        keycloak.init({ onLoad: 'check-sso' }).then((authenticated) => {
-            if (authenticated) {
-                // if the user is authenticated, retrieve the token from Keycloak now
-                const token = keycloak.token!;
-                storeToken(token); // store the token in localStorage for future use
-                addAccessTokenToAuthHeader(token); // adding the token to the token to the Axios default headers for secure API requests
+                    const tokenParsed = keycloak.tokenParsed;
+                    console.log('Parsed JWT Token:', tokenParsed);
 
-                // extracting the user information from the token
-                const tokenParsed = keycloak.tokenParsed;
-                console.log('Parsed JWT Token:', tokenParsed);
+                    const name = tokenParsed?.given_name as string;
+                    const userId = tokenParsed?.sub as string;
+                    const roles = tokenParsed?.realm_access?.roles || [];
 
-                const name = tokenParsed?.given_name as string;
-                const userId = tokenParsed?.sub as string;
-                const roles = tokenParsed?.realm_access?.roles || [];
+                    setLoggedInUser({ name, userId, roles });
 
-                // setting the user information in the component state
-                setLoggedInUser({ name, userId, roles });
-
-                // registering the user with the backend using the extracted token information
-                registerUserWithBackend(tokenParsed).catch((error) => {
-                    console.error('Backend registration failed:', error);
-                });
-
-                keycloak.onTokenExpired = () => {
-                    keycloak.updateToken(30) // seconds after expiration
-                        .then((refreshed) => {
-                            if (refreshed) {
-                                const refreshedToken = keycloak.token!;
-                                storeToken(refreshedToken);
-                                addAccessTokenToAuthHeader(refreshedToken);
-                                console.log('Refreshed JWT Token:', keycloak.tokenParsed);
-                            } else {
-                                console.warn('Token not refreshed, user needs to re-login');
-                                keycloak.login().catch((error) => console.error("Keycloak re-login failed", error));
-                            }
-                        })
-                        .catch(() => {
-                            console.error('Failed to refresh token');
-                            keycloak.login().catch((error) => console.error("Keycloak re-login failed", error));
-                        });
-                };
+                    registerUserWithBackend(tokenParsed).catch((error) => {
+                        console.error('Backend registration failed:', error);
+                    });
+                }
+            } catch (error) {
+                console.error('Keycloak initialization failed', error);
             }
-        }).catch((error) => {
-            console.error('Keycloak initialization failed', error);
-        });
+        };
+
+        initializeKeycloak();
     }, []);
+
+
+
+
+
+
+
 
     const logout = (callback?: () => void) => {
         keycloak.logout().then(() => {
             setLoggedInUser(undefined);
             if (callback) {
+                localStorage.removeItem("alreadyDirected");
+                localStorage.removeItem("authToken");
                 callback();
             }
         }).catch((error) => console.error("Keycloak logout failed", error));
