@@ -2,7 +2,7 @@ import {Box, Button} from '@mui/material';
 import StatisticsTable from "./StatisticsTable.tsx";
 import {downloadCSV} from "../utils/csvUtils.ts";
 
-const Analytics = () => {
+const Statistics = () => {
     const data = [
         {
             playerId: 'player1',
@@ -81,4 +81,4 @@ const Analytics = () => {
     );
 };
 
-export default Analytics;
+export default Statistics;

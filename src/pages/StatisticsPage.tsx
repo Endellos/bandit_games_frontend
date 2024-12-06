@@ -1,10 +1,10 @@
-import Analytics from '../components/Analytics.tsx';
+import Statistics from '../components/Statistics.tsx';
 
-const AnalyticsPage = () => {
+const StatisticsPage = () => {
     return (
-        <Analytics/>
+        <Statistics/>
     );
 };
 
-export default AnalyticsPage;
+export default StatisticsPage;
 
