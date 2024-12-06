@@ -49,16 +49,19 @@ const Home = () => {
     );
 
     useEffect(() => {
-        console.log("User logged in:", loggedInUser);
 
-        if (hasRole("normal-player")) {
-            console.log("Redirecting to /profile for normal player");
-            navigate("/profile");
-        } else if (hasRole("admin")) {
-            console.log("Redirecting to /analytics for admin");
-            navigate("/");
-        } else {
-            console.log("User role is undefined or unsupported");
+        if(loggedInUser && !localStorage.getItem("alreadyRedirected")) {
+
+            localStorage.setItem("alreadyRedirected", "yes")
+            if (hasRole("normal-player")) {
+                console.log("Redirecting to /profile for normal player");
+                navigate("/profile");
+            } else if (hasRole("admin")) {
+                console.log("Redirecting to /analytics for admin");
+                navigate("/statistics");
+            } else {
+                console.log("User role is undefined or unsupported");
+            }
         }
     }, [loggedInUser, navigate, hasRole]);
 

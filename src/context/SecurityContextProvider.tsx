@@ -71,7 +71,7 @@ export default function SecurityContextProvider({ children }: IWithChildren) {
         keycloak.logout().then(() => {
             setLoggedInUser(undefined);
             if (callback) {
-                localStorage.removeItem("alreadyDirected");
+                localStorage.removeItem("alreadyRedirected");
                 localStorage.removeItem("authToken");
                 callback();
             }

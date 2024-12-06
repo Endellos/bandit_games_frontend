@@ -1,4 +1,4 @@
-import {Statistics} from '../components/statistics/Statistics.tsx';
+import Statistics from "../components/statistics/Statistics.tsx";
 
 const StatisticsPage = () => {
     return (
