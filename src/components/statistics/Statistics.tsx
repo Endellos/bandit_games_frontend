@@ -25,8 +25,14 @@ const Statistics = () => {
 
     const handleFilterChange = (filterType: string) => {
         setFilter(filterType);
-        setFilterValue('');
+        setFilterValue("");
     };
+
+    const handleHideFilterChange = () =>{
+
+        setFilter("");
+        setFilterValue("");
+    }
 
     const handleAgeChange = (event: Event, newValue: number | number[]) => {
         setAge(newValue as number);
@@ -135,16 +141,23 @@ const Statistics = () => {
                                     value={age}
                                     onChange={(e) => setAge(Number(e.target.value))}
                                     variant="outlined"
-                                    sx={{ width: 100, marginTop: 2, backgroundColor: 'white', borderColor: 'white' }}
+                                    sx={{ width: 100, marginTop: 2, backgroundColor: 'white', borderColor: 'white'}}
                                 />
                             </Box>
                         )}
                         {filter === 'gender' && (
-                            <FormControl variant="outlined" sx={{ width: 200, marginTop: 2 }}>
+                            <FormControl variant="outlined" sx={{ width: 200, marginTop: 2, display:"block"}}>
                                 <InputLabel
                                     sx={{
+                                        marginLeft: '25%',
                                         '&.Mui-focused': {
                                             color: 'white',
+                                        },
+                                        '&.MuiFormLabel-filled': {
+                                            color: 'white', // Keep the label white when the Select is filled
+                                        },
+                                        '&.MuiFormLabel-shrink': {
+                                            color: 'white', // Keep the label white when it shrinks
                                         },
                                     }}
                                 >
@@ -155,7 +168,7 @@ const Statistics = () => {
                                     onChange={(e) => setFilterValue(e.target.value)}
                                     label="Gender"
                                     sx={{
-                                        width: 100,
+                                        width: 200,
                                         marginTop: 2,
                                         backgroundColor: 'white',
                                         borderColor: 'white',
@@ -190,26 +203,31 @@ const Statistics = () => {
                                 fullWidth
                                 sx={{
                                     marginTop: 2,
+                                    backgroundColor:'white',
+                                    '& .MuiInputLabel-root.MuiFormLabel-filled': {
+                                        opacity: 0, // Hide label when input is filled
+                                    },
                                     '& .MuiInputLabel-root': {
-                                        color: 'white', // Label color
+                                        color: 'gray', // Label color
                                     },
                                     '& .MuiOutlinedInput-root': {
                                         '& fieldset': {
-                                            borderColor: 'white', // Border color
+                                            opacity: 0, // Completely hide label when focused
                                         },
                                         '&:hover fieldset': {
-                                            borderColor: 'white', // Hover border color
+                                            opacity: 0, // Completely hide label when focused
                                         },
                                         '&.Mui-focused fieldset': {
-                                            borderColor: 'white', // Focused border color
+                                            opacity: 0, // Completely hide label when focused
                                         },
                                     },
                                     '& .MuiInputLabel-root.Mui-focused': {
-                                        color: 'white', // Focused label color
+                                        opacity: 0, // Completely hide label when focused
                                     },
                                 }}
                             />
                         )}
+                        <Button variant="contained" sx={{ marginTop: 3 }} onClick={() => handleHideFilterChange()} >Stop filtering</Button>
                     </Box>
                 )}
 
@@ -217,6 +235,7 @@ const Statistics = () => {
             </Box>
         );
     }
+
 
 
 
@@ -270,16 +289,23 @@ const Statistics = () => {
                                 value={age}
                                 onChange={(e) => setAge(Number(e.target.value))}
                                 variant="outlined"
-                                sx={{ width: 100, marginTop: 2, backgroundColor: 'white', borderColor: 'white' }}
+                                sx={{ width: 100, marginTop: 2, backgroundColor: 'white', borderColor: 'white'}}
                             />
                         </Box>
                     )}
                     {filter === 'gender' && (
-                        <FormControl variant="outlined" sx={{ width: 200, marginTop: 2 }}>
+                        <FormControl variant="outlined" sx={{ width: 200, marginTop: 2, display:"block"}}>
                             <InputLabel
                                 sx={{
+                                    marginLeft: '25%',
                                     '&.Mui-focused': {
                                         color: 'white',
+                                    },
+                                    '&.MuiFormLabel-filled': {
+                                        color: 'white', // Keep the label white when the Select is filled
+                                    },
+                                    '&.MuiFormLabel-shrink': {
+                                        color: 'white', // Keep the label white when it shrinks
                                     },
                                 }}
                             >
@@ -290,7 +316,7 @@ const Statistics = () => {
                                 onChange={(e) => setFilterValue(e.target.value)}
                                 label="Gender"
                                 sx={{
-                                    width: 100,
+                                    width: 200,
                                     marginTop: 2,
                                     backgroundColor: 'white',
                                     borderColor: 'white',
@@ -325,26 +351,31 @@ const Statistics = () => {
                             fullWidth
                             sx={{
                                 marginTop: 2,
+                                backgroundColor:'white',
+                                '& .MuiInputLabel-root.MuiFormLabel-filled': {
+                                    opacity: 0, // Hide label when input is filled
+                                },
                                 '& .MuiInputLabel-root': {
-                                    color: 'white', // Label color
+                                    color: 'gray', // Label color
                                 },
                                 '& .MuiOutlinedInput-root': {
                                     '& fieldset': {
-                                        borderColor: 'white', // Border color
+                                        opacity: 0, // Completely hide label when focused
                                     },
                                     '&:hover fieldset': {
-                                        borderColor: 'white', // Hover border color
+                                        opacity: 0, // Completely hide label when focused
                                     },
                                     '&.Mui-focused fieldset': {
-                                        borderColor: 'white', // Focused border color
+                                        opacity: 0, // Completely hide label when focused
                                     },
                                 },
                                 '& .MuiInputLabel-root.Mui-focused': {
-                                    color: 'white', // Focused label color
+                                    opacity: 0, // Completely hide label when focused
                                 },
                             }}
                         />
                     )}
+                    <Button variant="contained" sx={{ marginTop: 3 }} onClick={() => handleHideFilterChange()} >Stop filtering</Button>
                 </Box>
             )}
 
@@ -354,3 +385,15 @@ const Statistics = () => {
 };
 
 export default Statistics;
+
+
+
+
+
+
+
+
+
+
+
+
