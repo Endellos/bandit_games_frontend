@@ -109,7 +109,7 @@ const Statistics = () => {
                         justifyContent: 'center',
                         gap: 2,
                         flexWrap: 'wrap',
-                        marginTop: '10%', // Use percentage to control vertical spacing from top
+                        marginTop: '10%',
                     }}
                 >
                     <Button variant="contained" onClick={() => handleFilterChange('gameName')}>Game Name</Button>
@@ -146,18 +146,18 @@ const Statistics = () => {
                             </Box>
                         )}
                         {filter === 'gender' && (
-                            <FormControl variant="outlined" sx={{ width: 200, marginTop: 2, display:"block"}}>
+                            <FormControl variant="outlined" sx={{ width: 150, marginTop: 2, display:"block", marginLeft: '15%'}}>
                                 <InputLabel
                                     sx={{
-                                        marginLeft: '25%',
+                                        marginLeft: '35%',
                                         '&.Mui-focused': {
                                             color: 'white',
                                         },
                                         '&.MuiFormLabel-filled': {
-                                            color: 'white', // Keep the label white when the Select is filled
+                                            color: 'white',
                                         },
                                         '&.MuiFormLabel-shrink': {
-                                            color: 'white', // Keep the label white when it shrinks
+                                            color: 'white',
                                         },
                                     }}
                                 >
@@ -203,37 +203,46 @@ const Statistics = () => {
                                 fullWidth
                                 sx={{
                                     marginTop: 2,
-                                    backgroundColor:'white',
-                                    '& .MuiInputLabel-root.MuiFormLabel-filled': {
-                                        opacity: 0, // Hide label when input is filled
-                                    },
+                                    backgroundColor: 'white',
                                     '& .MuiInputLabel-root': {
-                                        color: 'gray', // Label color
+                                        color: 'gray',
+                                        textAlign: 'center',
+                                        top:'35%',
+                                        left: '50%',
+                                        transform: 'translateX(-50%)',
+                                    },
+                                    '& .MuiInputLabel-root.Mui-focused': {
+                                        opacity: 0,
+                                    },
+                                    '& .MuiInputLabel-root.MuiFormLabel-filled': {
+                                        opacity: 0,
                                     },
                                     '& .MuiOutlinedInput-root': {
                                         '& fieldset': {
-                                            opacity: 0, // Completely hide label when focused
+                                            opacity: 0,
                                         },
                                         '&:hover fieldset': {
-                                            opacity: 0, // Completely hide label when focused
+                                            opacity: 0,
                                         },
                                         '&.Mui-focused fieldset': {
-                                            opacity: 0, // Completely hide label when focused
+                                            opacity: 0,
                                         },
                                     },
-                                    '& .MuiInputLabel-root.Mui-focused': {
-                                        opacity: 0, // Completely hide label when focused
+                                    '& .MuiInputBase-input': {
+                                        textAlign: 'center',
+                                        color: 'black',
                                     },
                                 }}
                             />
                         )}
-                        <Button variant="contained" sx={{ marginTop: 3 }} onClick={() => handleHideFilterChange()} >Stop filtering</Button>
+                        <Button variant="contained" sx={{ marginTop: 3 }} >Apply filter</Button>
+                        <Button variant="contained" sx={{ marginTop: 3, marginLeft:2 }} onClick={() => handleHideFilterChange()} >Hide Filter</Button>
                     </Box>
                 )}
 
                 <StatisticsTable data={mockData} />
             </Box>
-        );
+        )
     }
 
 
@@ -257,7 +266,7 @@ const Statistics = () => {
                     justifyContent: 'center',
                     gap: 2,
                     flexWrap: 'wrap',
-                    marginTop: '10%', // Use percentage to control vertical spacing from top
+                    marginTop: '10%',
                 }}
             >
                 <Button variant="contained" onClick={() => handleFilterChange('gameName')}>Game Name</Button>
@@ -289,23 +298,26 @@ const Statistics = () => {
                                 value={age}
                                 onChange={(e) => setAge(Number(e.target.value))}
                                 variant="outlined"
-                                sx={{ width: 100, marginTop: 2, backgroundColor: 'white', borderColor: 'white'}}
+                                sx={{ width: 100,
+                                    marginTop: 2,
+                                    backgroundColor: 'white',
+                                    borderColor: 'white'}}
                             />
                         </Box>
                     )}
                     {filter === 'gender' && (
-                        <FormControl variant="outlined" sx={{ width: 200, marginTop: 2, display:"block"}}>
+                        <FormControl variant="outlined" sx={{ width: 150, marginTop: 2, display:"block", marginLeft: '15%'}}>
                             <InputLabel
                                 sx={{
-                                    marginLeft: '25%',
+                                    marginLeft: '35%',
                                     '&.Mui-focused': {
                                         color: 'white',
                                     },
                                     '&.MuiFormLabel-filled': {
-                                        color: 'white', // Keep the label white when the Select is filled
+                                        color: 'white',
                                     },
                                     '&.MuiFormLabel-shrink': {
-                                        color: 'white', // Keep the label white when it shrinks
+                                        color: 'white',
                                     },
                                 }}
                             >
@@ -351,49 +363,46 @@ const Statistics = () => {
                             fullWidth
                             sx={{
                                 marginTop: 2,
-                                backgroundColor:'white',
-                                '& .MuiInputLabel-root.MuiFormLabel-filled': {
-                                    opacity: 0, // Hide label when input is filled
-                                },
+                                backgroundColor: 'white',
                                 '& .MuiInputLabel-root': {
-                                    color: 'gray', // Label color
+                                    color: 'gray',
+                                    textAlign: 'center',
+                                    top:'35%',
+                                    left: '50%',
+                                    transform: 'translateX(-50%)',
+                                },
+                                '& .MuiInputLabel-root.Mui-focused': {
+                                    opacity: 0,
+                                },
+                                '& .MuiInputLabel-root.MuiFormLabel-filled': {
+                                    opacity: 0,
                                 },
                                 '& .MuiOutlinedInput-root': {
                                     '& fieldset': {
-                                        opacity: 0, // Completely hide label when focused
+                                        opacity: 0,
                                     },
                                     '&:hover fieldset': {
-                                        opacity: 0, // Completely hide label when focused
+                                        opacity: 0,
                                     },
                                     '&.Mui-focused fieldset': {
-                                        opacity: 0, // Completely hide label when focused
+                                        opacity: 0,
                                     },
                                 },
-                                '& .MuiInputLabel-root.Mui-focused': {
-                                    opacity: 0, // Completely hide label when focused
+                                '& .MuiInputBase-input': {
+                                    textAlign: 'center',
+                                    color: 'black',
                                 },
                             }}
                         />
                     )}
-                    <Button variant="contained" sx={{ marginTop: 3 }} onClick={() => handleHideFilterChange()} >Stop filtering</Button>
+                    <Button variant="contained" sx={{ marginTop: 3 }} >Apply filter</Button>
+                    <Button variant="contained" sx={{ marginTop: 3, marginLeft:2 }} onClick={() => handleHideFilterChange()} >Hide Filter</Button>
                 </Box>
             )}
 
             <StatisticsTable data={data} />
         </Box>
-    );
+    )
 };
 
 export default Statistics;
-
-
-
-
-
-
-
-
-
-
-
-
