@@ -1,18 +1,6 @@
 // utils/csvUtils.ts
-interface GameData {
-    playerId: string;
-    gameId: string;
-    totalGamesPlayed: number;
-    wins: number;
-    loses: number;
-    winLoseRatio: number;
-    totalTimePlayed: { hours: number, minutes: number };
-    highestScore: number;
-    numberOfMoves: number;
-    duration: { minutes: number, seconds: number };
-    age: number;
-    gender: string;
-}
+import {PlayerGameStatistic} from "../model/PlayerGameStatistic.ts";
+
 
 // This is to format nested objects like totalTimePlayed and duration
 const formatTimeObject = (timeObject: { hours?: number; minutes: number; seconds?: number }) => {
@@ -23,7 +11,7 @@ const formatTimeObject = (timeObject: { hours?: number; minutes: number; seconds
     return timeParts.join(' ');
 };
 
-export const downloadCSV = (data: GameData[], filename: string) => {
+export const downloadCSV = (data: PlayerGameStatistic[], filename: string) => {
 
     // This is to extract the headers
     const headers = Object.keys(data[0]);
@@ -34,7 +22,7 @@ export const downloadCSV = (data: GameData[], filename: string) => {
         ...data.map((row) => {
             return headers
                 .map((fieldName) => {
-                    const value = row[fieldName as keyof GameData]; // Access the value in a type-safe way
+                    const value = row[fieldName as keyof PlayerGameStatistic]; // Access the value in a type-safe way
 
                     // This is to handle null or undefined values
                     if (value === null || value === undefined) {
