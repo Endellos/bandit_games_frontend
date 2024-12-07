@@ -3,7 +3,7 @@ import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper
 import { PlayerGameStatistic } from "../../model/PlayerGameStatistic.ts";
 
 interface StatisticsTableProps {
-    data: PlayerGameStatistic[];
+    data: PlayerGameStatistic[] | undefined;
 }
 
 const StatisticsTable: React.FC<StatisticsTableProps> = ({ data }) => {
