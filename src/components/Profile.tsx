@@ -62,23 +62,24 @@ export const Profile = () => {
                 .then((response) => {
                     const user = response.data;
 
-                    // Check if any of the required fields are null or empty
+                    // Ensure safe access for null values
                     const isIncomplete =
-                        !user.birthDate || !user.gender || !user.country;
+                        !user.birthDate ||
+                        !user.gender ||
+                        !user.country;
 
                     setIsProfileComplete(!isIncomplete);
-                    // Show the form only if the profile is incomplete
-                    setIsFormOpen(isIncomplete);// True if all fields are filled
+
                     setFormData({
                         firstName: user.firstName || "",
                         lastName: user.lastName || "",
-                        birthday: user.birthDate || "",
-                        gender: user.gender || "",
-                        location: user.country || "",
+                        birthday: user.birthDate || "", // Handle null safely
+                        gender: user.gender || "", // Handle null safely
+                        location: user.country || "", // Handle null safely
                     });
 
+                    setIsFormOpen(isIncomplete); // True if the profile is incomplete
                     console.log("Fetched user data:", user); // Debug log
-
                 })
                 .catch((error) => {
                     console.error("Error fetching user profile:", error);

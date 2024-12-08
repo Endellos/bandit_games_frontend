@@ -10,7 +10,6 @@ const KEYCLOAK_URL: string = import.meta.env.VITE_KC_URL
 const token = getToken() || undefined;  // Convert null to undefined if no token exists
 addAccessTokenToAuthHeader(token); // Add the token to the default axios headers if it exists
 
-
 export async function fetchGameById(id: string): Promise<Game> {
     try {
         const response = await axios.get<Game>(`${BACKEND_CORE_URL}/games/${id}`);

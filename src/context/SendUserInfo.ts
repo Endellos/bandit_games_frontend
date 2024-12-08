@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { getToken } from '../services/auth.ts';
+import {getToken} from '../services/auth.ts';
 
 interface UserRegistrationData {
     userId: string;
@@ -9,10 +9,36 @@ interface UserRegistrationData {
     lastName: string;
 }
 
-// this function is made to extract user info and register in the backend
+// Function to check if the user already exists in the backend
+async function checkIfUserExists(userId: string, accessToken: string): Promise<boolean> {
+    try {
+        const response = await axios.get(`http://localhost:8090/api/user/${userId}`, {
+            headers: {
+                Authorization: `Bearer ${accessToken}`,
+            },
+        });
+
+        console.log('User exists in backend:', response.data);
+        return true; // User exists
+    } catch (error) {
+        if (axios.isAxiosError(error) && error.response?.status === 404) {
+            console.log('User does not exist in backend.');
+            return false; // User does not exist
+        }
+
+        console.error('Error checking if user exists:', error);
+        throw error; // Re-throw for unexpected errors
+    }
+}
+
+// Modify the registration function to handle more scenarios
 export async function registerUserWithBackend(tokenParsed: any) {
     try {
-        // here extracting the user information from the parsed token
+        const accessToken = getToken();
+        if (!accessToken) {
+            throw new Error('Access token is missing. User is not authenticated.');
+        }
+
         const userData: UserRegistrationData = {
             userId: tokenParsed.sub,
             username: tokenParsed.preferred_username || 'unknown',
@@ -21,21 +47,30 @@ export async function registerUserWithBackend(tokenParsed: any) {
             lastName: tokenParsed.family_name || 'Unknown',
         };
 
-        const accessToken = getToken();
-        if (!accessToken) {
-            throw new Error('Access token is missing. User is not authenticated.');
+        // Add a flag or state to track user registration status
+        const userExists = await checkIfUserExists(userData.userId, accessToken)
+            .catch(error => {
+                // Handle network errors or unexpected issues
+                console.error('Error checking user existence:', error);
+                return false; // Assume user needs registration
+            });
+
+        if (!userExists) {
+            const response = await axios.post('http://localhost:8090/api/user/signup', userData, {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${accessToken}`,
+                },
+            });
+
+            // Store registration status in local storage or state management
+            localStorage.setItem(`user_${userData.userId}_registered`, 'true');
+
+            console.log('User registration successful:', response.data);
+            return response.data;
         }
 
-
-        const response = await axios.post('http://localhost:8090/api/user/signup', userData, {
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${accessToken}`,
-            },
-        });
-
-        console.log('User registration successful:', response.data);
-        return response.data;
+        return null;
     } catch (error) {
         console.error('Failed to register user with backend:', error);
         throw error;
