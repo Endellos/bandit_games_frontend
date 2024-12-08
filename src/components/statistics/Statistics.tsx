@@ -1,4 +1,4 @@
-import { Box, Button, CircularProgress, Typography, TextField, Select, MenuItem, InputLabel, FormControl, Slider } from '@mui/material';
+import { Box, Button, Typography, TextField, Select, MenuItem, InputLabel, FormControl, Slider } from '@mui/material';
 import {useState, useEffect} from 'react';
 import { useQuery } from '@tanstack/react-query';
 import StatisticsTable from "./StatisticsTable.tsx";
@@ -11,6 +11,7 @@ import {getStatisticsByAge} from "../../services/getStatisticsByAge.ts";
 import {getStatisticsByGender} from "../../services/getStatisticsByGender.ts";
 import {PlayerGameStatistic} from "../../model/PlayerGameStatistic.ts";
 import {getStatisticsByCountry} from "../../services/getStatisticsByCountry.ts";
+import StatisticsLoadingData from "./StatisticsLoadingData.tsx";
 
 const Statistics = () => {
     const [filter, setFilter] = useState("");
@@ -103,66 +104,21 @@ const Statistics = () => {
     if(statisticsByGameNameLoading ){
 
         return (
-            <Box
-                sx={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    height: '100vh',
-                    padding: 2,
-                    width: '100vw'
-                }}
-            >
-                <CircularProgress size={50} sx={{ marginBottom: 2 }} />
-                <Typography variant="h6" color="white">
-                    Loading statistics by game name, please wait...
-                </Typography>
-            </Box>
+            <StatisticsLoadingData message={" by game name"}></StatisticsLoadingData>
         );
     }
 
     if(statisticsByPlayerNameLoading){
 
         return (
-            <Box
-                sx={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    height: '100vh',
-                    padding: 2,
-                    width: '100vw'
-                }}
-            >
-                <CircularProgress size={50} sx={{ marginBottom: 2 }} />
-                <Typography variant="h6" color="white">
-                    Loading statistics by player name, please wait...
-                </Typography>
-            </Box>
+            <StatisticsLoadingData message={" by player name"}></StatisticsLoadingData>
         );
     }
 
     if(statisticsByAgeLoading){
 
         return (
-            <Box
-                sx={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    height: '100vh',
-                    padding: 2,
-                    width: '100vw'
-                }}
-            >
-                <CircularProgress size={50} sx={{ marginBottom: 2 }} />
-                <Typography variant="h6" color="white">
-                    Loading statistics by age, please wait...
-                </Typography>
-            </Box>
+            <StatisticsLoadingData message={" by age"}></StatisticsLoadingData>
         );
     }
 
@@ -170,44 +126,14 @@ const Statistics = () => {
     if(statisticsByGenderLoading){
 
         return (
-            <Box
-                sx={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    height: '100vh',
-                    padding: 2,
-                    width: '100vw'
-                }}
-            >
-                <CircularProgress size={50} sx={{ marginBottom: 2 }} />
-                <Typography variant="h6" color="white">
-                    Loading statistics by gender, please wait...
-                </Typography>
-            </Box>
+            <StatisticsLoadingData message={" by gender"}></StatisticsLoadingData>
         );
     }
 
     if(statisticsByCountryLoading){
 
         return (
-            <Box
-                sx={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    height: '100vh',
-                    padding: 2,
-                    width: '100vw'
-                }}
-            >
-                <CircularProgress size={50} sx={{ marginBottom: 2 }} />
-                <Typography variant="h6" color="white">
-                    Loading statistics by country, please wait...
-                </Typography>
-            </Box>
+            <StatisticsLoadingData message={" by country"}></StatisticsLoadingData>
         );
     }
 
@@ -273,22 +199,7 @@ const Statistics = () => {
 
     if (isLoading) {
         return (
-            <Box
-                sx={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    height: '100vh',
-                    padding: 2,
-                    width: '100vw'
-                }}
-            >
-                <CircularProgress size={50} sx={{ marginBottom: 2 }} /> {/* Circular spinner */}
-                <Typography variant="h6" color="white">
-                    Loading statistics, please wait...
-                </Typography>
-            </Box>
+            <StatisticsLoadingData message={""}></StatisticsLoadingData>
         );
     }
 
