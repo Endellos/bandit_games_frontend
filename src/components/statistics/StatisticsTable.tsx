@@ -28,7 +28,7 @@ const StatisticsTable: React.FC<StatisticsTableProps> = ({ data }) => {
                     </TableRow>
                 </TableHead>
                 <TableBody>
-                    {data.map((row, index) => (
+                    {data?.map((row, index) => (
                         <TableRow key={index}>
                             <TableCell>{row.playerName}</TableCell>
                             <TableCell>{row.gameName}</TableCell>

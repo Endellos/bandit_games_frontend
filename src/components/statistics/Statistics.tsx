@@ -1,25 +1,91 @@
 import { Box, Button, CircularProgress, Typography, TextField, Select, MenuItem, InputLabel, FormControl, Slider } from '@mui/material';
-import { useState } from 'react';
+import {useState, useEffect} from 'react';
 import { useQuery } from '@tanstack/react-query';
 import StatisticsTable from "./StatisticsTable.tsx";
 import { downloadCSV } from "../../utils/csvUtils.ts";
 import { getAllStatistics } from "../../services/getAllStatistics.ts";
 import { Gender } from "../../model/Gender.ts";
+import {getStatisticsByGameName} from "../../services/getStatisticsByGameName.ts";
 
 const Statistics = () => {
     const [filter, setFilter] = useState("");
     const [filterValue, setFilterValue] = useState("");
     const [age, setAge] = useState<number>(15);
-
+    const [filterByGameName, setFilterByGameName] = useState(false);
 
     const { isError, isLoading, data } = useQuery({
         queryKey: ['statistics'],
         queryFn: getAllStatistics,
     });
 
+    let statisticsToShow = data;
     const handleDownload = () => {
         if (data) {
             downloadCSV(data, 'analytics-data.csv');
+        }
+    };
+
+    const { isLoading: statisticsByGameNameLoading, data: statisticsByGameName, isFetched} = useQuery({
+        queryKey: ['statistics-game-name'],
+        queryFn: () => getStatisticsByGameName(filterValue),
+        enabled: filterByGameName,
+    });
+
+
+
+    useEffect(() => {
+        if (isFetched) {
+            setFilterByGameName(false);
+        }
+    }, [filterByGameName]);
+
+
+    if(statisticsByGameNameLoading){
+
+        return (
+            <Box
+                sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    height: '100vh',
+                    padding: 2,
+                    width: '100vw'
+                }}
+            >
+                <CircularProgress size={50} sx={{ marginBottom: 2 }} /> {/* Circular spinner */}
+                <Typography variant="h6" color="white">
+                    Loading statistics, please wait...
+                </Typography>
+            </Box>
+        );
+    }
+
+    if(statisticsByGameName){
+        statisticsToShow = statisticsByGameName;
+    }
+
+
+    const handleApplyFilter = () => {
+        switch (filter) {
+            case 'gameName':
+                setFilterByGameName(true);
+                break;
+            case 'playerName':
+                console.log(2);
+                break;
+            case 'age':
+                console.log(3);
+                break;
+            case 'gender':
+                console.log(4);
+                break;
+            case 'country':
+                console.log(5);
+                break;
+            default:
+                console.log("impossible filter");
         }
     };
 
@@ -34,7 +100,7 @@ const Statistics = () => {
         setFilterValue("");
     }
 
-    const handleAgeChange = (event: Event, newValue: number | number[]) => {
+    const handleAgeChange = (_event: Event, newValue: number | number[]) => {
         setAge(newValue as number);
     };
 
@@ -46,7 +112,7 @@ const Statistics = () => {
                     flexDirection: 'column',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    height: '100vh', // Make the loading state occupy the full height of the viewport
+                    height: '100vh',
                     padding: 2,
                     width: '100vw'
                 }}
@@ -235,7 +301,7 @@ const Statistics = () => {
                                 }}
                             />
                         )}
-                        <Button variant="contained" sx={{ marginTop: 3 }} >Apply filter</Button>
+                        <Button variant="contained" sx={{ marginTop: 3 }} onClick={() => handleApplyFilter()} >Apply filter</Button>
                         <Button variant="contained" sx={{ marginTop: 3, marginLeft:2 }} onClick={() => handleHideFilterChange()} >Hide Filter</Button>
                     </Box>
                 )}
@@ -395,12 +461,12 @@ const Statistics = () => {
                             }}
                         />
                     )}
-                    <Button variant="contained" sx={{ marginTop: 3 }} >Apply filter</Button>
+                    <Button variant="contained" sx={{ marginTop: 3 }} onClick={() => handleApplyFilter()} >Apply filter</Button>
                     <Button variant="contained" sx={{ marginTop: 3, marginLeft:2 }} onClick={() => handleHideFilterChange()} >Hide Filter</Button>
                 </Box>
             )}
 
-            <StatisticsTable data={data} />
+            <StatisticsTable data={statisticsToShow} />
         </Box>
     )
 };
