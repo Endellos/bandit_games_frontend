@@ -12,7 +12,6 @@ import ProfilePage from "./pages/ProfilePage.tsx";
 import HomePage from "./pages/HomePage.tsx";
 import StorePage from "./pages/StorePage.tsx";
 import AnalyticsPage from "./pages/AnalyticsPage.tsx";
-import {useEffect} from "react";
 
 const queryClient = new QueryClient();
 

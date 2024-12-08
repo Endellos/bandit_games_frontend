@@ -6,41 +6,71 @@ import { downloadCSV } from "../../utils/csvUtils.ts";
 import { getAllStatistics } from "../../services/getAllStatistics.ts";
 import { Gender } from "../../model/Gender.ts";
 import {getStatisticsByGameName} from "../../services/getStatisticsByGameName.ts";
+import {getStatisticsByPlayerName} from "../../services/getStatisticsByPlayerName.ts";
+import {getStatisticsByAge} from "../../services/getStatisticsByAge.ts";
+import {PlayerGameStatistic} from "../../model/PlayerGameStatistic.ts";
 
 const Statistics = () => {
     const [filter, setFilter] = useState("");
     const [filterValue, setFilterValue] = useState("");
     const [age, setAge] = useState<number>(15);
+    const [statisticsToShow, setStatisticsToShow] = useState<PlayerGameStatistic[] | undefined>(undefined);
     const [filterByGameName, setFilterByGameName] = useState(false);
+    const [filterByPlayerName, setFilterByPlayerName] = useState(false);
+    const [filterByAge, setFilterByAge] = useState(false);
 
-    const { isError, isLoading, data } = useQuery({
+    const { isError, isLoading, isSuccess, data } = useQuery({
         queryKey: ['statistics'],
         queryFn: getAllStatistics,
+        enabled: filter === "",
     });
 
-    let statisticsToShow = data;
     const handleDownload = () => {
         if (data) {
             downloadCSV(data, 'analytics-data.csv');
         }
     };
 
-    const { isLoading: statisticsByGameNameLoading, data: statisticsByGameName, isFetched} = useQuery({
+    const { isLoading: statisticsByGameNameLoading, data: statisticsByGameName, isFetched: statisticsByGameNameFetched} = useQuery({
         queryKey: ['statistics-game-name'],
         queryFn: () => getStatisticsByGameName(filterValue),
         enabled: filterByGameName,
     });
 
+    const { isLoading: statisticsByPlayerNameLoading, data: statisticsByPlayerName, isFetched: statisticsByPlayerNameFetched} = useQuery({
+        queryKey: ['statistics-player-name'],
+        queryFn: () => getStatisticsByPlayerName(filterValue),
+        enabled: filterByPlayerName,
+    });
+
+    const { isLoading: statisticsByAgeLoading, data: statisticsByAge, isFetched: statisticsByAgeFetched} = useQuery({
+        queryKey: ['statistics-age'],
+        queryFn: () => getStatisticsByAge(age),
+        enabled: filterByAge
+    });
 
 
     useEffect(() => {
-        if (isFetched) {
+        if (statisticsByGameNameFetched) {
             setFilterByGameName(false);
         }
-    }, [filterByGameName]);
+    }, [statisticsByGameNameFetched, filterByGameName]);
+
+    useEffect(() => {
+        if (statisticsByPlayerNameFetched) {
+            setFilterByPlayerName(false);
+        }
+    }, [statisticsByPlayerNameFetched, filterByPlayerName]);
+
+    useEffect(() => {
+        if (statisticsByAgeFetched) {
+            setFilterByAge(false);
+        }
+    }, [statisticsByAgeFetched, filterByAge]);
 
 
-    if(statisticsByGameNameLoading){
+
+    if(statisticsByGameNameLoading ){
 
         return (
             <Box
@@ -54,16 +84,68 @@ const Statistics = () => {
                     width: '100vw'
                 }}
             >
-                <CircularProgress size={50} sx={{ marginBottom: 2 }} /> {/* Circular spinner */}
+                <CircularProgress size={50} sx={{ marginBottom: 2 }} />
                 <Typography variant="h6" color="white">
-                    Loading statistics, please wait...
+                    Loading statistics by game name, please wait...
+                </Typography>
+            </Box>
+        );
+    }
+
+    if(statisticsByPlayerNameLoading){
+
+        return (
+            <Box
+                sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    height: '100vh',
+                    padding: 2,
+                    width: '100vw'
+                }}
+            >
+                <CircularProgress size={50} sx={{ marginBottom: 2 }} />
+                <Typography variant="h6" color="white">
+                    Loading statistics by player name, please wait...
+                </Typography>
+            </Box>
+        );
+    }
+
+    if(statisticsByAgeLoading){
+
+        return (
+            <Box
+                sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    height: '100vh',
+                    padding: 2,
+                    width: '100vw'
+                }}
+            >
+                <CircularProgress size={50} sx={{ marginBottom: 2 }} />
+                <Typography variant="h6" color="white">
+                    Loading statistics by age, please wait...
                 </Typography>
             </Box>
         );
     }
 
     if(statisticsByGameName){
-        statisticsToShow = statisticsByGameName;
+        setStatisticsToShow(statisticsByGameName);
+    }
+
+    if(statisticsByPlayerName){
+        setStatisticsToShow(statisticsByPlayerName);
+    }
+
+    if(statisticsByAge){
+        setStatisticsToShow(statisticsByAge);
     }
 
 
@@ -73,10 +155,10 @@ const Statistics = () => {
                 setFilterByGameName(true);
                 break;
             case 'playerName':
-                console.log(2);
+                setFilterByPlayerName(true);
                 break;
             case 'age':
-                console.log(3);
+                setFilterByAge(true);
                 break;
             case 'gender':
                 console.log(4);
@@ -123,6 +205,10 @@ const Statistics = () => {
                 </Typography>
             </Box>
         );
+    }
+
+    if(isSuccess){
+        setStatisticsToShow(data);
     }
 
     if (isError) {
@@ -205,7 +291,7 @@ const Statistics = () => {
                                 <TextField
                                     type="number"
                                     value={age}
-                                    onChange={(e) => setAge(Number(e.target.value))}
+                                    onChange={(e) => setFilterValue(e.target.value)}
                                     variant="outlined"
                                     sx={{ width: 100, marginTop: 2, backgroundColor: 'white', borderColor: 'white'}}
                                 />
