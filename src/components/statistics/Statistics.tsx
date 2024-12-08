@@ -8,7 +8,9 @@ import { Gender } from "../../model/Gender.ts";
 import {getStatisticsByGameName} from "../../services/getStatisticsByGameName.ts";
 import {getStatisticsByPlayerName} from "../../services/getStatisticsByPlayerName.ts";
 import {getStatisticsByAge} from "../../services/getStatisticsByAge.ts";
+import {getStatisticsByGender} from "../../services/getStatisticsByGender.ts";
 import {PlayerGameStatistic} from "../../model/PlayerGameStatistic.ts";
+import {getStatisticsByCountry} from "../../services/getStatisticsByCountry.ts";
 
 const Statistics = () => {
     const [filter, setFilter] = useState("");
@@ -18,6 +20,9 @@ const Statistics = () => {
     const [filterByGameName, setFilterByGameName] = useState(false);
     const [filterByPlayerName, setFilterByPlayerName] = useState(false);
     const [filterByAge, setFilterByAge] = useState(false);
+    const [filterByGender, setFilterByGender] = useState(false);
+    const [filterByCountry, setFilterByCountry] = useState(false);
+
 
     const { isError, isLoading, isSuccess, data } = useQuery({
         queryKey: ['statistics'],
@@ -49,6 +54,18 @@ const Statistics = () => {
         enabled: filterByAge
     });
 
+    const { isLoading: statisticsByGenderLoading, data: statisticsByGender, isFetched: statisticsByGenderFetched} = useQuery({
+        queryKey: ['statistics-gender'],
+        queryFn: () => getStatisticsByGender(filterValue),
+        enabled: filterByGender
+    });
+
+    const { isLoading: statisticsByCountryLoading, data: statisticsByCountry, isFetched: statisticsByCountryFetched} = useQuery({
+        queryKey: ['statistics-country'],
+        queryFn: () => getStatisticsByCountry(filterValue),
+        enabled: filterByCountry
+    });
+
 
     useEffect(() => {
         if (statisticsByGameNameFetched) {
@@ -67,6 +84,19 @@ const Statistics = () => {
             setFilterByAge(false);
         }
     }, [statisticsByAgeFetched, filterByAge]);
+
+    useEffect(() => {
+        if (statisticsByGenderFetched) {
+            setFilterByGender(false);
+        }
+    }, [statisticsByGenderFetched, filterByGender]);
+
+    useEffect(() => {
+        if (statisticsByCountryFetched) {
+            setFilterByCountry(false);
+        }
+    }, [statisticsByCountryFetched, filterByCountry]);
+
 
 
 
@@ -136,6 +166,53 @@ const Statistics = () => {
         );
     }
 
+
+    if(statisticsByGenderLoading){
+
+        return (
+            <Box
+                sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    height: '100vh',
+                    padding: 2,
+                    width: '100vw'
+                }}
+            >
+                <CircularProgress size={50} sx={{ marginBottom: 2 }} />
+                <Typography variant="h6" color="white">
+                    Loading statistics by gender, please wait...
+                </Typography>
+            </Box>
+        );
+    }
+
+    if(statisticsByCountryLoading){
+
+        return (
+            <Box
+                sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    height: '100vh',
+                    padding: 2,
+                    width: '100vw'
+                }}
+            >
+                <CircularProgress size={50} sx={{ marginBottom: 2 }} />
+                <Typography variant="h6" color="white">
+                    Loading statistics by country, please wait...
+                </Typography>
+            </Box>
+        );
+    }
+
+
+
     if(statisticsByGameName){
         setStatisticsToShow(statisticsByGameName);
     }
@@ -146,6 +223,14 @@ const Statistics = () => {
 
     if(statisticsByAge){
         setStatisticsToShow(statisticsByAge);
+    }
+
+    if(statisticsByGender){
+        setStatisticsToShow(statisticsByGender);
+    }
+
+    if(statisticsByCountry){
+        setStatisticsToShow(statisticsByCountry);
     }
 
 
@@ -161,10 +246,10 @@ const Statistics = () => {
                 setFilterByAge(true);
                 break;
             case 'gender':
-                console.log(4);
+                setFilterByGender(true);
                 break;
             case 'country':
-                console.log(5);
+                setFilterByCountry(true);
                 break;
             default:
                 console.log("impossible filter");
@@ -291,7 +376,7 @@ const Statistics = () => {
                                 <TextField
                                     type="number"
                                     value={age}
-                                    onChange={(e) => setFilterValue(e.target.value)}
+                                    onChange={(e) => setAge(Number(e.target.value))}
                                     variant="outlined"
                                     sx={{ width: 100, marginTop: 2, backgroundColor: 'white', borderColor: 'white'}}
                                 />
