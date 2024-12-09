@@ -19,6 +19,7 @@ interface UserData {
     games: Game[] | null;
     achievements: null;
     gameAchievements: GameAchievements;
+    avatar: "https://via.placeholder.com/150"
 }
 
 export default UserData;

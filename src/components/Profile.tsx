@@ -32,7 +32,6 @@ import axios from "axios";
 import {getToken} from "../services/auth.ts";
 import {countries} from "../model/Countries.ts";
 import {fetchUserProfile} from "../services/backend.ts";
-import Achievement from "../model/Achievement.ts";
 import Friend from "../model/Friend.ts";
 import UserData from "../model/UserData.ts";
 import Game from "../model/Game.ts";
@@ -136,28 +135,28 @@ export const Profile = () => {
         }));
     };
 
-    const renderGameAchievements = (gameAchievements: { [key: string]: Achievement[] }) => {
-        return Object.entries(gameAchievements).map(([gameKey, achievements]) => (
-            <Card key={gameKey} sx={{backgroundColor: "#1f1f1f", color: "#fff", marginBottom: 2}}>
-                <CardHeader title={`${gameKey.split('(')[0]} Achievements`}/>
-                <Divider sx={{backgroundColor: "#444"}}/>
-                <CardContent>
-                    {achievements.map((achievement, index) => (
-                        <Chip
-                            key={index}
-                            label={achievement.achievementName}
-                            color={achievement.locked ? "default" : "primary"}
-                            sx={{
-                                margin: "5px",
-                                backgroundColor: achievement.locked ? "#444" : "#4caf50",
-                                color: "#fff"
-                            }}
-                        />
-                    ))}
-                </CardContent>
-            </Card>
-        ));
-    };
+    /*    const renderGameAchievements = (gameAchievements: { [key: string]: Achievement[] }) => {
+            return Object.entries(gameAchievements).map(([gameKey, achievements]) => (
+                <Card key={gameKey} sx={{backgroundColor: "#1f1f1f", color: "#fff", marginBottom: 2}}>
+                    <CardHeader title={`${gameKey.split('(')[0]} Achievements`}/>
+                    <Divider sx={{backgroundColor: "#444"}}/>
+                    <CardContent>
+                        {achievements.map((achievement, index) => (
+                            <Chip
+                                key={index}
+                                label={achievement.achievementName}
+                                color={achievement.locked ? "default" : "primary"}
+                                sx={{
+                                    margin: "5px",
+                                    backgroundColor: achievement.locked ? "#444" : "#4caf50",
+                                    color: "#fff"
+                                }}
+                            />
+                        ))}
+                    </CardContent>
+                </Card>
+            ));
+        };*/
 
     const renderFriendsList = (friends: Friend[]) => {
         return (
@@ -192,25 +191,6 @@ export const Profile = () => {
     if (!userData) {
         return <Typography>Loading...</Typography>; // Show a loading state while fetching data
     }
-
-    /*const userData = {
-        avatar: "https://via.placeholder.com/150", // Placeholder avatar
-        username: "JohnDoe",
-        totalPoints: 2500,
-        games: [
-            {name: "Tic Tac Toe", wins: 4, losses: 2, level: 3},
-            {name: "Connect 4", wins: 12, losses: 5, level: 7},
-        ],
-        progress: {
-            currentPoints: 2500,
-            maxPoints: 5000,
-        },
-        achievements: {
-            unlocked: ["First Blood", "Direct Hit", "Destroy Carrier", "Friendship Goal", "Flawless Victory", "Lucky Strike"],
-            locked: ["Destroy Submarine", "Strategic Mastermind", "Stealth Mode", "Total Destruction", "One Move Ahead", "Tactician Extraordinaire"],
-        },
-    };*/
-
 
     return (
         <Box>
@@ -463,9 +443,8 @@ export const Profile = () => {
                         <Grid item xs={12} md={6}>
                             {userData.friends && userData.friends.length > 0 &&
                                 renderFriendsList(userData.friends)}
-
-                            {userData.gameAchievements &&
-                                renderGameAchievements(userData.gameAchievements)}
+                            {/*{userData.gameAchievements &&*/}
+                            {/*    renderGameAchievements(userData.gameAchievements)}*/}
                         </Grid>
                     </Grid>
                 </Box>
