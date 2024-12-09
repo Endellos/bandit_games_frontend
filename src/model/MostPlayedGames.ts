@@ -1,4 +1,4 @@
-export interface GamePlayedAnalytics{
+export interface MostPlayedGames {
 
     gameName: string;
     timesPlayed: number;
