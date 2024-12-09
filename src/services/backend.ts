@@ -1,5 +1,4 @@
 import axios from "axios";
-import {Game} from "../model/Game.ts";
 import {addAccessTokenToAuthHeader, getToken} from "./auth.ts";
 
 
@@ -10,12 +9,21 @@ const KEYCLOAK_URL: string = import.meta.env.VITE_KC_URL
 const token = getToken() || undefined;  // Convert null to undefined if no token exists
 addAccessTokenToAuthHeader(token); // Add the token to the default axios headers if it exists
 
-export async function fetchGameById(id: string): Promise<Game> {
+
+export async function fetchUserProfile(userId: string) {
     try {
-        const response = await axios.get<Game>(`${BACKEND_CORE_URL}/games/${id}`);
-        return response.data;
+        const accessToken = getToken();
+        if (!accessToken) {
+            throw new Error('Access token is missing.');
+        }
+
+        const response = await axios.get(`${BACKEND_CORE_URL}/user/${userId}`, {
+            headers: {Authorization: `Bearer ${accessToken}`},
+        });
+
+        return response.data; // Return user profile data
     } catch (error) {
-        console.error(`Error fetching game with ID ${id}`, error);
+        console.error('Failed to fetch user profile:', error);
         throw error;
     }
 }
