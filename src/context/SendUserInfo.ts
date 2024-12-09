@@ -1,5 +1,8 @@
 import axios from 'axios';
 import {getToken} from '../services/auth.ts';
+import TokenParsed from "../model/TokenParsed.ts";
+
+const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL;
 
 interface UserRegistrationData {
     userId: string;
@@ -12,7 +15,7 @@ interface UserRegistrationData {
 // Function to check if the user already exists in the backend
 async function checkIfUserExists(userId: string, accessToken: string): Promise<boolean> {
     try {
-        const response = await axios.get(`http://localhost:8090/api/user/${userId}`, {
+        const response = await axios.get(`${BACKEND_CORE_URL}/user/${userId}`, {
             headers: {
                 Authorization: `Bearer ${accessToken}`,
             },
@@ -32,7 +35,7 @@ async function checkIfUserExists(userId: string, accessToken: string): Promise<b
 }
 
 // Registration function to send user data to the backend
-export async function registerUserWithBackend(tokenParsed: any) {
+export async function registerUserWithBackend(tokenParsed: TokenParsed) {
     try {
         const accessToken = getToken();
         if (!accessToken) {
@@ -56,7 +59,7 @@ export async function registerUserWithBackend(tokenParsed: any) {
             });
 
         if (!userExists) {
-            const response = await axios.post('http://localhost:8090/api/user/signup', userData, {
+            const response = await axios.post(`${BACKEND_CORE_URL}/user/signup`, userData, {
                 headers: {
                     'Content-Type': 'application/json',
                     Authorization: `Bearer ${accessToken}`,
@@ -64,7 +67,7 @@ export async function registerUserWithBackend(tokenParsed: any) {
             });
 
             // Store registration status in local storage or state management
-            // localStorage.setItem(`user_${userData.userId}_registered`, 'true');
+            localStorage.setItem(`user_${userData.userId}_registered`, 'true');
 
             console.log('User registration successful:', response.data);
             return response.data;
@@ -77,7 +80,9 @@ export async function registerUserWithBackend(tokenParsed: any) {
     }
 }
 
+/*
 // Function to check if the user is already registered locally
 export function isUserRegisteredLocally(userId: string): boolean {
     return localStorage.getItem(`user_${userId}_registered`) === 'true';
 }
+*/

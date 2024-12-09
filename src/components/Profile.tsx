@@ -6,6 +6,7 @@ import {
     CardContent,
     CardHeader,
     Chip,
+    CircularProgress,
     Dialog,
     DialogActions,
     DialogContent,
@@ -55,33 +56,34 @@ export const Profile = () => {
 
 
     useEffect(() => {
-        if (loggedInUser?.userId) {
-            fetchUserProfile(loggedInUser.userId)
-                .then((user) => {
-                    // Ensure safe access for null values
-                    const isIncomplete =
-                        !user.birthDate ||
-                        !user.gender ||
-                        !user.country;
+        const fetchProfile = async () => {
+            if (!loggedInUser?.userId) return;
 
-                    setIsProfileComplete(!isIncomplete);
+            try {
+                // Fetch user profile
+                const user = await fetchUserProfile(loggedInUser.userId);
 
-                    setFormData({
-                        firstName: user.firstName || "",
-                        lastName: user.lastName || "",
-                        birthday: user.birthDate || "", // Handle null safely
-                        gender: user.gender || "", // Handle null safely
-                        location: user.country || "", // Handle null safely
-                    });
+                const isIncomplete =
+                    !user.birthDate || !user.gender || !user.country;
 
-                    setIsFormOpen(isIncomplete); // True if the profile is incomplete
+                setIsProfileComplete(!isIncomplete);
 
-                    setUserData(user); // Store full user data for dynamic rendering
-                })
-                .catch((error) => {
-                    console.error("Error fetching user profile:", error);
+                setFormData({
+                    firstName: user.firstName || "",
+                    lastName: user.lastName || "",
+                    birthday: user.birthDate || "", // Handle null safely
+                    gender: user.gender || "", // Handle null safely
+                    location: user.country || "", // Handle null safely
                 });
-        }
+
+                setIsFormOpen(isIncomplete); // True if the profile is incomplete
+                setUserData(user); // Store full user data for dynamic rendering
+            } catch (error) {
+                console.error("Error fetching user profile:", error);
+            }
+        };
+
+        fetchProfile().then(r => console.log("Profile fetched successfully!" + r));
     }, [loggedInUser]);
 
 
@@ -189,8 +191,29 @@ export const Profile = () => {
     };
 
     if (!userData) {
-        return <Typography>Loading...</Typography>; // Show a loading state while fetching data
+        return (
+            <Box
+                sx={{
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    height: '100vh', // Full screen height for centering
+                    minWidth: '100vw', // Full screen width for centering
+                    width: '100%',
+                    backgroundColor: '#1f1f1f', // Match background color
+                    color: '#fff', // Ensure color consistency
+                }}
+            >
+                <Box sx={{textAlign: 'center'}}>
+                    <CircularProgress size={50} sx={{color: '#4caf50'}}/>
+                    <Typography variant="h6" sx={{marginTop: 2}}>
+                        Loading profile, please wait...
+                    </Typography>
+                </Box>
+            </Box>
+        );
     }
+
 
     return (
         <Box>

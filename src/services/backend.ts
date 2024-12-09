@@ -10,6 +10,19 @@ const token = getToken() || undefined;  // Convert null to undefined if no token
 addAccessTokenToAuthHeader(token); // Add the token to the default axios headers if it exists
 
 
+const fetchWithRetry = async (url: string, retries = 3, delay = 1000): Promise<any> => {
+    for (let attempt = 0; attempt < retries; attempt++) {
+        try {
+            const response = await axios.get(url, {headers: {Authorization: `Bearer ${getToken()}`}});
+            return response.data;
+        } catch (error) {
+            console.error(`Attempt ${attempt + 1} failed. Retrying...`);
+            if (attempt === retries - 1) throw error;
+            await new Promise((resolve) => setTimeout(resolve, delay)); // Wait before retrying
+        }
+    }
+};
+
 export async function fetchUserProfile(userId: string) {
     try {
         const accessToken = getToken();
@@ -17,14 +30,12 @@ export async function fetchUserProfile(userId: string) {
             throw new Error('Access token is missing.');
         }
 
-        const response = await axios.get(`${BACKEND_CORE_URL}/user/${userId}`, {
-            headers: {Authorization: `Bearer ${accessToken}`},
-        });
-
-        return response.data; // Return user profile data
+        // Use fetchWithRetry to handle retry logic
+        const userProfile = await fetchWithRetry(`${BACKEND_CORE_URL}/user/${userId}`, 3, 1000);
+        return userProfile; // Return user profile data
     } catch (error) {
-        console.error('Failed to fetch user profile:', error);
-        throw error;
+        console.error('Failed to fetch user profile after retries:', error);
+        throw error; // Throw the error after retries fail
     }
 }
 
