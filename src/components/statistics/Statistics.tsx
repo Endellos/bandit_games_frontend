@@ -12,8 +12,10 @@ import {getStatisticsByGender} from "../../services/getStatisticsByGender.ts";
 import {PlayerGameStatistic} from "../../model/PlayerGameStatistic.ts";
 import {getStatisticsByCountry} from "../../services/getStatisticsByCountry.ts";
 import StatisticsLoadingData from "./StatisticsLoadingData.tsx";
+import {getAllGameNames} from "../../services/getGameNames.ts";
 
 const Statistics = () => {
+
     const [filter, setFilter] = useState("");
     const [filterValue, setFilterValue] = useState("");
     const [age, setAge] = useState<number>(15);
@@ -23,7 +25,19 @@ const Statistics = () => {
     const [filterByAge, setFilterByAge] = useState(false);
     const [filterByGender, setFilterByGender] = useState(false);
     const [filterByCountry, setFilterByCountry] = useState(false);
+    const filterGameNameText = "gameName";
+    const filterPlayerNameText = "playerName";
+    const filterAgeText = "age";
+    const filterGenderText = "gender";
+    const filterCountryText = "country";
+    const defaultFilterGameName = "BattleShip";
+    const defaultFilterGender = Gender.MALE;
 
+
+    const { data: gameNames } = useQuery({
+        queryKey: ['game-names'],
+        queryFn: getAllGameNames
+    });
 
     const { isError, isLoading, isSuccess, data } = useQuery({
         queryKey: ['statistics'],
@@ -162,25 +176,38 @@ const Statistics = () => {
 
     const handleApplyFilter = () => {
         switch (filter) {
-            case 'gameName':
+            case filterGameNameText:
+                setFilterValueToDefaultValueIfNeeded(filterGameNameText);
                 setFilterByGameName(true);
                 break;
-            case 'playerName':
+            case filterPlayerNameText:
                 setFilterByPlayerName(true);
                 break;
-            case 'age':
+            case filterAgeText:
                 setFilterByAge(true);
                 break;
-            case 'gender':
+            case filterGenderText:
+                setFilterValueToDefaultValueIfNeeded(filterGenderText);
                 setFilterByGender(true);
                 break;
-            case 'country':
+            case filterCountryText:
                 setFilterByCountry(true);
                 break;
             default:
                 console.log("impossible filter");
         }
     };
+
+    const setFilterValueToDefaultValueIfNeeded = (filterText: string) =>{
+
+        if(filterText === filterGameNameText && filterValue === ""){
+            setFilterValue(defaultFilterGameName);
+        }
+
+        if(filterText === filterGenderText && filterValue === ""){
+            setFilterValue(defaultFilterGender);
+        }
+    }
 
     const handleFilterChange = (filterType: string) => {
         setFilter(filterType);
@@ -260,11 +287,11 @@ const Statistics = () => {
                         marginTop: '10%',
                     }}
                 >
-                    <Button variant="contained" onClick={() => handleFilterChange('gameName')}>Game Name</Button>
-                    <Button variant="contained" onClick={() => handleFilterChange('playerName')}>Player Name</Button>
-                    <Button variant="contained" onClick={() => handleFilterChange('age')}>Age</Button>
-                    <Button variant="contained" onClick={() => handleFilterChange('gender')}>Gender</Button>
-                    <Button variant="contained" onClick={() => handleFilterChange('country')}>Country</Button>
+                    <Button variant="contained" onClick={() => handleFilterChange(filterGameNameText)}>Game Name</Button>
+                    <Button variant="contained" onClick={() => handleFilterChange(filterPlayerNameText)}>Player Name</Button>
+                    <Button variant="contained" onClick={() => handleFilterChange(filterAgeText)}>Age</Button>
+                    <Button variant="contained" onClick={() => handleFilterChange(filterGenderText)}>Gender</Button>
+                    <Button variant="contained" onClick={() => handleFilterChange(filterCountryText)}>Country</Button>
 
                     <Button variant="contained" onClick={handleDownload}>
                         Download CSV
@@ -312,7 +339,7 @@ const Statistics = () => {
                                     Gender
                                 </InputLabel>
                                 <Select
-                                    value={filterValue}
+                                    value={filterValue || defaultFilterGender}
                                     onChange={(e) => setFilterValue(e.target.value)}
                                     label="Gender"
                                     sx={{
@@ -342,7 +369,68 @@ const Statistics = () => {
                             </FormControl>
 
                         )}
-                        {filter !== 'age' && filter !== 'gender' && (
+
+
+
+
+                        {filter === 'gameName' && (
+                            <FormControl variant="outlined" sx={{ width: 150, marginTop: 2, display:"block", marginLeft: '15%'}}>
+                                <InputLabel
+                                    sx={{
+                                        marginLeft: '35%',
+                                        '&.Mui-focused': {
+                                            color: 'white',
+                                        },
+                                        '&.MuiFormLabel-filled': {
+                                            color: 'white',
+                                        },
+                                        '&.MuiFormLabel-shrink': {
+                                            color: 'white',
+                                        },
+                                    }}
+                                >
+                                    Game name
+                                </InputLabel>
+
+                                <Select
+                                    value={filterValue || defaultFilterGameName}
+                                    onChange={(e) => setFilterValue(e.target.value)}
+                                    label="Game name"
+                                    sx={{
+                                        width: 200,
+                                        marginTop: 2,
+                                        backgroundColor: 'white',
+                                        borderColor: 'white',
+                                        '& .MuiOutlinedInput-root': {
+                                            '& fieldset': {
+                                                borderColor: 'white',
+                                            },
+                                            '&:hover fieldset': {
+                                                borderColor: 'white',
+                                            },
+                                            '&.Mui-focused fieldset': {
+                                                borderColor: 'white',
+                                            },
+                                        },
+                                        '&.Mui-focused': {
+                                            backgroundColor: 'white',
+                                        },
+                                    }}
+                                >
+                                    {gameNames?.map((gameName) => (
+                                        <MenuItem key={gameName} value={gameName}>
+                                            {gameName}
+                                        </MenuItem>
+                                    ))}
+                                </Select>
+                            </FormControl>
+
+                        )}
+
+
+
+
+                        {filter !== 'age' && filter !== 'gender' && filter !== 'gameName' &&  (
                             <TextField
                                 label={filter.charAt(0).toUpperCase() + filter.slice(1)}
                                 value={filterValue}

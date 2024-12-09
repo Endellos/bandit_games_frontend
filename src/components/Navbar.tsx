@@ -61,6 +61,18 @@ export const Navbar = () => {
                             </button>
                         )}
 
+
+                        {/* Show only to admin users */}
+                        {hasRole("admin") && (
+                            <button
+                                className="nav-button"
+                                onClick={() => navigate("/predictions")}
+                                style={{cursor: "pointer"}}
+                            >
+                               Predictions
+                            </button>
+                        )}
+
                         <span className="nav-greeting">Hello, {loggedInUser.name}</span>
 
                         <button

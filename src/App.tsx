@@ -12,6 +12,7 @@ import ProfilePage from "./pages/ProfilePage.tsx";
 import HomePage from "./pages/HomePage.tsx";
 import StorePage from "./pages/StorePage.tsx";
 import AnalyticsPage from "./pages/AnalyticsPage.tsx";
+import PredictionsPage from "./pages/PredictionsPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -52,6 +53,11 @@ function App() {
                             <Route
                                 path="/analytics"
                                 element={<RouteGuard allowedRoles={["admin"]}><AnalyticsPage/></RouteGuard>}
+                            />
+
+                            <Route
+                                path="/predictions"
+                                element={<RouteGuard allowedRoles={["admin"]}><PredictionsPage/></RouteGuard>}
                             />
                             <Route
                                 path="/profile"
