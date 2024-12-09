@@ -31,7 +31,7 @@ async function checkIfUserExists(userId: string, accessToken: string): Promise<b
     }
 }
 
-// Modify the registration function to handle more scenarios
+// Registration function to send user data to the backend
 export async function registerUserWithBackend(tokenParsed: any) {
     try {
         const accessToken = getToken();
@@ -75,4 +75,9 @@ export async function registerUserWithBackend(tokenParsed: any) {
         console.error('Failed to register user with backend:', error);
         throw error;
     }
+}
+
+// Function to check if the user is already registered locally
+export function isUserRegisteredLocally(userId: string): boolean {
+    return localStorage.getItem(`user_${userId}_registered`) === 'true';
 }
