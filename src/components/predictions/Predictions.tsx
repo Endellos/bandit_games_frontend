@@ -343,7 +343,7 @@ const Predictions = () => {
                     variant="contained"
                     onClick={handleFilterButtonClick}
                     sx={{
-                        marginTop: 2,
+                        marginTop: 4,
                         backgroundColor: "#3f51b5",
                         color: "white",
                         "&:hover": {
@@ -359,7 +359,7 @@ const Predictions = () => {
                 variant="h4"
                 sx={{
                     fontWeight: "bold",
-                    marginTop: 2,
+                    marginTop: 6,
                 }}
             >
                 Predictions
