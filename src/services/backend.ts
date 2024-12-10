@@ -1,5 +1,6 @@
 import axios from "axios";
 import {addAccessTokenToAuthHeader, getToken} from "./auth.ts";
+import {Game} from "../model/Game.ts";
 
 
 const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL
@@ -39,6 +40,35 @@ export async function fetchUserProfile(userId: string) {
     }
 }
 
+export const fetchGameById = async (name: string): Promise<Game> => {
+    const response = await axios.get(`${BACKEND_CORE_URL}/store/single-games/${name}`);
+    const game = response.data;
+
+    return {
+        id: game.id,
+        name: game.name,
+        description: game.description,
+        genre: game.genre,
+        price: `$${Number(game.price).toFixed(2)}`, // Ensure price is a number
+        releaseDate: game.releaseDate,
+        rating: game.rating,
+        ageLimit: game.ageLimit,
+    };
+};
+
+export const fetchGames = async (): Promise<Game[]> => {
+    const response = await axios.get(`${BACKEND_CORE_URL}/store/all-games`);
+    return response.data.map((game: Game) => ({
+        id: game.id,
+        name: game.name,
+        description: game.description,
+        genre: game.genre,
+        price: `$${Number(game.price).toFixed(2)}`, // Ensure price is a number
+        releaseDate: game.releaseDate,
+        rating: game.rating,
+        ageLimit: game.ageLimit,
+    }));
+};
 
 export const fetchKeycloakUserInfo = async (accessToken: string) => {
     try {

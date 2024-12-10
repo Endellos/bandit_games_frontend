@@ -1,6 +1,6 @@
 import axios from 'axios';
 import {getToken} from '../services/auth.ts';
-import TokenParsed from "../model/TokenParsed.ts";
+import tokenParsed from "../model/TokenParsed.ts";
 
 const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL;
 
@@ -35,7 +35,7 @@ async function checkIfUserExists(userId: string, accessToken: string): Promise<b
 }
 
 // Registration function to send user data to the backend
-export async function registerUserWithBackend(tokenParsed: TokenParsed) {
+export async function registerUserWithBackend(tokenParsed: tokenParsed) {
     try {
         const accessToken = getToken();
         if (!accessToken) {
