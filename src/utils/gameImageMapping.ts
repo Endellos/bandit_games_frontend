@@ -1,6 +1,6 @@
 export const GAME_IMAGES: { [key: string]: string } = {
     "BattleShip": "src/assets/logo-battleship.png",
-    "Clue1": "src/assets/logo-clue.png",
+    "Clue": "src/assets/logo-clue.png",
     "DonkeyKong": "src/assets/logo-donkey.png",
     "Mario": "src/assets/logo-mario.png",
     "Pac-Man": "src/assets/logo-pacman.png",
