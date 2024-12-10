@@ -1,10 +1,15 @@
-import {Box, CircularProgress, Typography} from "@mui/material";
+import {Box, CircularProgress, Drawer, Fab, Typography} from "@mui/material";
 import {GameCard} from "./GameCard.tsx";
 import {useGames} from "../hooks/useGames";
 import "./Store.scss";
+import {useState} from "react";
+import {Cart} from "./Cart.tsx";
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+
 
 const Store = () => {
     const {data: games, isLoading, isError, error} = useGames();
+    const [isCartOpen, setCartOpen] = useState(false); // State for controlling drawer visibility
 
     if (isLoading) {
         return (
@@ -42,9 +47,42 @@ const Store = () => {
 
     return (
         <div className="store-container">
+            {/* View Cart Button */}
+            <Fab
+                variant="extended"
+                onClick={() => setCartOpen(true)} // Open the drawer
+                color="primary"
+                style={{
+                    position: "fixed",
+                    top: "100px",
+                    right: "20px",
+                    zIndex: 1000,
+                }}
+            >
+                <ShoppingCartIcon style={{marginRight: "8px"}}/>
+                Cart
+            </Fab>
+
+            {/* Drawer for the Cart */}
+            <Drawer
+                anchor="right"
+                open={isCartOpen}
+                onClose={() => setCartOpen(false)} // Close the drawer
+                PaperProps={{
+                    style: {
+                        width: "300px", // Set the drawer width
+                        padding: "20px",
+                        backgroundColor: "#f9f9f9",
+                    },
+                }}
+            >
+                <Cart/>
+            </Drawer>
+
+            {/* Store Grid */}
             <div className="store-grid">
                 {games?.map((game) => (
-                    <GameCard game={game} key={game.id}/>
+                    <GameCard game={game} key={game.id} setCartVisible={setCartOpen}/>
                 ))}
             </div>
         </div>

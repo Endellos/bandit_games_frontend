@@ -16,17 +16,23 @@ import {Game} from "../model/Game.ts";
 import {useGame} from "../hooks/useGames";
 import "./GameCard.scss";
 import {getGameImage} from "../utils/gameImageMapping.ts";
+import {useCart} from "../hooks/useCart.ts"; // Ensure CartContext is correctly imported
 
 interface GameCardProps {
     game: Game;
+    setCartVisible: React.Dispatch<React.SetStateAction<boolean>>; // Prop for toggling cart visibility
 }
 
-export const GameCard = ({game}: GameCardProps) => {
+export const GameCard = ({game, setCartVisible}: GameCardProps) => {
     const [openInfoDialog, setOpenInfoDialog] = useState(false);
     const [openCartDialog, setOpenCartDialog] = useState(false);
-
-    const navigate = useNavigate();
     const {data: gameDetails, isLoading} = useGame(game.name);
+
+    const {cart, addToCart} = useCart(); // Use the cart context
+    const navigate = useNavigate();
+    const gameImage = getGameImage(game.name);
+    const isInCart = cart.some((item) => item.id === game.id); // Check if the game is already in the cart
+
 
     const handleCardClick = () => {
         navigate(`/store/${game.name}`);
@@ -34,7 +40,15 @@ export const GameCard = ({game}: GameCardProps) => {
 
     const handleAddToCartClick = (e: React.MouseEvent) => {
         e.stopPropagation();
-        setOpenCartDialog(true);
+        if (!cart.find((item) => item.id === game.id)) {
+            addToCart(game);
+            setOpenCartDialog(true);
+        }
+    };
+
+    const handleViewCart = () => {
+        setOpenCartDialog(false); // Close the pop-up
+        setCartVisible(true); // Show the cart
     };
 
     const handleInfoClick = (e: React.MouseEvent) => {
@@ -50,13 +64,14 @@ export const GameCard = ({game}: GameCardProps) => {
         setOpenInfoDialog(false);
     };
 
-    const gameImage = getGameImage(game.name);
-
     return (
         <>
             {/* Card */}
-            <Card className="game-card" onClick={handleCardClick}
-                  style={{cursor: "pointer"}}>
+            <Card
+                className="game-card"
+                onClick={handleCardClick}
+                style={{cursor: "pointer"}}
+            >
                 <CardMedia
                     component="img"
                     className="game-card-media"
@@ -77,8 +92,9 @@ export const GameCard = ({game}: GameCardProps) => {
                         variant="contained"
                         color="primary"
                         onClick={handleAddToCartClick}
+                        disabled={isInCart} // Disable button if already in cart
                     >
-                        Add to Cart
+                        {isInCart ? "In Cart" : "Add to Cart"}
                     </Button>
                     <Button
                         size="medium"
@@ -92,33 +108,90 @@ export const GameCard = ({game}: GameCardProps) => {
             </Card>
 
             {/* Add to Cart Pop-Up */}
-            <Dialog open={openCartDialog} onClose={handleCloseCart} maxWidth="sm" fullWidth>
-                <DialogTitle>Added to your cart!</DialogTitle>
+            <Dialog
+                open={openCartDialog}
+                onClose={handleCloseCart}
+                maxWidth="sm"
+                fullWidth
+                PaperProps={{
+                    style: {
+                        marginRight: "20px",
+                        borderRadius: "15px",
+                        boxShadow: "0 8px 20px rgba(0, 0, 0, 0.2)",
+                    },
+                }}
+            >
+                <DialogTitle
+                    style={{textAlign: "center", fontWeight: "bold", color: "#4CAF50"}}
+                >
+                    🎉 Added to your cart!
+                </DialogTitle>
                 <DialogContent>
-                    <div style={{display: "flex", alignItems: "center", gap: "10px"}}>
+                    <div
+                        style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "15px",
+                            padding: "20px",
+                            border: "1px solid #ddd",
+                            borderRadius: "10px",
+                            backgroundColor: "#f9f9f9",
+                        }}
+                    >
                         <img
                             src={gameImage}
                             alt={game.name}
                             style={{
-                                width: "80px",
-                                height: "80px",
+                                width: "100px",
+                                height: "100px",
                                 borderRadius: "8px",
+                                objectFit: "cover",
                             }}
                         />
                         <div>
-                            <Typography variant="h6">{game.name}</Typography>
-                            <Typography variant="body2">{game.price}</Typography>
+                            <Typography
+                                variant="h6"
+                                style={{fontWeight: "bold", color: "#333"}}
+                            >
+                                {game.name}
+                            </Typography>
+                            <Typography
+                                variant="body2"
+                                style={{fontSize: "16px", color: "#555"}}
+                            >
+                                {game.price}
+                            </Typography>
                         </div>
                     </div>
                 </DialogContent>
-                <DialogActions>
-                    <Button onClick={handleCloseCart} color="secondary">
+                <DialogActions style={{justifyContent: "space-between", padding: "20px"}}>
+                    <Button
+                        onClick={handleCloseCart}
+                        variant="outlined"
+                        color="secondary"
+                        style={{
+                            fontWeight: "bold",
+                            textTransform: "none",
+                            borderColor: "#9C27B0",
+                            color: "#9C27B0",
+                            padding: "10px 20px",
+                            width: "45%",
+                            fontSize: "16px",
+                        }}
+                    >
                         Continue Shopping
                     </Button>
                     <Button
-                        onClick={() => alert("Navigating to cart")}
+                        onClick={handleViewCart} // Navigate to the cart
                         variant="contained"
                         color="primary"
+                        style={{
+                            fontWeight: "bold",
+                            textTransform: "none",
+                            padding: "10px 20px",
+                            width: "45%",
+                            fontSize: "16px",
+                        }}
                     >
                         View My Cart
                     </Button>
@@ -186,7 +259,6 @@ export const GameCard = ({game}: GameCardProps) => {
                     </Button>
                 </DialogActions>
             </Dialog>
-
         </>
     );
 };
