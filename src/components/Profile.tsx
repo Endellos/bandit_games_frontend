@@ -35,7 +35,7 @@ import {countries} from "../model/Countries.ts";
 import {fetchUserProfile} from "../services/backend.ts";
 import Friend from "../model/Friend.ts";
 import UserData from "../model/UserData.ts";
-import Game from "../model/Game.ts";
+import {Game} from "../model/Game.ts";
 
 const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL;
 
@@ -340,7 +340,7 @@ export const Profile = () => {
                                     </Typography>
                                     {userData.games && userData.games.length > 0 ? (
                                         userData.games
-                                            .filter((game: Game) => game.gameName !== "BattleShip") // Exclude Battleship to avoid duplication
+                                            .filter((game: Game) => game.name !== "BattleShip") // Exclude Battleship to avoid duplication
                                             .map((game: Game, index: number) => (
                                                 <Box
                                                     key={index}
@@ -351,7 +351,7 @@ export const Profile = () => {
                                                         marginBottom: "10px",
                                                     }}
                                                 >
-                                                    <Typography variant="subtitle1">{game.gameName}</Typography>
+                                                    <Typography variant="subtitle1">{game.name}</Typography>
                                                     <Typography variant="body2">
                                                         <strong>Description:</strong> {game.description}
                                                     </Typography>
@@ -359,7 +359,7 @@ export const Profile = () => {
                                                         <strong>Genre:</strong> {game.genre}
                                                     </Typography>
                                                     <Typography variant="body2">
-                                                        <strong>Price:</strong> ${game.price.toFixed(2)}
+                                                        <strong>Price:</strong> ${Number(game.price).toFixed(2)}
                                                     </Typography>
                                                     <Typography variant="body2">
                                                         <strong>Age Limit:</strong> {game.ageLimit}+
