@@ -9,27 +9,27 @@ interface PredictionsTableProps {
 const PredictionsTable: React.FC<PredictionsTableProps> = ({ data }) => {
 
     return (
-        <TableContainer component={Paper} sx={{ width: "80%", marginTop: "5%" }}>
+        <TableContainer component={Paper} sx={{ width: "50%", marginTop: 2 }}>
             <Table sx={{ minWidth: 650 }} aria-label="analytics data table">
                 <TableHead>
                     <TableRow>
-                        <TableCell>Player Name</TableCell>
-                        <TableCell>Game Name</TableCell>
-                        <TableCell>Churn</TableCell>
-                        <TableCell>Game engagement</TableCell>
-                        <TableCell>Win probability</TableCell>
-                        <TableCell>Expertise classification</TableCell>
+                        <TableCell sx={{textAlign:"center"}}>Player Name</TableCell>
+                        <TableCell sx={{textAlign:"center"}}>Game Name</TableCell>
+                        <TableCell sx={{textAlign:"center"}}>Churn(%)</TableCell>
+                        <TableCell sx={{textAlign:"center"}}>Game engagement(%)</TableCell>
+                        <TableCell sx={{textAlign:"center"}}>Win probability(%)</TableCell>
+                        <TableCell sx={{textAlign:"center"}}>Expertise classification</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
                     {data?.map((row, index) => (
                         <TableRow key={index}>
-                            <TableCell>{row.playerName}</TableCell>
-                            <TableCell>{row.gameName}</TableCell>
-                            <TableCell>{row.churn}</TableCell>
-                            <TableCell>{row.gameEngagement}</TableCell>
-                            <TableCell>{row.winProbability}</TableCell>
-                            <TableCell>{row.expertiseClassification}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.playerName}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.gameName}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.churn}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.gameEngagement}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.winProbability}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.expertiseClassification}</TableCell>
                         </TableRow>
                     ))}
                 </TableBody>

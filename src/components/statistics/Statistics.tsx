@@ -12,7 +12,7 @@ import {getStatisticsByGender} from "../../services/getStatisticsByGender.ts";
 import {PlayerGameStatistic} from "../../model/PlayerGameStatistic.ts";
 import {getStatisticsByCountry} from "../../services/getStatisticsByCountry.ts";
 import StatisticsLoadingData from "./StatisticsLoadingData.tsx";
-import {getAllGameNames} from "../../services/getGameNames.ts";
+import {useGameNames} from "../../hooks/useGameNames.ts";
 
 const Statistics = () => {
 
@@ -33,11 +33,7 @@ const Statistics = () => {
     const defaultFilterGameName = "BattleShip";
     const defaultFilterGender = Gender.MALE;
 
-
-    const { data: gameNames } = useQuery({
-        queryKey: ['game-names'],
-        queryFn: getAllGameNames
-    });
+    const { data: gameNames } = useGameNames();
 
     const { isError, isLoading, isSuccess, data } = useQuery({
         queryKey: ['statistics'],
@@ -278,13 +274,21 @@ const Statistics = () => {
                     padding: 0,
                 }}
             >
+                <Typography
+                    variant="h4" // Makes the header larger
+                    sx={{
+                        marginTop: 16, // Adds spacing from the top of the container
+                    }}
+                >
+                    Filter By
+                </Typography>
                 <Box
                     sx={{
                         display: 'flex',
                         justifyContent: 'center',
                         gap: 2,
                         flexWrap: 'wrap',
-                        marginTop: '10%',
+                        marginTop: 3,
                     }}
                 >
                     <Button variant="contained" onClick={() => handleFilterChange(filterGameNameText)}>Game Name</Button>
@@ -496,6 +500,8 @@ const Statistics = () => {
                 padding: 0,
             }}
         >
+
+            <Typography>Filter Statistics</Typography>
             <Box
                 sx={{
                     display: 'flex',
