@@ -152,6 +152,7 @@ const Predictions = () => {
                             value={gameName}
                             onChange={(e) => setGameName(e.target.value)}
                             sx={{
+                                textAlign: "center",
                                 backgroundColor: "white",
                                 borderColor: "white",
                                 "& .MuiOutlinedInput-root": {
@@ -229,6 +230,9 @@ const Predictions = () => {
                                 width: "100%",
                                 marginLeft: 0,
                             },
+                            "& .MuiInputBase-input": {
+                                textAlign: "center",
+                            },
                         }}
                         placeholder="Filter by player name"
                     />
@@ -291,6 +295,7 @@ const Predictions = () => {
                             sx={{
                                 backgroundColor: "white",
                                 borderColor: "white",
+                                textAlign: "center",
                                 "& .MuiOutlinedInput-root": {
                                     "& fieldset": {
                                         borderColor: "#ccc",
@@ -337,83 +342,6 @@ const Predictions = () => {
                         }}
                     />
                 </Box>
-
-                {/* Expertise Level Filter */}
-                {/*<Box*/}
-                {/*    sx={{*/}
-                {/*        display: "flex",*/}
-                {/*        alignItems: "center",*/}
-                {/*        width: "80%",*/}
-                {/*        gap: 2,*/}
-                {/*        "@media (max-width: 768px)": {*/}
-                {/*            flexDirection: "column",*/}
-                {/*            width: "100%",*/}
-                {/*            gap: 1,*/}
-                {/*        },*/}
-                {/*    }}*/}
-                {/*>*/}
-                {/*    <FormControl*/}
-                {/*        variant="outlined"*/}
-                {/*        sx={{*/}
-                {/*            width: "50%",*/}
-                {/*            marginLeft: "25%",*/}
-                {/*            "@media (max-width: 768px)": {*/}
-                {/*                width: "100%",*/}
-                {/*                marginLeft: 0,*/}
-                {/*            },*/}
-                {/*        }}*/}
-                {/*    >*/}
-                {/*        <Select*/}
-                {/*            value={expertise}*/}
-                {/*            onChange={(e) => setExpertise(e.target.value)}*/}
-                {/*            sx={{*/}
-                {/*                backgroundColor: "white",*/}
-                {/*                borderColor: "white",*/}
-                {/*                "& .MuiOutlinedInput-root": {*/}
-                {/*                    "& fieldset": {*/}
-                {/*                        borderColor: "#ccc",*/}
-                {/*                    },*/}
-                {/*                },*/}
-                {/*                "&:hover .MuiOutlinedInput-root": {*/}
-                {/*                    "& fieldset": {*/}
-                {/*                        borderColor: "#888",*/}
-                {/*                    },*/}
-                {/*                },*/}
-                {/*            }}*/}
-                {/*        >*/}
-                {/*            <MenuItem value={ExpertiseClassification.NOVICE}>Novice</MenuItem>*/}
-                {/*            <MenuItem value={ExpertiseClassification.INTERMEDIATE}>Intermediate</MenuItem>*/}
-                {/*            <MenuItem value={ExpertiseClassification.EXPERT}>Expert</MenuItem>*/}
-                {/*        </Select>*/}
-                {/*    </FormControl>*/}
-                {/*    <FormControlLabel*/}
-                {/*        control={*/}
-                {/*            <Checkbox*/}
-                {/*                checked={expertiseChecked}*/}
-                {/*                onChange={(e) => setExpertiseChecked(e.target.checked)}*/}
-                {/*                sx={{*/}
-                {/*                    color: "white",*/}
-                {/*                    "&.Mui-checked": {*/}
-                {/*                        color: "white",*/}
-                {/*                    },*/}
-                {/*                    "& .MuiSvgIcon-root": {*/}
-                {/*                        fill: "white",*/}
-                {/*                    },*/}
-                {/*                    "&:hover": {*/}
-                {/*                        backgroundColor: "transparent",*/}
-                {/*                    },*/}
-                {/*                }}*/}
-                {/*            />*/}
-                {/*        }*/}
-                {/*        label="Player level"*/}
-                {/*        sx={{*/}
-                {/*            marginLeft: 2,*/}
-                {/*            "@media (max-width: 768px)": {*/}
-                {/*                marginLeft: 0,*/}
-                {/*            },*/}
-                {/*        }}*/}
-                {/*    />*/}
-                {/*</Box>*/}
 
                 {/* Filter Apply Button */}
                 <Button

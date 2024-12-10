@@ -18,7 +18,7 @@ const PredictionsTable: React.FC<PredictionsTableProps> = ({ data }) => {
                         <TableCell sx={{textAlign:"center"}}>Churn(%)</TableCell>
                         <TableCell sx={{textAlign:"center"}}>Game engagement(%)</TableCell>
                         <TableCell sx={{textAlign:"center"}}>Win probability(%)</TableCell>
-                        <TableCell sx={{textAlign:"center"}}>Expertise classification</TableCell>
+                        <TableCell sx={{textAlign:"center"}}>Player level</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
