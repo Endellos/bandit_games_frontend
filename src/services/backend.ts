@@ -1,6 +1,6 @@
 import axios from "axios";
-import {Game} from "../model/Game.ts";
 import {addAccessTokenToAuthHeader, getToken} from "./auth.ts";
+import {Game} from "../model/Game.ts";
 
 
 const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL
@@ -11,16 +11,64 @@ const token = getToken() || undefined;  // Convert null to undefined if no token
 addAccessTokenToAuthHeader(token); // Add the token to the default axios headers if it exists
 
 
-export async function fetchGameById(id: string): Promise<Game> {
+const fetchWithRetry = async (url: string, retries = 3, delay = 1000): Promise<any> => {
+    for (let attempt = 0; attempt < retries; attempt++) {
+        try {
+            const response = await axios.get(url, {headers: {Authorization: `Bearer ${getToken()}`}});
+            return response.data;
+        } catch (error) {
+            console.error(`Attempt ${attempt + 1} failed. Retrying...`);
+            if (attempt === retries - 1) throw error;
+            await new Promise((resolve) => setTimeout(resolve, delay)); // Wait before retrying
+        }
+    }
+};
+
+export async function fetchUserProfile(userId: string) {
     try {
-        const response = await axios.get<Game>(`${BACKEND_CORE_URL}/games/${id}`);
-        return response.data;
+        const accessToken = getToken();
+        if (!accessToken) {
+            throw new Error('Access token is missing.');
+        }
+
+        // Use fetchWithRetry to handle retry logic
+        const userProfile = await fetchWithRetry(`${BACKEND_CORE_URL}/user/${userId}`, 3, 1000);
+        return userProfile; // Return user profile data
     } catch (error) {
-        console.error(`Error fetching game with ID ${id}`, error);
-        throw error;
+        console.error('Failed to fetch user profile after retries:', error);
+        throw error; // Throw the error after retries fail
     }
 }
 
+export const fetchGameById = async (name: string): Promise<Game> => {
+    const response = await axios.get(`${BACKEND_CORE_URL}/store/single-games/${name}`);
+    const game = response.data;
+
+    return {
+        id: game.id,
+        name: game.name,
+        description: game.description,
+        genre: game.genre,
+        price: `$${Number(game.price).toFixed(2)}`, // Ensure price is a number
+        releaseDate: game.releaseDate,
+        rating: game.rating,
+        ageLimit: game.ageLimit,
+    };
+};
+
+export const fetchGames = async (): Promise<Game[]> => {
+    const response = await axios.get(`${BACKEND_CORE_URL}/store/all-games`);
+    return response.data.map((game: Game) => ({
+        id: game.id,
+        name: game.name,
+        description: game.description,
+        genre: game.genre,
+        price: `$${Number(game.price).toFixed(2)}`, // Ensure price is a number
+        releaseDate: game.releaseDate,
+        rating: game.rating,
+        ageLimit: game.ageLimit,
+    }));
+};
 
 export const fetchKeycloakUserInfo = async (accessToken: string) => {
     try {

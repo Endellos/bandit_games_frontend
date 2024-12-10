@@ -1,30 +1,90 @@
-import {Grid} from "@mui/material";
+import {Box, CircularProgress, Drawer, Fab, Typography} from "@mui/material";
 import {GameCard} from "./GameCard.tsx";
-import games from "../model/Games.ts";
-import {Game} from "../model/Game.ts";
+import {useGames} from "../hooks/useGames";
 import "./Store.scss";
+import {useState} from "react";
+import {Cart} from "./Cart.tsx";
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+
 
 const Store = () => {
+    const {data: games, isLoading, isError, error} = useGames();
+    const [isCartOpen, setCartOpen] = useState(false); // State for controlling drawer visibility
+
+    if (isLoading) {
+        return (
+            <Box
+                sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    height: "100vh",
+                    backgroundColor: "#1f1f1f",
+                }}
+            >
+                <CircularProgress size={50}/>
+            </Box>
+        );
+    }
+
+    if (isError) {
+        return (
+            <Box
+                sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    height: "100vh",
+                    backgroundColor: "#1f1f1f",
+                }}
+            >
+                <Typography variant="h6" color="error">
+                    {error instanceof Error ? error.message : "An unknown error occurred"}
+                </Typography>
+            </Box>
+        );
+    }
+
     return (
         <div className="store-container">
-            <Grid
-                container
-                spacing={3} // Adds space between grid items
-                className="store-grid"
+            {/* View Cart Button */}
+            <Fab
+                variant="extended"
+                onClick={() => setCartOpen(true)} // Open the drawer
+                color="primary"
+                style={{
+                    position: "fixed",
+                    top: "100px",
+                    right: "20px",
+                    zIndex: 1000,
+                }}
             >
-                {games.map((game: Game) => (
-                    <Grid
-                        item
-                        xs={12}
-                        sm={6}
-                        md={4}
-                        lg={3}
-                        key={game.id}
-                    >
-                        <GameCard game={game}/>
-                    </Grid>
+                <ShoppingCartIcon style={{marginRight: "8px"}}/>
+                Cart
+            </Fab>
+
+            {/* Drawer for the Cart */}
+            <Drawer
+                anchor="right"
+                open={isCartOpen}
+                onClose={() => setCartOpen(false)} // Close the drawer
+                PaperProps={{
+                    style: {
+                        width: "300px", // Set the drawer width
+                        padding: "20px",
+                        backgroundColor: "#f9f9f9",
+                    },
+                }}
+            >
+                <Cart/>
+            </Drawer>
+
+            {/* Store Grid */}
+            <div className="store-grid">
+                {games?.map((game) => (
+                    <GameCard game={game} key={game.id} setCartVisible={setCartOpen}/>
                 ))}
-            </Grid>
+            </div>
         </div>
     );
 };

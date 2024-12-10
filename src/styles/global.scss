@@ -19,10 +19,16 @@ a {
 
 .container {
   display: flex;
+  flex-wrap: wrap; /* Ensures the cards wrap to the next line if there's no space */
+  justify-content: center; /* Centers the cards horizontally */
+  align-items: flex-start; /* Aligns the cards at the top */
+  gap: 20px; /* Adds consistent spacing between cards */
+  padding: 20px; /* Adds padding around the container */
 }
-
 
 .contentContainer {
   padding: 5px 20px;
-  width: 100%;
+  width: 100%; /* Ensures it takes up the full available width */
+  max-width: 1200px; /* Optional: limits the container's width */
+  margin: 0 auto; /* Centers the container on the page */
 }

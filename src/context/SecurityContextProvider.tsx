@@ -1,8 +1,8 @@
-import { ReactNode, useEffect, useState } from 'react';
+import {ReactNode, useEffect, useState} from 'react';
 import SecurityContext from './SecurityContext';
 import Keycloak from 'keycloak-js';
-import { addAccessTokenToAuthHeader, storeToken } from '../services/auth';
-import { registerUserWithBackend } from "./SendUserInfo.ts";
+import {addAccessTokenToAuthHeader, storeToken} from '../services/auth';
+import {registerUserWithBackend} from "./SendUserInfo.ts";
 
 
 interface IWithChildren {
@@ -20,7 +20,7 @@ const keycloakConfig = {
 const keycloak: Keycloak = new Keycloak(keycloakConfig);
 
 
-export default function SecurityContextProvider({ children }: IWithChildren) {
+export default function SecurityContextProvider({children}: IWithChildren) {
     const [loggedInUser, setLoggedInUser] = useState<{ name: string; userId: string; roles: string[] } | undefined>(
         undefined
     );
@@ -28,11 +28,10 @@ export default function SecurityContextProvider({ children }: IWithChildren) {
     console.log("Logged In User:", loggedInUser);
 
 
-
     useEffect(() => {
         const initializeKeycloak = async () => {
             try {
-                const authenticated = await keycloak.init({ onLoad: 'check-sso' });
+                const authenticated = await keycloak.init({onLoad: 'check-sso'});
 
                 if (authenticated) {
                     const token = keycloak.token!;
@@ -46,11 +45,11 @@ export default function SecurityContextProvider({ children }: IWithChildren) {
                     const userId = tokenParsed?.sub as string;
                     const roles = tokenParsed?.realm_access?.roles || [];
 
-                    setLoggedInUser({ name, userId, roles });
+                    setLoggedInUser({name, userId, roles});
 
-                    registerUserWithBackend(tokenParsed).catch((error) => {
-                        console.error('Backend registration failed:', error);
-                    });
+                    console.log('Registering user if necessary...');
+                    await registerUserWithBackend(tokenParsed);
+
                 }
             } catch (error) {
                 console.error('Keycloak initialization failed', error);
@@ -59,12 +58,6 @@ export default function SecurityContextProvider({ children }: IWithChildren) {
 
         initializeKeycloak();
     }, []);
-
-
-
-
-
-
 
 
     const logout = (callback?: () => void) => {
