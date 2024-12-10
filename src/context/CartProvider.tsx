@@ -1,5 +1,5 @@
 import {ReactNode, useState} from "react";
-import {Game} from "../model/Game.ts";
+import Game from "../model/Game.ts";
 import {CartContext} from "./CartContext.tsx";
 
 interface CartProviderProps {

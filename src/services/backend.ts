@@ -1,12 +1,11 @@
 import axios from "axios";
 import {addAccessTokenToAuthHeader, getToken} from "./auth.ts";
-import {Game} from "../model/Game.ts";
+import Game from "../model/Game.ts";
 
 
 const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL
 const KEYCLOAK_URL: string = import.meta.env.VITE_KC_URL
 
-// Setup Axios defaults
 const token = getToken() || undefined;  // Convert null to undefined if no token exists
 addAccessTokenToAuthHeader(token); // Add the token to the default axios headers if it exists
 
@@ -32,8 +31,7 @@ export async function fetchUserProfile(userId: string) {
         }
 
         // Use fetchWithRetry to handle retry logic
-        const userProfile = await fetchWithRetry(`${BACKEND_CORE_URL}/user/${userId}`, 3, 1000);
-        return userProfile; // Return user profile data
+        return await fetchWithRetry(`${BACKEND_CORE_URL}/user/${userId}`, 3, 1000); // Return user profile data
     } catch (error) {
         console.error('Failed to fetch user profile after retries:', error);
         throw error; // Throw the error after retries fail

@@ -1,16 +1,4 @@
-/*
-
-export interface Game {
-    id: number;
-    name: string;
-    image: string;
-    attributes: string[];
-    price: string;
-}
-*/
-
-
-export interface Game {
+interface Game {
     id: number;
     name: string;
     description: string;
@@ -20,3 +8,5 @@ export interface Game {
     rating: number;
     ageLimit: number;
 }
+
+export default Game;
