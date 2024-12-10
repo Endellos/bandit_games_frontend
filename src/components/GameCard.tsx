@@ -12,7 +12,7 @@ import {
     Typography,
 } from "@mui/material";
 import {useNavigate} from "react-router-dom";
-import {Game} from "../model/Game.ts";
+import Game from "../model/Game.ts";
 import {useGame} from "../hooks/useGames";
 import "./GameCard.scss";
 import {getGameImage} from "../utils/gameImageMapping.ts";

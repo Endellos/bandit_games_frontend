@@ -1,5 +1,5 @@
 import {createContext} from "react";
-import {Game} from "../model/Game";
+import Game from "../model/Game";
 
 interface CartContextProps {
     cart: Game[];

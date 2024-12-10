@@ -35,7 +35,9 @@ import {countries} from "../model/Countries.ts";
 import {fetchUserProfile} from "../services/backend.ts";
 import Friend from "../model/Friend.ts";
 import UserData from "../model/UserData.ts";
-import {Game} from "../model/Game.ts";
+import Game from "../model/Game.ts";
+import playerAvatar from '../assets/player-avatar.png';
+
 
 const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL;
 
@@ -291,7 +293,8 @@ export const Profile = () => {
                                 <CardHeader
                                     avatar={
                                         <Avatar
-                                            src={userData.avatar}
+                                            src={playerAvatar}  //Temporary avatar
+                                            // src={userData.avatar}
                                             sx={{
                                                 width: 150,
                                                 height: 150,

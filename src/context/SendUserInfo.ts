@@ -1,6 +1,6 @@
 import axios from 'axios';
 import {getToken} from '../services/auth.ts';
-import tokenParsed from "../model/TokenParsed.ts";
+import {KeycloakTokenParsed} from 'keycloak-js';
 
 const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL;
 
@@ -35,7 +35,10 @@ async function checkIfUserExists(userId: string, accessToken: string): Promise<b
 }
 
 // Registration function to send user data to the backend
-export async function registerUserWithBackend(tokenParsed: tokenParsed) {
+export async function registerUserWithBackend(tokenParsed?: KeycloakTokenParsed) {
+    if (!tokenParsed) {
+        throw new Error('Invalid tokenParsed object. Cannot register user.');
+    }
     try {
         const accessToken = getToken();
         if (!accessToken) {
@@ -43,7 +46,7 @@ export async function registerUserWithBackend(tokenParsed: tokenParsed) {
         }
 
         const userData: UserRegistrationData = {
-            userId: tokenParsed.sub,
+            userId: tokenParsed.sub || 'unknown-id',
             username: tokenParsed.preferred_username || 'unknown',
             email: tokenParsed.email || 'unknown@example.com',
             firstName: tokenParsed.given_name || 'Unknown',
@@ -79,10 +82,3 @@ export async function registerUserWithBackend(tokenParsed: tokenParsed) {
         throw error;
     }
 }
-
-/*
-// Function to check if the user is already registered locally
-export function isUserRegisteredLocally(userId: string): boolean {
-    return localStorage.getItem(`user_${userId}_registered`) === 'true';
-}
-*/
