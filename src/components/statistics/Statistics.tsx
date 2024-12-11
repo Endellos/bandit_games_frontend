@@ -480,6 +480,14 @@ const Statistics = () => {
                     </Box>
                 )}
 
+                <Typography
+                    variant="h4" // Makes the header larger
+                    sx={{
+                        marginTop: 8, // Adds spacing from the top of the container
+                    }}
+                >
+                    Statistics
+                </Typography>
                 <StatisticsTable data={mockData} />
             </Box>
         )

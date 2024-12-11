@@ -9,7 +9,7 @@ interface StatisticsTableProps {
 const StatisticsTable: React.FC<StatisticsTableProps> = ({ data }) => {
 
     return (
-        <TableContainer component={Paper} sx={{ width: "80%", marginTop: "5%" }}>
+        <TableContainer component={Paper} sx={{ width: "80%", marginTop:4}}>
             <Table sx={{ minWidth: 650 }} aria-label="analytics data table">
                 <TableHead>
                     <TableRow>
