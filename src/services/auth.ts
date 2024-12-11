@@ -65,7 +65,7 @@ export async function refreshToken(refreshTokenUrl: string): Promise<string | nu
         const token = getToken();
         if (!token || isTokenExpired(token)) {
             console.warn('Token is expired or not available; attempting to refresh.');
-            const response = await axios.post(refreshTokenUrl, { token });
+            const response = await axios.post(refreshTokenUrl, {token});
             const newToken = response.data.token;
             storeToken(newToken);
             addAccessTokenToAuthHeader(newToken);
