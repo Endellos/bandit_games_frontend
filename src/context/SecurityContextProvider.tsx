@@ -64,7 +64,7 @@ export default function SecurityContextProvider({children}: IWithChildren) {
         keycloak.logout().then(() => {
             setLoggedInUser(undefined);
             if (callback) {
-                localStorage.removeItem("alreadyDirected");
+                localStorage.removeItem("alreadyRedirected");
                 localStorage.removeItem("authToken");
                 callback();
             }
@@ -73,6 +73,7 @@ export default function SecurityContextProvider({children}: IWithChildren) {
 
     const login = async () => {
         try {
+            localStorage.clear();
             await keycloak.login();
         } catch (error) {
             console.error("Keycloak login failed", error);
