@@ -271,9 +271,9 @@ import {
 } from "chart.js";
 import { Bar } from "react-chartjs-2";
 import { Box, Typography, Paper } from "@mui/material";
-import { useQuery } from "@tanstack/react-query";
-import { getMostPlayedGames } from "../../services/getMostPlayedGames.ts";
-import { getTopPlayersPerGame } from "../../services/getTopPlayersPerGame.ts";
+// import { useQuery } from "@tanstack/react-query";
+// import { getMostPlayedGames } from "../../services/getMostPlayedGames.ts";
+// import { getTopPlayersPerGame } from "../../services/getTopPlayersPerGame.ts";
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
@@ -340,15 +340,15 @@ export const Analytics = () => {
         },
     };
 
-    const { data: mostPlayedGames } = useQuery({
-        queryKey: ['most-played-games'],
-        queryFn: getMostPlayedGames,
-    });
-
-    const { data: topPlayersPerGame } = useQuery({
-        queryKey: ['top-players-per-game'],
-        queryFn: getTopPlayersPerGame,
-    });
+    // const { data: mostPlayedGames } = useQuery({
+    //     queryKey: ['most-played-games'],
+    //     queryFn: getMostPlayedGames,
+    // });
+    //
+    // const { data: topPlayersPerGame } = useQuery({
+    //     queryKey: ['top-players-per-game'],
+    //     queryFn: getTopPlayersPerGame,
+    // });
 
     return (
         <Box
