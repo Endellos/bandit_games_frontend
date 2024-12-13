@@ -14,6 +14,7 @@ import StorePage from "./pages/StorePage.tsx";
 import AnalyticsPage from "./pages/AnalyticsPage.tsx";
 import PredictionsPage from "./pages/PredictionsPage.tsx";
 
+
 const queryClient = new QueryClient();
 
 function Layout() {
