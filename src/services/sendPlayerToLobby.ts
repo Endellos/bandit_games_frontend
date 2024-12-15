@@ -1,16 +1,16 @@
 import axios from "axios";
 
-const BASE_URL = `http://localhost:8090/api/truck/`;
+const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL
 
 export async function sendPlayerToLobby(playerId: string, gameId: string) {
-    const SEND_PLAYER_TO_LOBBY_URL = `${BASE_URL}lobby/queue`;
+    const SEND_PLAYER_TO_LOBBY_URL = `${BACKEND_CORE_URL}/truck/lobby/queue`;
 
     const payload = {
         playerId,
         gameId,
     };
 
-    const { data } = await axios.post<boolean>(SEND_PLAYER_TO_LOBBY_URL, payload, {
+    const {data} = await axios.post<boolean>(SEND_PLAYER_TO_LOBBY_URL, payload, {
         headers: {
             'Content-Type': 'application/json',
         },

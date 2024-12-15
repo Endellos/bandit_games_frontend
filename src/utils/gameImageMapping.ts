@@ -9,8 +9,6 @@ export const GAME_IMAGES: { [key: string]: string } = {
     "Street Fighter": "src/assets/logo-streetfighter.png",
     "Tetris": "src/assets/logo-tetris.png",
     "Zelda": "src/assets/logo-zelda.png",
-
-
 };
 
 export const getGameImage = (gameName: string): string => {
