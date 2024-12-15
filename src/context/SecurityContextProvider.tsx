@@ -11,7 +11,7 @@ interface IWithChildren {
 
 // in the following lines I have added the keycloak configuration for connecting to the authentication server and later extracting the user information from the token and use this information to persisit a new user to the database in the backend application
 const keycloakConfig = {
-    url: 'https://104.40.146.31:8443/admin/master/console/',
+    url: 'https://104.40.146.31:8443',
     realm: 'BG',
     clientId: 'battleship',
 };
