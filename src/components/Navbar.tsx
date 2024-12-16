@@ -38,6 +38,16 @@ export const Navbar = () => {
                         >
                             Game Store
                         </button>
+                        {/* Show only to normal-player */}
+                        {hasRole("normal-player") && !hasRole("admin") && (
+                            <button
+                                className="nav-button"
+                                onClick={() => navigate("/profile")}
+                                style={{cursor: 'pointer'}}
+                            >
+                                My Profile
+                            </button>
+                        )}
                         {/* Show only to admin users */}
                         {hasRole("admin") && (
                             <button
@@ -69,7 +79,18 @@ export const Navbar = () => {
                                 onClick={() => navigate("/predictions")}
                                 style={{cursor: "pointer"}}
                             >
-                               Predictions
+                                Predictions
+                            </button>
+                        )}
+
+                        {/* Show only to admin users */}
+                        {hasRole("admin") && (
+                            <button
+                                className="nav-button"
+                                onClick={() => navigate("/add-game")}
+                                style={{cursor: "pointer"}}
+                            >
+                                Add New Game
                             </button>
                         )}
 

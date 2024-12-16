@@ -1,6 +1,7 @@
-import {useQuery} from "@tanstack/react-query";
+import {useMutation, useQuery} from "@tanstack/react-query";
 import Game from "../model/Game"; // Adjust the import path as needed
-import {fetchGameById, fetchGames} from "../services/backend"; // Adjust the import path as needed
+import {fetchGameById, fetchGames, uploadGameMetadata} from "../services/backend";
+import {useQueryClient} from "react-query";
 
 export function useGames() {
     return useQuery<Game[], Error>({
@@ -18,5 +19,20 @@ export function useGame(name: string) {
         enabled: !!name,  // Only run if name is provided
         staleTime: 5 * 60 * 1000, // 5 minutes
         refetchOnWindowFocus: false,
+    });
+}
+
+export function useUploadGame() {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: uploadGameMetadata, // Backend function for POST request
+        onSuccess: () => {
+            // Invalidate the 'games' query to refetch the updated game list
+            queryClient.invalidateQueries({queryKey: ["games"]});
+        },
+        onError: (error) => {
+            console.error("Error uploading game:", error);
+        },
     });
 }

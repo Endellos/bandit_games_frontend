@@ -13,6 +13,7 @@ import HomePage from "./pages/HomePage.tsx";
 import StorePage from "./pages/StorePage.tsx";
 import AnalyticsPage from "./pages/AnalyticsPage.tsx";
 import PredictionsPage from "./pages/PredictionsPage.tsx";
+import AddGamePage from "./pages/AddGamePage.tsx";
 
 
 const queryClient = new QueryClient();
@@ -41,7 +42,8 @@ function App() {
                             <Route index element={<HomePage/>}/>
                             <Route
                                 path="/store"
-                                element={<RouteGuard allowedRoles={["normal-player", "admin"]}><StorePage/></RouteGuard>}
+                                element={<RouteGuard
+                                    allowedRoles={["normal-player", "admin"]}><StorePage/></RouteGuard>}
                             />
                             <Route
                                 path="/store/:id"
@@ -59,6 +61,10 @@ function App() {
                             <Route
                                 path="/predictions"
                                 element={<RouteGuard allowedRoles={["admin"]}><PredictionsPage/></RouteGuard>}
+                            />
+                            <Route
+                                path="/add-game"
+                                element={<RouteGuard allowedRoles={["normal-player"]}><AddGamePage/></RouteGuard>}
                             />
                             <Route
                                 path="/profile"

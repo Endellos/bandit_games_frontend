@@ -68,6 +68,40 @@ export const fetchGames = async (): Promise<Game[]> => {
     }));
 };
 
+
+export const uploadGameMetadata = async (gameData: {
+    name: string;
+    description: string;
+    genre: string;
+    price: number;
+    releaseDate: string;
+    rating: number;
+    ageLimit: number;
+}): Promise<Game> => {
+    const accessToken = getToken();
+
+    if (!accessToken) {
+        throw new Error("Access token is missing. Please log in again.");
+    }
+
+    try {
+        const response = await axios.post(
+            `${BACKEND_CORE_URL}/store/uploadGameMetadata`,
+            gameData,
+            {
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    "Content-Type": "application/json",
+                },
+            }
+        );
+        return response.data;
+    } catch (error) {
+        console.error("Error uploading game metadata:", error);
+        throw error;
+    }
+};
+
 export const fetchKeycloakUserInfo = async (accessToken: string) => {
     try {
         const response = await axios.get(
