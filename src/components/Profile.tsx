@@ -303,7 +303,7 @@ export const Profile = () => {
                                         />
                                     }
                                     title={<Typography
-                                        variant="h5">{userData.username} {userData.lastName}</Typography>}
+                                        variant="h5">{userData.firstName} {userData.lastName}</Typography>}
                                     subheader={
                                         <Typography sx={{color: "#bbb"}}>
                                             Email: {userData.email}
