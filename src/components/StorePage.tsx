@@ -7,7 +7,7 @@ import {Cart} from "./Cart.tsx";
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 
 
-const Store = () => {
+const StorePage = () => {
     const {data: games, isLoading, isError, error} = useGames();
     const [isCartOpen, setCartOpen] = useState(false); // State for controlling drawer visibility
 
@@ -88,7 +88,7 @@ const Store = () => {
                 <Cart/>
             </Drawer>
 
-            {/* Store Grid */}
+            {/* StorePage Grid */}
             <Box style={{
                 display: "flex",
                 flexWrap: "wrap",
@@ -106,4 +106,4 @@ const Store = () => {
     );
 };
 
-export default Store;
+export default StorePage;

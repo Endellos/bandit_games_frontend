@@ -11,7 +11,7 @@ import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import {getGameImage} from "../utils/gameImageMapping.ts";
 import Game from "../model/Game.ts";
 
-const GameDetail = () => {
+const GameDetailPage = () => {
     const {name} = useParams<{ name: string }>(); // Get game name from URL
     const [game, setGame] = useState<Game | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
@@ -198,4 +198,4 @@ const GameDetail = () => {
     );
 };
 
-export default GameDetail;
+export default GameDetailPage;

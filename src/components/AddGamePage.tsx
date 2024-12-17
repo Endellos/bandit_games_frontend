@@ -3,7 +3,7 @@ import {Box, Button, CircularProgress, Paper, Rating, TextField, Typography} fro
 import {useNavigate} from "react-router-dom";
 import {uploadGameMetadata} from "../services/backend.ts";
 
-const AddGameForm = () => {
+const AddGamePage = () => {
     const [formData, setFormData] = useState({
         name: "",
         description: "",
@@ -184,4 +184,4 @@ const AddGameForm = () => {
     );
 };
 
-export default AddGameForm;
+export default AddGamePage;

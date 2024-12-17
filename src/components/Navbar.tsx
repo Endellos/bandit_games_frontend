@@ -3,7 +3,7 @@ import {useNavigate} from "react-router-dom";
 import {AppBar, Avatar, Box, Button, IconButton, Menu, MenuItem, Toolbar, Typography} from "@mui/material";
 import SecurityContext from "../context/SecurityContext.ts";
 
-export const Navbar = () => {
+const Navbar = () => {
     const navigate = useNavigate();
     const {logout, login, register, loggedInUser} = useContext(SecurityContext);
     const hasRole = (role: string) => loggedInUser?.roles.includes(role);
@@ -77,7 +77,7 @@ export const Navbar = () => {
                                 </>
                             )}
 
-                            {/* Profile Picture and Menu */}
+                            {/* ProfilePage Picture and Menu */}
                             <IconButton onClick={handleMenuOpen} color="inherit">
                                 <Avatar alt={loggedInUser.name} src="/src/assets/profile-pic.png"/>
                             </IconButton>
@@ -112,3 +112,5 @@ export const Navbar = () => {
         </AppBar>
     );
 };
+
+export default Navbar;

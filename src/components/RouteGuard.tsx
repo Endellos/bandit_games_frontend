@@ -7,7 +7,7 @@ export interface RouteGuardProps {
     allowedRoles?: string[];
 }
 
-export function RouteGuard({children, allowedRoles = []}: RouteGuardProps) {
+function RouteGuard({children, allowedRoles = []}: RouteGuardProps) {
     const {isAuthenticated, loggedInUser} = useContext(SecurityContext);
     console.log("Authenticated:", isAuthenticated());
     console.log("User roles:", loggedInUser?.roles);
@@ -28,3 +28,5 @@ export function RouteGuard({children, allowedRoles = []}: RouteGuardProps) {
 
     return <>{children}</>;
 }
+
+export default RouteGuard;

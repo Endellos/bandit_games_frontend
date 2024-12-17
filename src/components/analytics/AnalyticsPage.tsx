@@ -14,7 +14,7 @@
 //
 // ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 //
-// export const Analytics = () => {
+// export const AnalyticsPage = () => {
 //     const games = [
 //         { name: "Game A", plays: 150, topPlayers: ["Player 1", "Player 2", "Player 3"] },
 //         { name: "Game B", plays: 120, topPlayers: ["Player 4", "Player 5", "Player 6"] },
@@ -123,7 +123,7 @@
 //                         textAlign: "center",
 //                     }}
 //                 >
-//                     Analytics
+//                     AnalyticsPage
 //                 </Typography>
 //             </Box>
 //
@@ -224,66 +224,22 @@
 // };
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-import {
-    Chart as ChartJS,
-    BarElement,
-    CategoryScale,
-    LinearScale,
-    Tooltip,
-    Legend,
-} from "chart.js";
-import { Bar } from "react-chartjs-2";
-import { Box, Typography, Paper } from "@mui/material";
+import {BarElement, CategoryScale, Chart as ChartJS, Legend, LinearScale, Tooltip,} from "chart.js";
+import {Bar} from "react-chartjs-2";
+import {Box, Paper, Typography} from "@mui/material";
 // import { useQuery } from "@tanstack/react-query";
 // import { getMostPlayedGames } from "../../services/getMostPlayedGames.ts";
 // import { getTopPlayersPerGame } from "../../services/getTopPlayersPerGame.ts";
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
-export const Analytics = () => {
+const AnalyticsPage = () => {
     const games = [
-        { name: "Game A", plays: 150, topPlayers: ["Player 1", "Player 2", "Player 3"] },
-        { name: "Game B", plays: 120, topPlayers: ["Player 4", "Player 5", "Player 6"] },
-        { name: "Game C", plays: 90, topPlayers: ["Player 7", "Player 8", "Player 9"] },
-        { name: "Game D", plays: 50, topPlayers: ["Player 10", "Player 11", "Player 12"] },
-        { name: "Game E", plays: 40, topPlayers: ["Player 13", "Player 14", "Player 15"] },
+        {name: "Game A", plays: 150, topPlayers: ["Player 1", "Player 2", "Player 3"]},
+        {name: "Game B", plays: 120, topPlayers: ["Player 4", "Player 5", "Player 6"]},
+        {name: "Game C", plays: 90, topPlayers: ["Player 7", "Player 8", "Player 9"]},
+        {name: "Game D", plays: 50, topPlayers: ["Player 10", "Player 11", "Player 12"]},
+        {name: "Game E", plays: 40, topPlayers: ["Player 13", "Player 14", "Player 15"]},
     ];
 
     const chartData = {
@@ -361,7 +317,7 @@ export const Analytics = () => {
                 bgcolor: "rgba(75, 192, 192, 0.2)",
                 padding: 1,
                 overflowY: "auto",
-                paddingTop: { xs: "100px", sm: "120px", md: "140px" },
+                paddingTop: {xs: "100px", sm: "120px", md: "140px"},
             }}
         >
             {/* Header */}
@@ -392,11 +348,11 @@ export const Analytics = () => {
             <Box
                 sx={{
                     display: "flex",
-                    flexDirection: { xs: "column", sm: "row" },
+                    flexDirection: {xs: "column", sm: "row"},
                     width: "100%",
                     justifyContent: "space-between",
                     marginTop: 3,
-                    paddingX: { xs: 2, sm: 5 },
+                    paddingX: {xs: 2, sm: 5},
                     gap: 2,
                 }}
             >
@@ -421,7 +377,7 @@ export const Analytics = () => {
                         variant="h3"
                         gutterBottom
                         sx={{
-                            fontSize: { xs: "1.5rem", sm: "2rem" }, // Make title responsive
+                            fontSize: {xs: "1.5rem", sm: "2rem"}, // Make title responsive
                             fontWeight: "bold",
                             textAlign: "center",
                             overflowWrap: "break-word", // Prevent overflow
@@ -430,8 +386,8 @@ export const Analytics = () => {
                         Top 5 Played Games
                     </Typography>
 
-                    <Box sx={{ width: "100%", height: "100%" }}>
-                        <Bar data={chartData} options={chartOptions} />
+                    <Box sx={{width: "100%", height: "100%"}}>
+                        <Bar data={chartData} options={chartOptions}/>
                     </Box>
                 </Paper>
 
@@ -454,7 +410,7 @@ export const Analytics = () => {
                 >
                     <Typography variant="h3" gutterBottom
                                 sx={{
-                                    fontSize: { xs: "2rem", sm: "2rem" }, // Make title responsive
+                                    fontSize: {xs: "2rem", sm: "2rem"}, // Make title responsive
                                     fontWeight: "bold",
                                     textAlign: "center",
                                     overflowWrap: "break-word", // Prevent overflow
@@ -483,13 +439,13 @@ export const Analytics = () => {
                                     textAlign: "center",
                                 }}
                             >
-                                <Typography variant="h5" sx={{ fontSize: "2rem", fontWeight: "bold" }}>
+                                <Typography variant="h5" sx={{fontSize: "2rem", fontWeight: "bold"}}>
                                     {game.name}
                                 </Typography>
 
-                                <ol style={{ paddingLeft: "0", listStylePosition: "inside", fontSize: "1.2rem" }}>
+                                <ol style={{paddingLeft: "0", listStylePosition: "inside", fontSize: "1.2rem"}}>
                                     {game.topPlayers.map((player, playerIndex) => (
-                                        <li key={playerIndex} style={{ fontSize: "1.2rem" }}>
+                                        <li key={playerIndex} style={{fontSize: "1.2rem"}}>
                                             {player}
                                         </li>
                                     ))}
@@ -502,3 +458,5 @@ export const Analytics = () => {
         </Box>
     );
 };
+
+export default AnalyticsPage;

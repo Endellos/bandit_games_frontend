@@ -12,7 +12,7 @@ interface DecodedToken {
     sub: string;
 }
 
-const Home = () => {
+const HomePage = () => {
     const {login, loggedInUser} = useContext(SecurityContext);
     const navigate = useNavigate();
     const authToken = localStorage.getItem("authToken");
@@ -185,4 +185,4 @@ const Home = () => {
     );
 };
 
-export default Home;
+export default HomePage;

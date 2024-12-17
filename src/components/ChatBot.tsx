@@ -16,7 +16,7 @@ import SendIcon from "@mui/icons-material/Send";
 import CloseIcon from "@mui/icons-material/Close";
 import useChatBot from "../hooks/useChatBot.ts";
 
-export const Chatbot = () => {
+const Chatbot = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<string[]>([]);
     const [input, setInput] = useState("");
@@ -157,3 +157,5 @@ export const Chatbot = () => {
         </>
     );
 };
+
+export default Chatbot;

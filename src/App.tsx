@@ -1,19 +1,19 @@
 import "./styles/global.scss";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {BrowserRouter, Outlet, Route, Routes} from "react-router-dom";
-import {Navbar} from "./components/Navbar.tsx";
+import Navbar from "./components/Navbar.tsx";
 import Footer from "./components/Footer.tsx";
-import StatisticsPage from "./pages/StatisticsPage.tsx";
-import {Chatbot} from "./components/ChatBot.tsx";
-import GameDetail from "./components/GameDetail.tsx";
-import {RouteGuard} from "./components/RouteGuard.tsx";
+import StatisticsPage from "./components/statistics/StatisticsPage.tsx";
+import Chatbot from "./components/ChatBot.tsx";
+import GameDetailPage from "./components/GameDetailPage.tsx";
+import RouteGuard from "./components/RouteGuard.tsx";
 import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
-import ProfilePage from "./pages/ProfilePage.tsx";
-import HomePage from "./pages/HomePage.tsx";
-import StorePage from "./pages/StorePage.tsx";
-import AnalyticsPage from "./pages/AnalyticsPage.tsx";
-import PredictionsPage from "./pages/PredictionsPage.tsx";
-import AddGamePage from "./pages/AddGamePage.tsx";
+import ProfilePage from "./components/ProfilePage.tsx";
+import HomePage from "./components/HomePage.tsx";
+import StorePage from "./components/StorePage.tsx";
+import AnalyticsPage from "./components/analytics/AnalyticsPage.tsx";
+import PredictionsPage from "./components/predictions/PredictionsPage.tsx";
+import AddGamePage from "./components/AddGamePage.tsx";
 
 
 const queryClient = new QueryClient();
@@ -48,7 +48,7 @@ function App() {
                             />
                             <Route
                                 path="/store/:name"
-                                element={<RouteGuard allowedRoles={["normal-player"]}><GameDetail/></RouteGuard>}
+                                element={<RouteGuard allowedRoles={["normal-player"]}><GameDetailPage/></RouteGuard>}
                             />
                             <Route
                                 path="/statistics"
