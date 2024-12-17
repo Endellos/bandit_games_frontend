@@ -37,6 +37,7 @@ function App() {
         <QueryClientProvider client={queryClient}>
             <SecurityContextProvider> {/* Wrap the whole app */}
                 <BrowserRouter>
+
                     <Routes>
                         <Route path="/" element={<Layout/>}>
                             <Route index element={<HomePage/>}/>
@@ -46,7 +47,7 @@ function App() {
                                     allowedRoles={["normal-player", "admin"]}><StorePage/></RouteGuard>}
                             />
                             <Route
-                                path="/store/:id"
+                                path="/store/:name"
                                 element={<RouteGuard allowedRoles={["normal-player"]}><GameDetail/></RouteGuard>}
                             />
                             <Route
