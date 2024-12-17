@@ -1,4 +1,3 @@
-import "./Home.scss";
 import { useNavigate } from "react-router-dom";
 import battleshipImage from "../assets/battleship-image.jpeg";
 import secondBattleshipImage from "../assets/Battleships.jpeg";
