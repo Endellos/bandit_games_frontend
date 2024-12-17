@@ -1,7 +1,6 @@
-import {useMutation, useQuery} from "@tanstack/react-query";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import Game from "../model/Game"; // Adjust the import path as needed
 import {fetchGameById, fetchGames, uploadGameMetadata} from "../services/backend";
-import {useQueryClient} from "react-query";
 
 export function useGames() {
     return useQuery<Game[], Error>({

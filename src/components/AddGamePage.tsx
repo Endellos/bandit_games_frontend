@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import {Box, Button, CircularProgress, Paper, Rating, TextField, Typography} from "@mui/material";
 import {useNavigate} from "react-router-dom";
-import {uploadGameMetadata} from "../services/backend.ts";
+import {useUploadGame} from "../hooks/useGames"; // Import the custom hook
 
 const AddGamePage = () => {
     const [formData, setFormData] = useState({
@@ -14,10 +14,9 @@ const AddGamePage = () => {
         ageLimit: "",
     });
 
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+    const {mutate: uploadGame, isPending} = useUploadGame(); // Use the custom hook
     const navigate = useNavigate();
-
+    const [error, setError] = useState<string | null>(null);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const {name, value} = e.target;
@@ -30,38 +29,34 @@ const AddGamePage = () => {
     const handleRatingChange = (_event: React.SyntheticEvent, newValue: number | null) => {
         setFormData((prev) => ({
             ...prev,
-            rating: newValue || 0, // Update rating or set to 0
+            rating: newValue || 0,
         }));
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        setIsLoading(true);
         setError(null);
 
-        try {
-            const payload = {
-                name: formData.name,
-                description: formData.description,
-                genre: formData.genre.toUpperCase(),
-                price: parseFloat(formData.price),
-                releaseDate: formData.releaseDate,
-                rating: formData.rating,
-                ageLimit: parseInt(formData.ageLimit),
-            };
+        const payload = {
+            name: formData.name,
+            description: formData.description,
+            genre: formData.genre.toUpperCase(),
+            price: parseFloat(formData.price),
+            releaseDate: formData.releaseDate,
+            rating: formData.rating,
+            ageLimit: parseInt(formData.ageLimit),
+        };
 
-            console.log("Payload Sent:", payload);
-
-            // Call the centralized method in backend.ts
-            await uploadGameMetadata(payload);
-
-            navigate("/store"); // Redirect to the store page after success
-        } catch (err) {
-            console.error("Error while uploading the game:", err);
-            setError("Failed to add the game. Please try again.");
-        } finally {
-            setIsLoading(false);
-        }
+        // Use the mutation function to upload game
+        uploadGame(payload, {
+            onSuccess: () => {
+                navigate("/store"); // Redirect to store after success
+            },
+            onError: (error) => {
+                console.error("Error uploading game:", error);
+                setError("Failed to add the game. Please try again.");
+            },
+        });
     };
 
     return (
@@ -72,10 +67,10 @@ const AddGamePage = () => {
                 justifyContent: "center",
                 alignItems: "center",
                 minHeight: "100vh",
-                padding: "20px",
-                boxSizing: "border-box",
-                backgroundColor: "#121212", // Dark background
                 minWidth: "100vw", // Ensures full width
+                padding: "20px",
+                backgroundColor: "#121212",
+                boxSizing: "border-box",
             }}
         >
             <Paper
@@ -149,7 +144,6 @@ const AddGamePage = () => {
                         required
                     />
 
-                    {/* Rating Input */}
                     <Box display="flex" flexDirection="column" gap={1}>
                         <Typography variant="body1" fontWeight="bold">
                             Rating:
@@ -174,8 +168,8 @@ const AddGamePage = () => {
                     />
 
                     <Box mt={2} display="flex" justifyContent="center">
-                        <Button variant="contained" color="primary" type="submit" disabled={isLoading}>
-                            {isLoading ? <CircularProgress size={24}/> : "Add Game"}
+                        <Button variant="contained" color="primary" type="submit" disabled={isPending}>
+                            {isPending ? <CircularProgress size={24} color="inherit"/> : "Add Game"}
                         </Button>
                     </Box>
                 </form>

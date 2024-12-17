@@ -77,7 +77,7 @@ const GameDetailPage = () => {
     }
 
     return (
-        <Box sx={{padding: "150px", maxWidth: "1200px", margin: "auto"}}>
+        <Box sx={{padding: "50px", maxWidth: "1200px", margin: "100px 0 0 0"}}>
             {/* Game Title */}
             <Typography
                 variant="h3"
@@ -99,6 +99,7 @@ const GameDetailPage = () => {
                     boxShadow: 4,
                     borderRadius: 3,
                     overflow: "hidden",
+                    marginBottom: "40px",
                 }}
             >
                 {/* Image Section */}
@@ -107,7 +108,7 @@ const GameDetailPage = () => {
                     sx={{
                         width: {xs: "100%", md: "50%"},
                         objectFit: "cover",
-                        height: {xs: "300px", md: "auto"},
+                        height: "400px",
                     }}
                     image={gameImage}
                     alt={game?.name}
@@ -119,7 +120,7 @@ const GameDetailPage = () => {
                     sx={{
                         display: "flex",
                         flexDirection: "column",
-                        justifyContent: "space-between",
+                        justifyContent: "center",
                         width: {md: "50%"},
                         padding: "20px",
                     }}
@@ -172,7 +173,7 @@ const GameDetailPage = () => {
                             display: "flex",
                             gap: 2,
                             marginTop: "20px",
-                            justifyContent: "space-between",
+                            justifyContent: "center",
                         }}
                     >
                         <Button
