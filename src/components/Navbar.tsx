@@ -1,6 +1,6 @@
-import {useContext} from "react";
+import {useContext, useState} from "react";
 import {useNavigate} from "react-router-dom";
-import {AppBar, Box, Button, IconButton, Toolbar, Typography} from "@mui/material";
+import {AppBar, Avatar, Box, Button, IconButton, Menu, MenuItem, Toolbar, Typography} from "@mui/material";
 import SecurityContext from "../context/SecurityContext.ts";
 
 export const Navbar = () => {
@@ -8,108 +8,101 @@ export const Navbar = () => {
     const {logout, login, register, loggedInUser} = useContext(SecurityContext);
     const hasRole = (role: string) => loggedInUser?.roles.includes(role);
 
+    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+
+    // Open profile menu
+    const handleMenuOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
+        setAnchorEl(event.currentTarget);
+    };
+
+    // Close profile menu
+    const handleMenuClose = () => {
+        setAnchorEl(null);
+    };
+
     return (
         <AppBar position="fixed" color="primary" elevation={5} sx={{
             background: "linear-gradient(90deg, #1A1A1A, #000000)", // Dark gray to black gradient
             color: "#FFD700",
         }}>
             <Toolbar>
+                {/* Logo */}
                 <IconButton
                     edge="start"
                     color="inherit"
                     aria-label="logo"
                     onClick={() => navigate("/")}
-                    sx={{
-                        mr: 2,
-                    }}
-
+                    sx={{mr: 2}}
                 >
                     <img src="/src/assets/logo.png" alt="Logo" style={{width: 80, height: 80}}/>
                 </IconButton>
+
+                {/* Title */}
                 <Typography variant="h6" component="div" sx={{
-                    flexGrow: 1, fontWeight: "bold", letterSpacing: "1px", fontFamily: "Nunito, sans-serif",
+                    flexGrow: 1,
+                    fontWeight: "bold",
+                    letterSpacing: "1px",
+                    fontFamily: "Nunito, sans-serif",
                 }}>
                     Bandit Online Games
                 </Typography>
+
+                {/* Buttons */}
                 <Box sx={{display: "flex", gap: 2}}>
                     {loggedInUser ? (
                         <>
-                            <Button color="inherit" onClick={() => navigate("/store")} sx={{
-                                "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
-                                fontFamily: "Nunito, sans-serif",
-
-                            }}>
+                            <Button color="inherit" onClick={() => navigate("/store")}>
                                 Game Store
                             </Button>
                             {hasRole("normal-player") && !hasRole("admin") && (
-                                <Button color="inherit" onClick={() => navigate("/profile")} sx={{
-                                    "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
-                                    fontFamily: "Nunito, sans-serif",
-
-                                }}>
+                                <Button color="inherit" onClick={() => navigate("/profile")}>
                                     My Profile
                                 </Button>
                             )}
 
                             {hasRole("admin") && (
                                 <>
-                                    <Button color="inherit" onClick={() => navigate("/statistics")} sx={{
-                                        "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
-                                        fontFamily: "Nunito, sans-serif",
-
-                                    }}>
+                                    <Button color="inherit" onClick={() => navigate("/statistics")}>
                                         Statistics
                                     </Button>
-                                    <Button color="inherit" onClick={() => navigate("/analytics")} sx={{
-                                        "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
-                                        fontFamily: "Nunito, sans-serif",
-
-                                    }}>
+                                    <Button color="inherit" onClick={() => navigate("/analytics")}>
                                         Analytics
                                     </Button>
-                                    <Button color="inherit" onClick={() => navigate("/predictions")} sx={{
-                                        "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
-                                        fontFamily: "Nunito, sans-serif",
-
-                                    }}>
+                                    <Button color="inherit" onClick={() => navigate("/predictions")}>
                                         Predictions
                                     </Button>
-                                    <Button color="inherit" onClick={() => navigate("/add-game")} sx={{
-                                        "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
-                                        fontFamily: "Nunito, sans-serif",
-
-                                    }}>
+                                    <Button color="inherit" onClick={() => navigate("/add-game")}>
                                         Add New Game
                                     </Button>
                                 </>
                             )}
-                            <Typography variant="body1" sx={{
-                                mr: 2, fontFamily: "Nunito, sans-serif",
-                            }}>
-                                Hello, {loggedInUser.name}
-                            </Typography>
-                            <Button color="inherit" onClick={() => logout(() => navigate("/"))} sx={{
-                                "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
-                                fontFamily: "Nunito, sans-serif",
 
-                            }}>
-                                Logout
-                            </Button>
+                            {/* Profile Picture and Menu */}
+                            <IconButton onClick={handleMenuOpen} color="inherit">
+                                <Avatar alt={loggedInUser.name} src="/src/assets/profile-pic.png"/>
+                            </IconButton>
+
+                            {/* Dropdown Menu */}
+                            <Menu
+                                anchorEl={anchorEl}
+                                open={Boolean(anchorEl)}
+                                onClose={handleMenuClose}
+                            >
+                                <MenuItem onClick={() => navigate("/profile")}>My Profile</MenuItem>
+                                <MenuItem onClick={() => {
+                                    logout(() => navigate("/"));
+                                    handleMenuClose();
+                                }}>
+                                    Logout
+                                </MenuItem>
+                            </Menu>
                         </>
                     ) : (
                         <>
-                            <Button color="inherit" onClick={() => login()} sx={{
-                                "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
-                                fontFamily: "Nunito, sans-serif",
-
-                            }}>
+                            <Button color="inherit" onClick={() => login()}>
                                 Log In
                             </Button>
-                            <Button color="inherit" onClick={() => register()} sx={{
-                                "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
-                                fontFamily: "Nunito, sans-serif",
-
-                            }}>
+                            <Button color="inherit" onClick={() => register()}>
                                 Sign Up
                             </Button>
                         </>

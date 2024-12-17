@@ -218,7 +218,16 @@ export const Profile = () => {
 
 
     return (
-        <Box>
+        <Box sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "top",
+            minHeight: "100vh", // Ensures full height
+            minWidth: "100vw", // Ensures full width
+            padding: "50px 10px", // Padding on all sides
+            boxSizing: "border-box",
+            backgroundColor: "#121212",
+        }}>
             <Dialog open={isFormOpen && !isProfileComplete} maxWidth="sm" fullWidth>
                 <DialogTitle>Complete Your Profile</DialogTitle>
                 <DialogContent>

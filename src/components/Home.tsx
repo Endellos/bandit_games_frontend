@@ -5,10 +5,8 @@ import {useMutation, useQuery} from "@tanstack/react-query";
 import {jwtDecode} from "jwt-decode";
 import SecurityContext from "../context/SecurityContext.ts";
 import {sendPlayerToLobby} from "../services/sendPlayerToLobby.ts";
-import battleshipImage from "../assets/battleship-image.jpeg";
-import secondBattleshipImage from "../assets/Battleships.jpeg";
-import bismarckImage from "../assets/Bismarck Ship.jpeg";
 import {getGameId} from "../services/getGameId.ts";
+import {Box, Button, Typography} from "@mui/material";
 
 interface DecodedToken {
     sub: string;
@@ -59,22 +57,131 @@ const Home = () => {
     };
 
     return (
-        <div className="home">
-            <div className="landingPageBox">
-                <div className="imageContainer">
-                    <img src={battleshipImage} alt="Battleship Game" className="battleshipImage"/>
-                    <img src={bismarckImage} alt="Bismarck Ship" className="battleshipImage"/>
-                    <img src={secondBattleshipImage} alt="Another Battleship Game" className="battleshipImage"/>
-                </div>
-                <h1 className="title">Welcome to Bandit Online Games!</h1>
-                <p className="subtitle">
+        <Box
+            sx={{
+                position: "relative",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                height: "100vh",
+                width: "100vw",
+                backgroundImage: `url('/src/assets/battleship-1.png')`,
+                backgroundRepeat: "no-repeat",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                textAlign: "center",
+                color: "#fff",
+                overflow: "hidden",
+                "::before": {
+                    content: '""',
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    width: "100%",
+                    height: "100%",
+                    background: "linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9))",
+                    zIndex: 1,
+                },
+            }}
+        >
+            <Box sx={{
+                position: "relative",
+                zIndex: 2,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "20px",
+            }}>
+                {/* Image Container */}
+                {/*<Box
+                    sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        gap: "20px",
+                        marginBottom: "20px",
+                        flexWrap: "wrap",
+                    }}
+                >
+                    <img
+                        src={battleshipImage}
+                        alt="Battleship Game"
+                        style={{
+                            width: "40%",
+                            maxWidth: "300px",
+                            borderRadius: "10px",
+                            zIndex: 2,
+                        }}
+                    />
+                    <img
+                        src={bismarckImage}
+                        alt="Bismarck Ship"
+                        style={{
+                            width: "40%",
+                            maxWidth: "300px",
+                            borderRadius: "10px",
+                            zIndex: 2,
+                        }}
+                    />
+                    <img
+                        src={secondBattleshipImage}
+                        alt="Another Battleship Game"
+                        style={{
+                            width: "40%",
+                            maxWidth: "300px",
+                            borderRadius: "10px",
+                            zIndex: 2,
+                        }}
+                    />
+                </Box>
+*/}
+                {/* Title */}
+                <Typography
+                    variant="h3"
+                    sx={{
+                        fontWeight: "bold",
+                        marginBottom: "20px",
+                        color: "#fff",
+                    }}
+                >
+                    Welcome to Bandit Online Games!
+                </Typography>
+
+                {/* Subtitle */}
+                <Typography
+                    variant="h6"
+                    sx={{
+                        color: "#ddd",
+                        marginBottom: "40px",
+                    }}
+                >
                     Join the largest board game community and challenge your friends online.
-                </p>
-                <button className="playNowButton" id={gameId} onClick={handleLogin}>
+                </Typography>
+
+                <Button
+                    onClick={handleLogin}
+                    variant="contained"
+                    sx={{
+                        backgroundColor: "#ff5722",
+                        color: "#fff",
+                        padding: "15px 50px",
+                        fontSize: "1.5rem",
+                        fontWeight: "bold",
+                        borderRadius: "8px",
+                        boxShadow: "0 5px 15px rgba(255, 87, 34, 0.5)",
+                        transition: "all 0.3s ease-in-out",
+                        "&:hover": {
+                            backgroundColor: "#ff784e",
+                            transform: "scale(1.05)",
+                            boxShadow: "0 10px 20px rgba(255, 87, 34, 0.7)",
+                        },
+                    }}
+                >
                     Play BattleShip Now!
-                </button>
-            </div>
-        </div>
+                </Button>
+            </Box>
+        </Box>
     );
 };
 
