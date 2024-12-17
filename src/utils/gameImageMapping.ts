@@ -1,16 +1,14 @@
 export const GAME_IMAGES: { [key: string]: string } = {
-    "BattleShip": "src/assets/logo-battleship.png",
-    "Clue": "src/assets/logo-clue.png",
-    "DonkeyKong": "src/assets/logo-donkey.png",
-    "Mario": "src/assets/logo-mario.png",
-    "Pac-Man": "src/assets/logo-pacman.png",
-    "Pong": "src/assets/logo-tennis.webp",
-    "Sonic": "src/assets/logo-sonic.png",
-    "Street Fighter": "src/assets/logo-streetfighter.png",
-    "Tetris": "src/assets/logo-tetris.png",
-    "Zelda": "src/assets/logo-zelda.png",
-
-
+    "BattleShip": new URL("../assets/logo-battleship.png", import.meta.url).href,
+    "Clue": new URL("../assets/logo-clue.png", import.meta.url).href,
+    "DonkeyKong": new URL("../assets/logo-donkey.png", import.meta.url).href,
+    "Mario": new URL("../assets/logo-mario.png", import.meta.url).href,
+    "Pac-Man": new URL("../assets/logo-pacman.png", import.meta.url).href,
+    "Pong": new URL("../assets/logo-tennis.webp", import.meta.url).href,
+    "Sonic": new URL("../assets/logo-sonic.png", import.meta.url).href,
+    "Street Fighter": new URL("../assets/logo-streetfighter.png", import.meta.url).href,
+    "Tetris": new URL("../assets/logo-tetris.png", import.meta.url).href,
+    "Zelda": new URL("../assets/logo-zelda.png", import.meta.url).href,
 };
 
 export const getGameImage = (gameName: string): string => {

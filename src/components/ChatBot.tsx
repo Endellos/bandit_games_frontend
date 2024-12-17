@@ -16,7 +16,7 @@ import SendIcon from "@mui/icons-material/Send";
 import CloseIcon from "@mui/icons-material/Close";
 import useChatBot from "../hooks/useChatBot.ts";
 
-export const Chatbot = () => {
+const Chatbot = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<string[]>([]);
     const [input, setInput] = useState("");
@@ -48,13 +48,15 @@ export const Chatbot = () => {
                 onClick={toggleChat}
                 style={{
                     position: "fixed",
-                    bottom: "50px",
-                    right: "50px",
+                    bottom: "40px",
+                    right: "30px",
                     backgroundColor: "#4caf50", // Theme green
                     color: "white",
                     zIndex: 1000,
                     boxShadow: "0 4px 10px rgba(0, 0, 0, 0.3)",
                     borderRadius: "50%",
+                    width: "50px",
+                    height: "50px",
                 }}
             >
                 <ChatIcon/>
@@ -157,3 +159,5 @@ export const Chatbot = () => {
         </>
     );
 };
+
+export default Chatbot;
