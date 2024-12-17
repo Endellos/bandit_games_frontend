@@ -5,14 +5,14 @@ import StatisticsTable from "./StatisticsTable.tsx";
 import { downloadCSV } from "../../utils/csvUtils.ts";
 import { getAllStatistics } from "../../services/getAllStatistics.ts";
 import { Gender } from "../../model/Gender.ts";
-import {getStatisticsByGameName} from "../../services/getStatisticsByGameName.ts";
-import {getStatisticsByPlayerName} from "../../services/getStatisticsByPlayerName.ts";
 import {getStatisticsByAge} from "../../services/getStatisticsByAge.ts";
 import {getStatisticsByGender} from "../../services/getStatisticsByGender.ts";
 import {PlayerGameStatistic} from "../../model/PlayerGameStatistic.ts";
 import {getStatisticsByCountry} from "../../services/getStatisticsByCountry.ts";
 import StatisticsLoadingData from "./StatisticsLoadingData.tsx";
 import {useGameNames} from "../../hooks/useGameNames.ts";
+import {useStatisticsByGameName} from "../../hooks/useGetStatisticsByGameName.ts";
+import {useStatisticsByPlayerName} from "../../hooks/useGetStatisticsByPlayerName.ts";
 
 const Statistics = () => {
 
@@ -47,17 +47,17 @@ const Statistics = () => {
         }
     };
 
-    const { isLoading: statisticsByGameNameLoading, data: statisticsByGameName, isFetched: statisticsByGameNameFetched} = useQuery({
-        queryKey: ['statistics-game-name'],
-        queryFn: () => getStatisticsByGameName(filterValue),
-        enabled: filterByGameName,
-    });
+    const {
+        isLoading: statisticsByGameNameLoading,
+        data: statisticsByGameName,
+        isFetched: statisticsByGameNameFetched,
+    } = useStatisticsByGameName(filterValue, filterByGameName);
 
-    const { isLoading: statisticsByPlayerNameLoading, data: statisticsByPlayerName, isFetched: statisticsByPlayerNameFetched} = useQuery({
-        queryKey: ['statistics-player-name'],
-        queryFn: () => getStatisticsByPlayerName(filterValue),
-        enabled: filterByPlayerName,
-    });
+    const {
+        isLoading: statisticsByPlayerNameLoading,
+        data: statisticsByPlayerName,
+        isFetched: statisticsByPlayerNameFetched,
+    } = useStatisticsByPlayerName(filterValue, filterByPlayerName);
 
     const { isLoading: statisticsByAgeLoading, data: statisticsByAge, isFetched: statisticsByAgeFetched} = useQuery({
         queryKey: ['statistics-age'],
