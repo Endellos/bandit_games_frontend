@@ -138,30 +138,7 @@ export const ProfilePage = () => {
             [name]: value,
         }));
     };
-
-    /*    const renderGameAchievements = (gameAchievements: { [key: string]: Achievement[] }) => {
-            return Object.entries(gameAchievements).map(([gameKey, achievements]) => (
-                <Card key={gameKey} sx={{backgroundColor: "#1f1f1f", color: "#fff", marginBottom: 2}}>
-                    <CardHeader title={`${gameKey.split('(')[0]} Achievements`}/>
-                    <Divider sx={{backgroundColor: "#444"}}/>
-                    <CardContent>
-                        {achievements.map((achievement, index) => (
-                            <Chip
-                                key={index}
-                                label={achievement.achievementName}
-                                color={achievement.locked ? "default" : "primary"}
-                                sx={{
-                                    margin: "5px",
-                                    backgroundColor: achievement.locked ? "#444" : "#4caf50",
-                                    color: "#fff"
-                                }}
-                            />
-                        ))}
-                    </CardContent>
-                </Card>
-            ));
-        };*/
-
+    
     const renderFriendsList = (friends: Friend[]) => {
         return (
             <Card sx={{backgroundColor: "#1f1f1f", color: "#fff"}}>
