@@ -77,7 +77,7 @@ const GameDetail = () => {
     }
 
     return (
-        <Box sx={{padding: "20px", maxWidth: "1200px", margin: "auto"}}>
+        <Box sx={{padding: "150px", maxWidth: "1200px", margin: "auto"}}>
             {/* Game Title */}
             <Typography
                 variant="h3"

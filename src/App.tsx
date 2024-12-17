@@ -20,7 +20,7 @@ const queryClient = new QueryClient();
 
 function Layout() {
     return (
-        <div className="main">
+        <div style={{display: "flex", flexDirection: "column", minHeight: "100vh"}}>
             <Navbar/>
             <div className="container">
                 <Outlet/>

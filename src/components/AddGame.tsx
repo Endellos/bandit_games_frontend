@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import {Box, Button, CircularProgress, Paper, TextField, Typography} from "@mui/material";
+import {Box, Button, CircularProgress, Paper, Rating, TextField, Typography} from "@mui/material";
 import {useNavigate} from "react-router-dom";
 import {uploadGameMetadata} from "../services/backend.ts";
 
@@ -10,7 +10,7 @@ const AddGameForm = () => {
         genre: "",
         price: "",
         releaseDate: "",
-        rating: "",
+        rating: 0,
         ageLimit: "",
     });
 
@@ -18,11 +18,19 @@ const AddGameForm = () => {
     const [error, setError] = useState<string | null>(null);
     const navigate = useNavigate();
 
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const {name, value} = e.target;
         setFormData((prev) => ({
             ...prev,
             [name]: value,
+        }));
+    };
+
+    const handleRatingChange = (_event: React.SyntheticEvent, newValue: number | null) => {
+        setFormData((prev) => ({
+            ...prev,
+            rating: newValue || 0, // Update rating or set to 0
         }));
     };
 
@@ -38,7 +46,7 @@ const AddGameForm = () => {
                 genre: formData.genre.toUpperCase(),
                 price: parseFloat(formData.price),
                 releaseDate: formData.releaseDate,
-                rating: parseFloat(formData.rating),
+                rating: formData.rating,
                 ageLimit: parseInt(formData.ageLimit),
             };
 
@@ -58,63 +66,120 @@ const AddGameForm = () => {
 
     return (
         <Box
-            component={Paper}
-            elevation={3}
-            p={4}
-            m="auto"
-            maxWidth={500}
-            display="flex"
-            flexDirection="column"
-            gap={2}
+            component="div"
+            sx={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                minHeight: "100vh",
+                padding: "20px",
+                boxSizing: "border-box",
+                backgroundColor: "#121212", // Dark background
+                minWidth: "100vw", // Ensures full width
+            }}
         >
-            <Typography variant="h4" textAlign="center" gutterBottom>
-                Add New Game
-            </Typography>
-
-            {error && (
-                <Typography color="error" textAlign="center">
-                    {error}
+            <Paper
+                elevation={4}
+                sx={{
+                    padding: "32px",
+                    width: "100%",
+                    maxWidth: "600px",
+                    borderRadius: "12px",
+                }}
+            >
+                <Typography
+                    variant="h4"
+                    textAlign="center"
+                    gutterBottom
+                    sx={{color: "#1A1A1A", fontWeight: "bold"}}
+                >
+                    Add New Game
                 </Typography>
-            )}
 
-            <form onSubmit={handleSubmit}>
-                <TextField label="Game Title" name="name" value={formData.name} onChange={handleChange} fullWidth
-                           required/>
-                <TextField label="Description" name="description" value={formData.description} onChange={handleChange}
-                           fullWidth required/>
-                <TextField label="Genre" name="genre" value={formData.genre} onChange={handleChange} fullWidth
-                           required/>
-                <TextField label="Price" name="price" type="number" value={formData.price} onChange={handleChange}
-                           fullWidth required/>
-                <TextField
-                    label="Release Date"
-                    name="releaseDate"
-                    type="date"
-                    InputLabelProps={{shrink: true}}
-                    value={formData.releaseDate}
-                    onChange={handleChange}
-                    fullWidth
-                    required
-                />
-                <TextField
-                    label="Rating"
-                    name="rating"
-                    type="number"
-                    inputProps={{step: "0.1"}}
-                    value={formData.rating}
-                    onChange={handleChange}
-                    fullWidth
-                    required
-                />
-                <TextField label="Age Limit" name="ageLimit" type="number" value={formData.ageLimit}
-                           onChange={handleChange} fullWidth required/>
+                {error && (
+                    <Typography color="error" textAlign="center" mb={2}>
+                        {error}
+                    </Typography>
+                )}
 
-                <Box mt={2} display="flex" justifyContent="center">
-                    <Button variant="contained" color="primary" type="submit" disabled={isLoading}>
-                        {isLoading ? <CircularProgress size={24}/> : "Add Game"}
-                    </Button>
-                </Box>
-            </form>
+                <form onSubmit={handleSubmit} style={{display: "flex", flexDirection: "column", gap: "20px"}}>
+                    <TextField
+                        label="Game Title"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        fullWidth
+                        required
+                    />
+                    <TextField
+                        label="Description"
+                        name="description"
+                        multiline
+                        rows={3}
+                        value={formData.description}
+                        onChange={handleChange}
+                        fullWidth
+                        required
+                    />
+                    <TextField
+                        label="Genre"
+                        name="genre"
+                        value={formData.genre}
+                        onChange={handleChange}
+                        fullWidth
+                        required
+                    />
+                    <TextField
+                        label="Price (€)"
+                        name="price"
+                        type="number"
+                        value={formData.price}
+                        onChange={handleChange}
+                        fullWidth
+                        required
+                    />
+                    <TextField
+                        label="Release Date"
+                        name="releaseDate"
+                        type="date"
+                        InputLabelProps={{shrink: true}}
+                        value={formData.releaseDate}
+                        onChange={handleChange}
+                        fullWidth
+                        required
+                    />
+
+                    {/* Rating Input */}
+                    <Box display="flex" flexDirection="column" gap={1}>
+                        <Typography variant="body1" fontWeight="bold">
+                            Rating:
+                        </Typography>
+                        <Rating
+                            name="rating"
+                            value={formData.rating}
+                            onChange={handleRatingChange}
+                            precision={0.5}
+                            max={5}
+                        />
+                    </Box>
+
+                    <TextField
+                        label="Age Limit"
+                        name="ageLimit"
+                        type="number"
+                        value={formData.ageLimit}
+                        onChange={handleChange}
+                        fullWidth
+                        required
+                    />
+
+                    <Box mt={2} display="flex" justifyContent="center">
+                        <Button variant="contained" color="primary" type="submit" disabled={isLoading}>
+                            {isLoading ? <CircularProgress size={24}/> : "Add Game"}
+                        </Button>
+                    </Box>
+                </form>
+            </Paper>
         </Box>
     );
 };

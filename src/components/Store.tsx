@@ -46,7 +46,16 @@ const Store = () => {
     }
 
     return (
-        <div className="store-container">
+        <Box style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            minHeight: "100vh", // Ensures full height
+            minWidth: "100vw", // Ensures full width
+            padding: "100px 20px",
+            boxSizing: "border-box",
+            backgroundColor: "#121212",
+        }}>
             {/* View Cart Button */}
             <Fab
                 variant="extended"
@@ -80,12 +89,20 @@ const Store = () => {
             </Drawer>
 
             {/* Store Grid */}
-            <div className="store-grid">
+            <Box style={{
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "center",
+                alignItems: "center", // Centers items vertically in the container
+                gap: "24px",
+                maxWidth: "1200px",
+                width: "100%",
+            }}>
                 {games?.map((game) => (
                     <GameCard game={game} key={game.id} setCartVisible={setCartOpen}/>
                 ))}
-            </div>
-        </div>
+            </Box>
+        </Box>
     );
 };
 

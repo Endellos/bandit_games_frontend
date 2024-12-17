@@ -1,29 +1,28 @@
-import {AppBar, Toolbar, Typography} from "@mui/material";
+import {Box, Typography} from "@mui/material";
 
 const Footer = () => (
-    <AppBar
-        position="fixed"
-        elevation={5}
+    <Box
+        component="footer"
         sx={{
-            top: "auto",
-            bottom: 0,
-            background: "linear-gradient(90deg, #000000, #1A1A1A)", // Dark black to gray gradient
+            mt: "auto", // Pushes the footer to the bottom
+            background: "linear-gradient(90deg, #000000, #1A1A1A)", // Black gradient
+            color: "#FFD700", // Golden text
+            textAlign: "center",
+            py: 2, // Adds vertical padding
+            px: 1, // Adds horizontal padding
         }}
     >
-        <Toolbar sx={{justifyContent: "center"}}>
-            <Typography
-                variant="body2"
-                sx={{
-                    fontWeight: "bold",
-                    letterSpacing: "0.5px",
-                    color: "#FFD700",
-                    fontFamily: "Raleway, sans-serif",
-                }}
-            >
-                © {new Date().getFullYear()} Bandit Games. All rights reserved.
-            </Typography>
-        </Toolbar>
-    </AppBar>
+        <Typography
+            variant="body2"
+            sx={{
+                fontWeight: "bold",
+                letterSpacing: "0.5px",
+                fontFamily: "Raleway, sans-serif",
+            }}
+        >
+            © {new Date().getFullYear()} Bandit Games. All rights reserved.
+        </Typography>
+    </Box>
 );
 
 export default Footer;
