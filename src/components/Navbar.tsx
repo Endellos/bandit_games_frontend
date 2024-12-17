@@ -1,129 +1,121 @@
-import "./Navbar.scss";
-import {useNavigate} from "react-router-dom";
 import {useContext} from "react";
+import {useNavigate} from "react-router-dom";
+import {AppBar, Box, Button, IconButton, Toolbar, Typography} from "@mui/material";
 import SecurityContext from "../context/SecurityContext.ts";
-
-const animations = ["colorBounce", "spinScale", "wigglePop"];
 
 export const Navbar = () => {
     const navigate = useNavigate();
-    const {logout, login, register, loggedInUser} = useContext(SecurityContext); // Access logout, login, register, and loggedInUser
+    const {logout, login, register, loggedInUser} = useContext(SecurityContext);
     const hasRole = (role: string) => loggedInUser?.roles.includes(role);
 
     return (
-        <div className="navbar">
-            <div className="logo">
-                <img src="/src/assets/logo.png" alt="Logo" className="shake-logo"/>
-                <span className="logo-text">
-                    {"Bandit Online Games".split("").map((letter, index) => (
-                        <span
-                            key={index}
-                            className={`letter ${animations[index % animations.length]}`}
-                            style={{animationDelay: `${index * 0.2}s`}}
-                        >
-                            {letter === " " ? "\u00A0" : letter}
-                        </span>
-                    ))}
-                </span>
-            </div>
+        <AppBar position="fixed" color="primary" elevation={5} sx={{
+            background: "linear-gradient(90deg, #1A1A1A, #000000)", // Dark gray to black gradient
+            color: "#FFD700",
+        }}>
+            <Toolbar>
+                <IconButton
+                    edge="start"
+                    color="inherit"
+                    aria-label="logo"
+                    onClick={() => navigate("/")}
+                    sx={{
+                        mr: 2,
+                    }}
 
-            <div className="nav-buttons">
-                {loggedInUser ? (
-                    <>
-                        {/* Show only if logged in */}
-                        <button
-                            className="nav-button"
-                            onClick={() => navigate("/store")}
-                            style={{cursor: 'pointer'}}
-                        >
-                            Game Store
-                        </button>
-                        {/* Show only to normal-player */}
-                        {hasRole("normal-player") && !hasRole("admin") && (
-                            <button
-                                className="nav-button"
-                                onClick={() => navigate("/profile")}
-                                style={{cursor: 'pointer'}}
-                            >
-                                My Profile
-                            </button>
-                        )}
-                        {/* Show only to admin users */}
-                        {hasRole("admin") && (
-                            <button
-                                className="nav-button"
-                                onClick={() => navigate("/statistics")}
-                                style={{cursor: "pointer"}}
-                            >
-                                Statistics
-                            </button>
-                        )}
+                >
+                    <img src="/src/assets/logo.png" alt="Logo" style={{width: 80, height: 80}}/>
+                </IconButton>
+                <Typography variant="h6" component="div" sx={{
+                    flexGrow: 1, fontWeight: "bold", letterSpacing: "1px", fontFamily: "Nunito, sans-serif",
+                }}>
+                    Bandit Online Games
+                </Typography>
+                <Box sx={{display: "flex", gap: 2}}>
+                    {loggedInUser ? (
+                        <>
+                            <Button color="inherit" onClick={() => navigate("/store")} sx={{
+                                "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
+                                fontFamily: "Nunito, sans-serif",
 
+                            }}>
+                                Game Store
+                            </Button>
+                            {hasRole("normal-player") && !hasRole("admin") && (
+                                <Button color="inherit" onClick={() => navigate("/profile")} sx={{
+                                    "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
+                                    fontFamily: "Nunito, sans-serif",
 
-                        {/* Show only to admin users */}
-                        {hasRole("admin") && (
-                            <button
-                                className="nav-button"
-                                onClick={() => navigate("/analytics")}
-                                style={{cursor: "pointer"}}
-                            >
-                                Analytics
-                            </button>
-                        )}
+                                }}>
+                                    My Profile
+                                </Button>
+                            )}
 
+                            {hasRole("admin") && (
+                                <>
+                                    <Button color="inherit" onClick={() => navigate("/statistics")} sx={{
+                                        "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
+                                        fontFamily: "Nunito, sans-serif",
 
-                        {/* Show only to admin users */}
-                        {hasRole("admin") && (
-                            <button
-                                className="nav-button"
-                                onClick={() => navigate("/predictions")}
-                                style={{cursor: "pointer"}}
-                            >
-                                Predictions
-                            </button>
-                        )}
+                                    }}>
+                                        Statistics
+                                    </Button>
+                                    <Button color="inherit" onClick={() => navigate("/analytics")} sx={{
+                                        "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
+                                        fontFamily: "Nunito, sans-serif",
 
-                        {/* Show only to admin users */}
-                        {hasRole("admin") && (
-                            <button
-                                className="nav-button"
-                                onClick={() => navigate("/add-game")}
-                                style={{cursor: "pointer"}}
-                            >
-                                Add New Game
-                            </button>
-                        )}
+                                    }}>
+                                        Analytics
+                                    </Button>
+                                    <Button color="inherit" onClick={() => navigate("/predictions")} sx={{
+                                        "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
+                                        fontFamily: "Nunito, sans-serif",
 
-                        <span className="nav-greeting">Hello, {loggedInUser.name}</span>
+                                    }}>
+                                        Predictions
+                                    </Button>
+                                    <Button color="inherit" onClick={() => navigate("/add-game")} sx={{
+                                        "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
+                                        fontFamily: "Nunito, sans-serif",
 
-                        <button
-                            className="nav-button"
-                            onClick={() => logout(() => navigate("/"))}  // Wrap the function call
-                            style={{cursor: 'pointer'}}
-                        >
-                            Logout
-                        </button>
-                    </>
-                ) : (
-                    <>
-                        {/* Show only if not logged in */}
-                        <button
-                            className="nav-button"
-                            onClick={() => login()} // Wrap the function call
-                            style={{cursor: 'pointer'}}
-                        >
-                            Log In
-                        </button>
-                        <button
-                            className="nav-button"
-                            onClick={() => register()} // Wrap the function call
-                            style={{cursor: 'pointer'}}
-                        >
-                            Sign Up
-                        </button>
-                    </>
-                )}
-            </div>
-        </div>
+                                    }}>
+                                        Add New Game
+                                    </Button>
+                                </>
+                            )}
+                            <Typography variant="body1" sx={{
+                                mr: 2, fontFamily: "Nunito, sans-serif",
+                            }}>
+                                Hello, {loggedInUser.name}
+                            </Typography>
+                            <Button color="inherit" onClick={() => logout(() => navigate("/"))} sx={{
+                                "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
+                                fontFamily: "Nunito, sans-serif",
+
+                            }}>
+                                Logout
+                            </Button>
+                        </>
+                    ) : (
+                        <>
+                            <Button color="inherit" onClick={() => login()} sx={{
+                                "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
+                                fontFamily: "Nunito, sans-serif",
+
+                            }}>
+                                Log In
+                            </Button>
+                            <Button color="inherit" onClick={() => register()} sx={{
+                                "&:hover": {backgroundColor: "rgba(255, 255, 255, 0.1)"},
+                                fontFamily: "Nunito, sans-serif",
+
+                            }}>
+                                Sign Up
+                            </Button>
+                        </>
+                    )}
+                </Box>
+            </Toolbar>
+        </AppBar>
     );
 };

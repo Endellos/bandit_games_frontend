@@ -1,28 +1,28 @@
 import "./Home.scss";
-import { useContext, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { jwtDecode } from "jwt-decode";
+import {useCallback, useContext, useEffect} from "react";
+import {useNavigate} from "react-router-dom";
+import {useMutation, useQuery} from "@tanstack/react-query";
+import {jwtDecode} from "jwt-decode";
 import SecurityContext from "../context/SecurityContext.ts";
-import { sendPlayerToLobby } from "../services/sendPlayerToLobby.ts";
+import {sendPlayerToLobby} from "../services/sendPlayerToLobby.ts";
 import battleshipImage from "../assets/battleship-image.jpeg";
 import secondBattleshipImage from "../assets/Battleships.jpeg";
 import bismarckImage from "../assets/Bismarck Ship.jpeg";
-import { getGameId } from "../services/getGameId.ts";
+import {getGameId} from "../services/getGameId.ts";
 
 interface DecodedToken {
     sub: string;
 }
 
 const Home = () => {
-    const { login, loggedInUser } = useContext(SecurityContext);
+    const {login, loggedInUser} = useContext(SecurityContext);
     const navigate = useNavigate();
     const authToken = localStorage.getItem("authToken");
 
     const userId = authToken ? jwtDecode<DecodedToken>(authToken)?.sub : null;
     console.log(userId ? `User ID from token: ${userId}` : "No authToken found in localStorage");
 
-    const { isError, data: gameId } = useQuery({
+    const {isError, data: gameId} = useQuery({
         queryKey: ['gameId', 'Battleship'],
         queryFn: () => getGameId('Battleship'),
         enabled: !!userId,
@@ -30,7 +30,7 @@ const Home = () => {
 
     if (isError) console.log("GameId could not be found");
 
-    const { mutate: handlePlayNowClick } = useMutation({
+    const {mutate: handlePlayNowClick} = useMutation({
         mutationFn: async () => {
             if (!userId || !gameId) throw new Error("User ID or Game ID is missing.");
             return sendPlayerToLobby(userId, gameId);
@@ -62,9 +62,9 @@ const Home = () => {
         <div className="home">
             <div className="landingPageBox">
                 <div className="imageContainer">
-                    <img src={battleshipImage} alt="Battleship Game" className="battleshipImage" />
-                    <img src={bismarckImage} alt="Bismarck Ship" className="battleshipImage" />
-                    <img src={secondBattleshipImage} alt="Another Battleship Game" className="battleshipImage" />
+                    <img src={battleshipImage} alt="Battleship Game" className="battleshipImage"/>
+                    <img src={bismarckImage} alt="Bismarck Ship" className="battleshipImage"/>
+                    <img src={secondBattleshipImage} alt="Another Battleship Game" className="battleshipImage"/>
                 </div>
                 <h1 className="title">Welcome to Bandit Online Games!</h1>
                 <p className="subtitle">

@@ -48,7 +48,7 @@ export const Chatbot = () => {
                 onClick={toggleChat}
                 style={{
                     position: "fixed",
-                    bottom: "50px",
+                    bottom: "100px",
                     right: "50px",
                     backgroundColor: "#4caf50", // Theme green
                     color: "white",
