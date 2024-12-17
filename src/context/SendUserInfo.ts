@@ -69,7 +69,7 @@ export async function registerUserWithBackend(tokenParsed?: KeycloakTokenParsed)
                 },
             });
 
-            // Store registration status in local storage or state management
+            // StorePage registration status in local storage or state management
             localStorage.setItem(`user_${userData.userId}_registered`, 'true');
 
             console.log('User registration successful:', response.data);

@@ -1,8 +1,7 @@
-import React from "react";
 import {Button, Typography} from "@mui/material";
 import {useCart} from "../hooks/useCart";
 
-export const Cart: React.FC = () => {
+export const Cart = () => {
     const {cart, removeFromCart} = useCart();
 
     const total = cart.reduce(
@@ -15,7 +14,10 @@ export const Cart: React.FC = () => {
     };
 
     return (
-        <div style={{display: "flex", flexDirection: "column", height: "100%"}}>
+        <div style={{
+            display: "flex", flexDirection: "column", height: "100%", boxSizing: "border-box",
+            padding: "10px",
+        }}>
             <Typography
                 variant="h4"
                 style={{
@@ -48,6 +50,8 @@ export const Cart: React.FC = () => {
                                 border: "1px solid #ddd",
                                 borderRadius: "5px",
                                 backgroundColor: "#fff",
+                                boxShadow: "0 2px 5px rgba(0,0,0,0.2)",
+
                             }}
                         >
                             <div>
@@ -70,9 +74,11 @@ export const Cart: React.FC = () => {
             {cart.length > 0 && (
                 <div
                     style={{
-                        padding: "10px",
+                        padding: "20px 10px",
                         borderTop: "1px solid #ddd",
                         backgroundColor: "#fff",
+                        borderRadius: "10px",
+                        boxShadow: "0 -2px 5px rgba(0,0,0,0.2)",
                     }}
                 >
                     <Typography
@@ -92,7 +98,7 @@ export const Cart: React.FC = () => {
                         fullWidth
                         onClick={handleProceedToPayment} // Trigger payment flow
                         style={{
-                            padding: "10px",
+                            padding: "12px",
                             fontSize: "16px",
                             fontWeight: "bold",
                             borderRadius: "8px",

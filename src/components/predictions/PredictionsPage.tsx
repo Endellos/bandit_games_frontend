@@ -1,23 +1,23 @@
-import { useState, useEffect } from "react";
+import {useEffect, useState} from "react";
 import {
     Box,
-    TextField,
-    FormControlLabel,
+    Button,
     Checkbox,
-    Typography,
     FormControl,
+    FormControlLabel,
     MenuItem,
     Select,
-    Button,
+    TextField,
+    Typography,
 } from "@mui/material";
-import { ExpertiseClassification } from "../../model/ExpertiseClassification.ts";
-import { useGameNames } from "../../hooks/useGameNames.ts";
+import {ExpertiseClassification} from "../../model/ExpertiseClassification.ts";
+import {useGameNames} from "../../hooks/useGameNames.ts";
 import PredictionsTable from "./PredictionsTable.tsx";
-import { GamePlayerPrediction } from "../../model/GamePlayerPrediction.ts";
-import { getPredictionsGivenSomeFilters } from "../../services/getPredictionsGivenSomeFilters.ts";
-import { useQuery } from "@tanstack/react-query";
+import {GamePlayerPrediction} from "../../model/GamePlayerPrediction.ts";
+import {getPredictionsGivenSomeFilters} from "../../services/getPredictionsGivenSomeFilters.ts";
+import {useQuery} from "@tanstack/react-query";
 
-const Predictions = () => {
+const PredictionsPage = () => {
     const [expertise, setExpertise] = useState<string>(ExpertiseClassification.NOVICE);
     const [gameName, setGameName] = useState("BattleShip");
     const [playerName, setPlayerName] = useState("");
@@ -26,7 +26,7 @@ const Predictions = () => {
     const [expertiseChecked, setExpertiseChecked] = useState(false);
     const [filterParams, setFilterParams] = useState<Record<string, string>>({});
     const [predictionsToShow, setPredictionsToShow] = useState<GamePlayerPrediction[] | undefined>(undefined);
-    const { data: gameNames } = useGameNames();
+    const {data: gameNames} = useGameNames();
 
     const mockPredictions = [
         {
@@ -71,7 +71,7 @@ const Predictions = () => {
     };
 
     // React Query hook to fetch filtered predictions when params change
-    const { data: filteredPredictions, isFetched: filteredPredictionsFetched } = useQuery({
+    const {data: filteredPredictions, isFetched: filteredPredictionsFetched} = useQuery({
         queryKey: ['predictions', filterParams],
         queryFn: () => getPredictionsGivenSomeFilters(filterParams),
         enabled: true,
@@ -375,4 +375,4 @@ const Predictions = () => {
     );
 };
 
-export default Predictions;
+export default PredictionsPage;

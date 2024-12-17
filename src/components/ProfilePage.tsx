@@ -42,7 +42,7 @@ import playerAvatar from '../assets/player-avatar.png';
 const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL;
 
 
-export const Profile = () => {
+export const ProfilePage = () => {
     const {loggedInUser} = useContext(SecurityContext); // Use SecurityContext to access the loggedInUser
     const [isProfileComplete, setIsProfileComplete] = useState<boolean>(false);
     const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
@@ -79,13 +79,13 @@ export const Profile = () => {
                 });
 
                 setIsFormOpen(isIncomplete); // True if the profile is incomplete
-                setUserData(user); // Store full user data for dynamic rendering
+                setUserData(user); // StorePage full user data for dynamic rendering
             } catch (error) {
                 console.error("Error fetching user profile:", error);
             }
         };
 
-        fetchProfile().then(r => console.log("Profile fetched successfully!" + r));
+        fetchProfile().then(r => console.log("ProfilePage fetched successfully!" + r));
     }, [loggedInUser]);
 
 
@@ -120,7 +120,7 @@ export const Profile = () => {
                 // Mark profile as complete and close form
                 setIsProfileComplete(true);
                 setIsFormOpen(false);
-                alert("Profile updated successfully!");
+                alert("ProfilePage updated successfully!");
             })
             .catch((error) => {
                 console.error("Error updating profile:", error.response?.data || error.message);
@@ -138,30 +138,7 @@ export const Profile = () => {
             [name]: value,
         }));
     };
-
-    /*    const renderGameAchievements = (gameAchievements: { [key: string]: Achievement[] }) => {
-            return Object.entries(gameAchievements).map(([gameKey, achievements]) => (
-                <Card key={gameKey} sx={{backgroundColor: "#1f1f1f", color: "#fff", marginBottom: 2}}>
-                    <CardHeader title={`${gameKey.split('(')[0]} Achievements`}/>
-                    <Divider sx={{backgroundColor: "#444"}}/>
-                    <CardContent>
-                        {achievements.map((achievement, index) => (
-                            <Chip
-                                key={index}
-                                label={achievement.achievementName}
-                                color={achievement.locked ? "default" : "primary"}
-                                sx={{
-                                    margin: "5px",
-                                    backgroundColor: achievement.locked ? "#444" : "#4caf50",
-                                    color: "#fff"
-                                }}
-                            />
-                        ))}
-                    </CardContent>
-                </Card>
-            ));
-        };*/
-
+    
     const renderFriendsList = (friends: Friend[]) => {
         return (
             <Card sx={{backgroundColor: "#1f1f1f", color: "#fff"}}>
@@ -218,7 +195,16 @@ export const Profile = () => {
 
 
     return (
-        <Box>
+        <Box sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "top",
+            minHeight: "100vh", // Ensures full height
+            minWidth: "100vw", // Ensures full width
+            padding: "50px 10px", // Padding on all sides
+            boxSizing: "border-box",
+            backgroundColor: "#121212",
+        }}>
             <Dialog open={isFormOpen && !isProfileComplete} maxWidth="sm" fullWidth>
                 <DialogTitle>Complete Your Profile</DialogTitle>
                 <DialogContent>
@@ -303,7 +289,7 @@ export const Profile = () => {
                                         />
                                     }
                                     title={<Typography
-                                        variant="h5">{userData.username} {userData.lastName}</Typography>}
+                                        variant="h5">{userData.firstName} {userData.lastName}</Typography>}
                                     subheader={
                                         <Typography sx={{color: "#bbb"}}>
                                             Email: {userData.email}
@@ -323,7 +309,7 @@ export const Profile = () => {
                             </Card>
 
                             <Card sx={{backgroundColor: "#1f1f1f", color: "#fff", marginTop: 3}}>
-                                <CardHeader title="Battleship Statistics"/>
+                                <CardHeader title="Battleship StatisticsPage"/>
                                 <Divider sx={{backgroundColor: "#444"}}/>
                                 <CardContent>
                                     {/* Always show the Battleship game stats first */}
@@ -480,4 +466,4 @@ export const Profile = () => {
 
 };
 
-export default Profile;
+export default ProfilePage;
