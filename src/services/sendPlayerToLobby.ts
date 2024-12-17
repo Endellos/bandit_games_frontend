@@ -1,9 +1,9 @@
 import axios from "axios";
 
-const BASE_URL = `http://localhost:8090/api/truck/`;
+const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL;
 
 export async function sendPlayerToLobby(playerId: string, gameId: string) {
-    const SEND_PLAYER_TO_LOBBY_URL = `${BASE_URL}lobby/queue`;
+    const SEND_PLAYER_TO_LOBBY_URL = `${BACKEND_CORE_URL}/join-lobby-queue`;
 
     const payload = {
         playerId,
@@ -18,3 +18,5 @@ export async function sendPlayerToLobby(playerId: string, gameId: string) {
 
     return data;
 }
+
+
