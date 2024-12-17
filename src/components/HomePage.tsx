@@ -1,4 +1,3 @@
-import "./Home.scss";
 import {useCallback, useContext, useEffect} from "react";
 import {useNavigate} from "react-router-dom";
 import {useMutation, useQuery} from "@tanstack/react-query";

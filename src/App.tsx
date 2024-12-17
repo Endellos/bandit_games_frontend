@@ -1,4 +1,3 @@
-import "./styles/global.scss";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {BrowserRouter, Outlet, Route, Routes} from "react-router-dom";
 import Navbar from "./components/Navbar.tsx";

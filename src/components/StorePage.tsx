@@ -1,7 +1,6 @@
 import {Box, CircularProgress, Drawer, Fab, Typography} from "@mui/material";
 import {GameCard} from "./GameCard.tsx";
 import {useGames} from "../hooks/useGames";
-import "./Store.scss";
 import {useState} from "react";
 import {Cart} from "./Cart.tsx";
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';

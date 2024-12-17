@@ -14,9 +14,8 @@ import {
 import {useNavigate} from "react-router-dom";
 import Game from "../model/Game.ts";
 import {useGame} from "../hooks/useGames";
-import "./GameCard.scss";
 import {getGameImage} from "../utils/gameImageMapping.ts";
-import {useCart} from "../hooks/useCart.ts"; // Ensure CartContext is correctly imported
+import {useCart} from "../hooks/useCart.ts";
 
 interface GameCardProps {
     game: Game;
@@ -68,17 +67,42 @@ export const GameCard = ({game, setCartVisible}: GameCardProps) => {
         <>
             {/* Card */}
             <Card
-                className="game-card"
                 onClick={handleCardClick}
-                style={{cursor: "pointer"}}
+                sx={{
+                    flex: "0 0 300px",
+                    maxWidth: "300px",
+                    minWidth: "300px",
+                    margin: "20px",
+                    padding: "20px",
+                    boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+                    borderRadius: "20px",
+                    textAlign: "center",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    cursor: "pointer",
+                    backgroundColor: "#fff",
+                }}
             >
                 <CardMedia
                     component="img"
-                    className="game-card-media"
                     alt={game.name}
                     image={gameImage}
+                    sx={{
+                        width: "100%",
+                        height: "200px",
+                        objectFit: "cover",
+                        borderRadius: "8px",
+                    }}
                 />
-                <CardContent className="game-card-content">
+                <CardContent sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    padding: "10px 0",
+                }}>
                     <Typography gutterBottom variant="h5" component="div">
                         {game.name}
                     </Typography>
@@ -86,13 +110,27 @@ export const GameCard = ({game, setCartVisible}: GameCardProps) => {
                         {game.price}
                     </Typography>
                 </CardContent>
-                <CardActions className="game-card-actions">
+                <CardActions sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: "10px",
+                    width: "100%",
+                }}>
                     <Button
                         size="medium"
                         variant="contained"
                         color="primary"
                         onClick={handleAddToCartClick}
                         disabled={isInCart} // Disable button if already in cart
+                        sx={{
+                            width: "80%",
+                            maxWidth: "250px",
+                            height: "45px",
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "center",
+                        }}
                     >
                         {isInCart ? "In Cart" : "Add to Cart"}
                     </Button>
@@ -101,6 +139,11 @@ export const GameCard = ({game, setCartVisible}: GameCardProps) => {
                         variant="outlined"
                         color="secondary"
                         onClick={handleInfoClick}
+                        sx={{
+                            width: "80%",
+                            maxWidth: "250px",
+                            height: "45px",
+                        }}
                     >
                         Info
                     </Button>
