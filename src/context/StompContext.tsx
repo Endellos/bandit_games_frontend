@@ -15,17 +15,14 @@ interface DecodedToken {
 // Create a context for the WebSocket data
 const StompContext = createContext<StompContextProps | undefined>(undefined);
 
-export const GameProvider = ({ children }: { children: ReactNode }) => {
+export const StompContextProvider = ({ children }: { children: ReactNode }) => {
     const token = localStorage.getItem("authToken"); // Get token from localStorage
 
-    if (!token) {
-        throw new Error("Token is missing from localStorage.");
-    }
 
     const userId = token ? jwtDecode<DecodedToken>(token)?.sub : null;
 
     // Use Stomp client hook
-    const { client, isConnected } = useStompClient("ws://localhost:8080/ws", token);
+    const { client, isConnected } = useStompClient("ws://localhost:8090/api/ws", token);
 
     // Use the hook to subscribe to the match found topic
     const [matchUrl] = useMatchFound(client, isConnected, `/user/${userId}/match`);
