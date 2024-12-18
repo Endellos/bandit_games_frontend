@@ -2,7 +2,7 @@ import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {BrowserRouter, Outlet, Route, Routes} from "react-router-dom";
 import Navbar from "./components/Navbar.tsx";
 import Footer from "./components/Footer.tsx";
-import Statistics from "./components/statistics/StatisticsPage.tsx";
+import Statistics from "./components/statistics/Statistics.tsx";
 import Chatbot from "./components/ChatBot.tsx";
 import GameDetailPage from "./components/GameDetailPage.tsx";
 import RouteGuard from "./components/RouteGuard.tsx";
@@ -11,8 +11,8 @@ import { StompContextProvider } from "./context/StompContext.tsx";
 import ProfilePage from "./components/ProfilePage.tsx";
 import HomePage from "./components/HomePage.tsx";
 import StorePage from "./components/StorePage.tsx";
-import AnalyticsPage from "./components/analytics/AnalyticsPage.tsx";
-import PredictionsPage from "./components/predictions/PredictionsPage.tsx";
+import Analytics from "./components/analytics/Analytics.tsx";
+import Predictions from "./components/predictions/Predictions.tsx";
 
 const queryClient = new QueryClient();
 
@@ -66,7 +66,7 @@ function App() {
                                     path="/analytics"
                                     element={
                                         <RouteGuard allowedRoles={["admin"]}>
-                                            <AnalyticsPage />
+                                            <Analytics />
                                         </RouteGuard>
                                     }
                                 />
@@ -74,7 +74,7 @@ function App() {
                                     path="/predictions"
                                     element={
                                         <RouteGuard allowedRoles={["admin"]}>
-                                            <PredictionsPage />
+                                            <Predictions />
                                         </RouteGuard>
                                     }
                                 />

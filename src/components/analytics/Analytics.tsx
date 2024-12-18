@@ -14,7 +14,7 @@
 //
 // ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 //
-// export const AnalyticsPage = () => {
+// export const Analytics = () => {
 //     const games = [
 //         { name: "Game A", plays: 150, topPlayers: ["Player 1", "Player 2", "Player 3"] },
 //         { name: "Game B", plays: 120, topPlayers: ["Player 4", "Player 5", "Player 6"] },
@@ -123,7 +123,7 @@
 //                         textAlign: "center",
 //                     }}
 //                 >
-//                     AnalyticsPage
+//                     Analytics
 //                 </Typography>
 //             </Box>
 //
@@ -233,7 +233,7 @@ import {Box, Paper, Typography} from "@mui/material";
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
-const AnalyticsPage = () => {
+const Analytics = () => {
     const games = [
         {name: "Game A", plays: 150, topPlayers: ["Player 1", "Player 2", "Player 3"]},
         {name: "Game B", plays: 120, topPlayers: ["Player 4", "Player 5", "Player 6"]},
@@ -459,4 +459,4 @@ const AnalyticsPage = () => {
     );
 };
 
-export default AnalyticsPage;
+export default Analytics;
