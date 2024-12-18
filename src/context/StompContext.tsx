@@ -25,16 +25,15 @@ export const StompContextProvider = ({ children }: { children: ReactNode }) => {
     const { client, isConnected } = useStompClient("ws://localhost:8090/api/ws", token);
 
     // Use the hook to subscribe to the match found topic
-    const [matchUrl] = useMatchFound(client, isConnected, `/user/${userId}/match`);
+    const matchUrl = useMatchFound(client, isConnected, `/user/${userId}/match`);
 
-    const navigate = useNavigate(); // Initialize navigate from react-router-dom
+    const navigate = useNavigate();
 
     useEffect(() => {
         if (matchUrl) {
-            // If matchUrl has a value, redirect the player to the match URL
-            navigate(matchUrl); // Use navigate to redirect
+            window.location.assign("http://localhost:5174");
         }
-    }, [matchUrl, navigate]); // Dependency on matchUrl and navigate to trigger effect when matchUrl changes
+    }, [matchUrl, navigate]);
 
     return (
         <StompContext.Provider

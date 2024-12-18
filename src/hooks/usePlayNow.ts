@@ -30,7 +30,7 @@ const usePlayNow = (navigate: (path: string) => void) => {
             return sendPlayerToLobby(userId, gameId);
         },
         onSuccess: () => setShowPopup(true),
-        onError: () => setShowPopup(true),
+        onError: () => console.log("There was an error while trying to be in the lobby"),
     });
 
     const hasRole = useCallback(
