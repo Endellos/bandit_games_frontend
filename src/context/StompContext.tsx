@@ -1,5 +1,4 @@
 import { createContext, useContext, ReactNode, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom'; // Import useNavigate from react-router-dom
 import { useStompClient } from "../hooks/useStompClient.ts";
 import useMatchFound from "../hooks/useMatchFound.ts";
 import { jwtDecode } from "jwt-decode";
@@ -27,13 +26,16 @@ export const StompContextProvider = ({ children }: { children: ReactNode }) => {
     // Use the hook to subscribe to the match found topic
     const matchUrl = useMatchFound(client, isConnected, `/user/${userId}/match`);
 
-    const navigate = useNavigate();
 
     useEffect(() => {
         if (matchUrl) {
-            window.location.assign("http://localhost:5174");
+            const timer = setTimeout(() => {
+                window.location.assign("http://localhost:5174");
+            }, 4000); // 2000ms = 2 seconds delay
+
+            return () => clearTimeout(timer);
         }
-    }, [matchUrl, navigate]);
+    }, [matchUrl]);
 
     return (
         <StompContext.Provider
