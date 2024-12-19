@@ -1,9 +1,7 @@
 import { Box, Button, Typography, TextField, Select, MenuItem, InputLabel, FormControl, Slider } from '@mui/material';
 import {useState, useEffect} from 'react';
-import { useQuery } from '@tanstack/react-query';
 import StatisticsTable from "./StatisticsTable.tsx";
 import { downloadCSV } from "../../utils/csvUtils.ts";
-import { getAllStatistics } from "../../services/getAllStatistics.ts";
 import { Gender } from "../../model/Gender.ts";
 import {PlayerGameStatistic} from "../../model/PlayerGameStatistic.ts";
 import StatisticsLoadingData from "./StatisticsLoadingData.tsx";
@@ -13,6 +11,7 @@ import {useStatisticsByPlayerName} from "../../hooks/useGetStatisticsByPlayerNam
 import {useStatisticsByAge} from "../../hooks/useGetStatisticsByAge.ts";
 import {useStatisticsByGender} from "../../hooks/useGetStatisticsByGender.ts";
 import {useStatisticsByCountry} from "../../hooks/useGetStatisticsByCountry.ts";
+import {useStatistics} from "../../hooks/useGetStatistics.ts";
 
 const StatisticsPage = () => {
 
@@ -35,11 +34,12 @@ const StatisticsPage = () => {
 
     const { data: gameNames } = useGameNames();
 
-    const { isError, isLoading, isSuccess, data } = useQuery({
-        queryKey: ['statistics'],
-        queryFn: getAllStatistics,
-        enabled: filter === "",
-    });
+    const {
+        isLoading,
+        data,
+        isError,
+        isSuccess,
+    } = useStatistics(filter);
 
     const handleDownload = () => {
         if (data) {
