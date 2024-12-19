@@ -11,7 +11,7 @@ interface DecodedToken {
 
 const usePlayNow = (navigate: (path: string) => void) => {
     const { login, loggedInUser } = useContext(SecurityContext);
-    const [showPopup, setShowPopup] = useState(false); // Popup visibility state
+    const [showPopup, setShowPopup] = useState(false);
     const authToken = localStorage.getItem("authToken");
 
     const userId = authToken ? jwtDecode<DecodedToken>(authToken)?.sub : null;

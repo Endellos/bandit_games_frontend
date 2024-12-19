@@ -15,15 +15,13 @@ interface DecodedToken {
 const StompContext = createContext<StompContextProps | undefined>(undefined);
 
 export const StompContextProvider = ({ children }: { children: ReactNode }) => {
-    const token = localStorage.getItem("authToken"); // Get token from localStorage
+    const token = localStorage.getItem("authToken");
 
 
     const userId = token ? jwtDecode<DecodedToken>(token)?.sub : null;
 
-    // Use Stomp client hook
     const { client, isConnected } = useStompClient("ws://localhost:8090/api/ws", token);
 
-    // Use the hook to subscribe to the match found topic
     const matchUrl = useMatchFound(client, isConnected, `/user/${userId}/match`);
 
 
@@ -31,7 +29,7 @@ export const StompContextProvider = ({ children }: { children: ReactNode }) => {
         if (matchUrl) {
             const timer = setTimeout(() => {
                 window.location.assign("http://localhost:5174");
-            }, 4000); // 2000ms = 2 seconds delay
+            }, 4000);
 
             return () => clearTimeout(timer);
         }
@@ -48,7 +46,6 @@ export const StompContextProvider = ({ children }: { children: ReactNode }) => {
     );
 };
 
-// Custom hook to access the context
 export const useStompContext = () => {
     const context = useContext(StompContext);
     if (!context) {
