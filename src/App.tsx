@@ -50,7 +50,7 @@ function App() {
                                 <Route
                                     path="/store/:name"
                                     element={
-                                        <RouteGuard allowedRoles={["normal-player"]}>
+                                        <RouteGuard allowedRoles={["admin", "normal-player"]}>
                                             <GameDetailPage/>
                                         </RouteGuard>
                                     }
@@ -82,7 +82,7 @@ function App() {
                                 <Route
                                     path="/add-game"
                                     element={
-                                        <RouteGuard allowedRoles={["normal-player"]}>
+                                        <RouteGuard allowedRoles={["admin"]}>
                                             <AddGamePage/>
                                         </RouteGuard>}
                                 />
