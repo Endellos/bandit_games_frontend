@@ -5,16 +5,16 @@ import StatisticsTable from "./StatisticsTable.tsx";
 import { downloadCSV } from "../../utils/csvUtils.ts";
 import { getAllStatistics } from "../../services/getAllStatistics.ts";
 import { Gender } from "../../model/Gender.ts";
-import {getStatisticsByAge} from "../../services/getStatisticsByAge.ts";
-import {getStatisticsByGender} from "../../services/getStatisticsByGender.ts";
 import {PlayerGameStatistic} from "../../model/PlayerGameStatistic.ts";
-import {getStatisticsByCountry} from "../../services/getStatisticsByCountry.ts";
 import StatisticsLoadingData from "./StatisticsLoadingData.tsx";
 import {useGameNames} from "../../hooks/useGameNames.ts";
 import {useStatisticsByGameName} from "../../hooks/useGetStatisticsByGameName.ts";
 import {useStatisticsByPlayerName} from "../../hooks/useGetStatisticsByPlayerName.ts";
+import {useStatisticsByAge} from "../../hooks/useGetStatisticsByAge.ts";
+import {useStatisticsByGender} from "../../hooks/useGetStatisticsByGender.ts";
+import {useStatisticsByCountry} from "../../hooks/useGetStatisticsByCountry.ts";
 
-const Statistics = () => {
+const StatisticsPage = () => {
 
     const [filter, setFilter] = useState("");
     const [filterValue, setFilterValue] = useState("");
@@ -59,23 +59,24 @@ const Statistics = () => {
         isFetched: statisticsByPlayerNameFetched,
     } = useStatisticsByPlayerName(filterValue, filterByPlayerName);
 
-    const { isLoading: statisticsByAgeLoading, data: statisticsByAge, isFetched: statisticsByAgeFetched} = useQuery({
-        queryKey: ['statistics-age'],
-        queryFn: () => getStatisticsByAge(age),
-        enabled: filterByAge
-    });
+    const {
+        isLoading: statisticsByAgeLoading,
+        data: statisticsByAge,
+        isFetched: statisticsByAgeFetched,
+    } = useStatisticsByAge(age, filterByAge);
 
-    const { isLoading: statisticsByGenderLoading, data: statisticsByGender, isFetched: statisticsByGenderFetched} = useQuery({
-        queryKey: ['statistics-gender'],
-        queryFn: () => getStatisticsByGender(filterValue),
-        enabled: filterByGender
-    });
+    const {
+        isLoading: statisticsByGenderLoading,
+        data: statisticsByGender,
+        isFetched: statisticsByGenderFetched,
+    } = useStatisticsByGender(filterValue, filterByGender);
 
-    const { isLoading: statisticsByCountryLoading, data: statisticsByCountry, isFetched: statisticsByCountryFetched} = useQuery({
-        queryKey: ['statistics-country'],
-        queryFn: () => getStatisticsByCountry(filterValue),
-        enabled: filterByCountry
-    });
+    const {
+        isLoading: statisticsByCountryLoading,
+        data: statisticsByCountry,
+        isFetched: statisticsByCountryFetched,
+    } = useStatisticsByCountry(filterValue, filterByCountry);
+
 
 
     useEffect(() => {
@@ -655,4 +656,4 @@ const Statistics = () => {
     )
 };
 
-export default Statistics;
+export default StatisticsPage;

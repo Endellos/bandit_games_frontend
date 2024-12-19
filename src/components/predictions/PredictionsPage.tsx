@@ -17,7 +17,7 @@ import {GamePlayerPrediction} from "../../model/GamePlayerPrediction.ts";
 import {getPredictionsGivenSomeFilters} from "../../services/getPredictionsGivenSomeFilters.ts";
 import {useQuery} from "@tanstack/react-query";
 
-const Predictions = () => {
+const PredictionsPage = () => {
     const [expertise, setExpertise] = useState<string>(ExpertiseClassification.NOVICE);
     const [gameName, setGameName] = useState("BattleShip");
     const [playerName, setPlayerName] = useState("");
@@ -375,4 +375,4 @@ const Predictions = () => {
     );
 };
 
-export default Predictions;
+export default PredictionsPage;
