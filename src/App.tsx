@@ -7,12 +7,13 @@ import Chatbot from "./components/ChatBot.tsx";
 import GameDetailPage from "./components/GameDetailPage.tsx";
 import RouteGuard from "./components/RouteGuard.tsx";
 import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
-import { StompContextProvider } from "./context/StompContext.tsx";
+import {StompContextProvider} from "./context/StompContext.tsx";
 import ProfilePage from "./components/ProfilePage.tsx";
 import HomePage from "./components/HomePage.tsx";
 import StorePage from "./components/StorePage.tsx";
 import Analytics from "./components/analytics/Analytics.tsx";
 import Predictions from "./components/predictions/Predictions.tsx";
+import AddGamePage from "./components/AddGamePage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -36,21 +37,21 @@ function App() {
                 <SecurityContextProvider>
                     <StompContextProvider> {/* StompContextProvider now inside BrowserRouter */}
                         <Routes>
-                            <Route path="/" element={<Layout />}>
-                                <Route index element={<HomePage />} />
+                            <Route path="/" element={<Layout/>}>
+                                <Route index element={<HomePage/>}/>
                                 <Route
                                     path="/store"
                                     element={
                                         <RouteGuard allowedRoles={["normal-player", "admin"]}>
-                                            <StorePage />
+                                            <StorePage/>
                                         </RouteGuard>
                                     }
                                 />
                                 <Route
-                                    path="/store/:id"
+                                    path="/store/:name"
                                     element={
                                         <RouteGuard allowedRoles={["normal-player"]}>
-                                            <GameDetailPage />
+                                            <GameDetailPage/>
                                         </RouteGuard>
                                     }
                                 />
@@ -58,7 +59,7 @@ function App() {
                                     path="/statistics"
                                     element={
                                         <RouteGuard allowedRoles={["admin"]}>
-                                            <Statistics />
+                                            <Statistics/>
                                         </RouteGuard>
                                     }
                                 />
@@ -66,7 +67,7 @@ function App() {
                                     path="/analytics"
                                     element={
                                         <RouteGuard allowedRoles={["admin"]}>
-                                            <Analytics />
+                                            <Analytics/>
                                         </RouteGuard>
                                     }
                                 />
@@ -74,15 +75,23 @@ function App() {
                                     path="/predictions"
                                     element={
                                         <RouteGuard allowedRoles={["admin"]}>
-                                            <Predictions />
+                                            <Predictions/>
                                         </RouteGuard>
                                     }
                                 />
                                 <Route
+                                    path="/add-game"
+                                    element={
+                                        <RouteGuard allowedRoles={["normal-player"]}>
+                                            <AddGamePage/>
+                                        </RouteGuard>}
+                                />
+
+                                <Route
                                     path="/profile"
                                     element={
                                         <RouteGuard allowedRoles={["normal-player"]}>
-                                            <ProfilePage />
+                                            <ProfilePage/>
                                         </RouteGuard>
                                     }
                                 />
