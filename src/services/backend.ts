@@ -39,7 +39,7 @@ export async function fetchUserProfile(userId: string) {
 }
 
 export const fetchGameById = async (name: string): Promise<Game> => {
-    const response = await axios.get(`${BACKEND_CORE_URL}/store/single-games/${name}`);
+    const response = await axios.get(`${BACKEND_CORE_URL}/store/single-games/name/${name}`);
     const game = response.data;
 
     return {

@@ -10,11 +10,24 @@ interface IWithChildren {
 }
 
 // in the following lines I have added the keycloak configuration for connecting to the authentication server and later extracting the user information from the token and use this information to persisit a new user to the database in the backend application
+
+// const keycloakConfig = {
+//     url: 'VITE_KC_URL',
+//     realm: 'VITE_KC_REALM',
+//     clientId: 'VITE_KC_CLIENT_ID',
+// };
+
+
+
+// please dont change the following setting developers!
 const keycloakConfig = {
-    url: 'http://localhost:8180/',
-    realm: 'BG',
-    clientId: 'battleship',
+    url: import.meta.env.VITE_KC_URL,
+    realm: import.meta.env.VITE_KC_REALM,
+    clientId: import.meta.env.VITE_KC_CLIENT_ID,
 };
+
+
+
 
 // initialization of the KC
 const keycloak: Keycloak = new Keycloak(keycloakConfig);
