@@ -14,8 +14,7 @@ import {ExpertiseClassification} from "../../model/ExpertiseClassification.ts";
 import {useGameNames} from "../../hooks/useGameNames.ts";
 import PredictionsTable from "./PredictionsTable.tsx";
 import {GamePlayerPrediction} from "../../model/GamePlayerPrediction.ts";
-import {getPredictionsGivenSomeFilters} from "../../services/getPredictionsGivenSomeFilters.ts";
-import {useQuery} from "@tanstack/react-query";
+import {useGetPredictions} from "../../hooks/useGetPredictions.ts";
 
 const PredictionsPage = () => {
     const [expertise, setExpertise] = useState<string>(ExpertiseClassification.NOVICE);
@@ -70,12 +69,11 @@ const PredictionsPage = () => {
         setFilterParams(params);
     };
 
-    // React Query hook to fetch filtered predictions when params change
-    const {data: filteredPredictions, isFetched: filteredPredictionsFetched} = useQuery({
-        queryKey: ['predictions', filterParams],
-        queryFn: () => getPredictionsGivenSomeFilters(filterParams),
-        enabled: true,
-    });
+
+    const {
+        data: filteredPredictions,
+        isFetched: filteredPredictionsFetched,
+    } = useGetPredictions(filterParams);
 
     useEffect(() => {
         if (filteredPredictionsFetched) {

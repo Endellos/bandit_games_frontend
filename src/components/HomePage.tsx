@@ -1,58 +1,27 @@
-import {useCallback, useContext, useEffect} from "react";
-import {useNavigate} from "react-router-dom";
-import {useMutation, useQuery} from "@tanstack/react-query";
-import {jwtDecode} from "jwt-decode";
-import SecurityContext from "../context/SecurityContext.ts";
-import {sendPlayerToLobby} from "../services/sendPlayerToLobby.ts";
-import {getGameId} from "../services/getGameId.ts";
-import {Box, Button, Typography} from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
+import { Box, Button, Typography } from "@mui/material";
+import usePlayNow from "../hooks/usePlayNow.ts";
+import WaitingInLobbyPopUp from "./waitingInLobbyPopUp/WaitingInLobbyPopUp.tsx";
+import {useLeaveLobby} from "../hooks/useLeaveLobby.ts";
 
 interface DecodedToken {
     sub: string;
 }
 
 const HomePage = () => {
-    const {login, loggedInUser} = useContext(SecurityContext);
     const navigate = useNavigate();
+    const { handleLogin, showPopup, setShowPopup, gameId } = usePlayNow(navigate);
     const authToken = localStorage.getItem("authToken");
 
     const userId = authToken ? jwtDecode<DecodedToken>(authToken)?.sub : null;
     console.log(userId ? `User ID from token: ${userId}` : "No authToken found in localStorage");
 
-    const {isError, data: gameId} = useQuery({
-        queryKey: ['gameId', 'Battleship'],
-        queryFn: () => getGameId('Battleship'),
-        enabled: !!userId,
-    });
+    const { mutateAsync } = useLeaveLobby(userId || "");
 
-    if (isError) console.log("GameId could not be found");
-
-    const {mutate: handlePlayNowClick} = useMutation({
-        mutationFn: async () => {
-            if (!userId || !gameId) throw new Error("User ID or Game ID is missing.");
-            return sendPlayerToLobby(userId, gameId);
-        },
-        onSuccess: (response: boolean) => console.log("Player was sent to lobby?: " + response),
-        onError: (error: Error) => console.error("Error performing action:", error.message),
-    });
-
-    const hasRole = useCallback((role: string) => loggedInUser?.roles.includes(role), [loggedInUser]);
-
-    useEffect(() => {
-        if (loggedInUser && !localStorage.getItem("alreadyRedirected")) {
-            localStorage.setItem("alreadyRedirected", "yes");
-            if (hasRole("normal-player")) navigate("/profile");
-            else if (hasRole("admin")) navigate("/statistics");
-        }
-    }, [loggedInUser, navigate, hasRole]);
-
-
-    const handleLogin = () => {
-        if (authToken || loggedInUser) {
-            handlePlayNowClick();
-        } else {
-            login();
-        }
+    const handleClose = async () => {
+        setShowPopup(false);
+        await mutateAsync();
     };
 
     return (
@@ -83,59 +52,17 @@ const HomePage = () => {
                 },
             }}
         >
-            <Box sx={{
-                position: "relative",
-                zIndex: 2,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: "20px",
-            }}>
-                {/* Image Container */}
-                {/*<Box
-                    sx={{
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        gap: "20px",
-                        marginBottom: "20px",
-                        flexWrap: "wrap",
-                    }}
-                >
-                    <img
-                        src={battleshipImage}
-                        alt="Battleship Game"
-                        style={{
-                            width: "40%",
-                            maxWidth: "300px",
-                            borderRadius: "10px",
-                            zIndex: 2,
-                        }}
-                    />
-                    <img
-                        src={bismarckImage}
-                        alt="Bismarck Ship"
-                        style={{
-                            width: "40%",
-                            maxWidth: "300px",
-                            borderRadius: "10px",
-                            zIndex: 2,
-                        }}
-                    />
-                    <img
-                        src={secondBattleshipImage}
-                        alt="Another Battleship Game"
-                        style={{
-                            width: "40%",
-                            maxWidth: "300px",
-                            borderRadius: "10px",
-                            zIndex: 2,
-                        }}
-                    />
-                </Box>
-*/}
-                {/* Title */}
+            <Box
+                sx={{
+                    position: "relative",
+                    zIndex: 2,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "20px",
+                }}
+            >
                 <Typography
                     variant="h3"
                     sx={{
@@ -161,6 +88,7 @@ const HomePage = () => {
                 <Button
                     onClick={handleLogin}
                     variant="contained"
+                    id={gameId}
                     sx={{
                         backgroundColor: "#ff5722",
                         color: "#fff",
@@ -179,6 +107,7 @@ const HomePage = () => {
                 >
                     Play BattleShip Now!
                 </Button>
+                <WaitingInLobbyPopUp open={showPopup} onClose={() => handleClose()} />
             </Box>
         </Box>
     );
