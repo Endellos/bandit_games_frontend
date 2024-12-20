@@ -20,7 +20,6 @@ const StatisticsTable: React.FC<StatisticsTableProps> = ({ data }) => {
                         <TableCell sx={{textAlign:"center"}}>Loses</TableCell>
                         <TableCell sx={{textAlign:"center"}}>Win/Lose Ratio</TableCell>
                         <TableCell sx={{textAlign:"center"}}>Total Time Played</TableCell>
-                        <TableCell sx={{textAlign:"center"}}>Highest Score</TableCell>
                         <TableCell sx={{textAlign:"center"}}>Total Number of Moves</TableCell>
                         <TableCell sx={{textAlign:"center"}}>Age</TableCell>
                         <TableCell sx={{textAlign:"center"}}>Country</TableCell>
@@ -37,7 +36,6 @@ const StatisticsTable: React.FC<StatisticsTableProps> = ({ data }) => {
                             <TableCell sx={{textAlign:"center"}}>{row.loses}</TableCell>
                             <TableCell sx={{textAlign:"center"}}>{row.winLoseRatio.toFixed(2)}</TableCell>
                             <TableCell sx={{textAlign:"center"}}>{row.totalTimePlayed}</TableCell>
-                            <TableCell sx={{textAlign:"center"}}>{row.highestScore || "N/A"}</TableCell>
                             <TableCell sx={{textAlign:"center"}}>{row.totalNumberOfMoves}</TableCell>
                             <TableCell sx={{textAlign:"center"}}>{row.age}</TableCell>
                             <TableCell sx={{textAlign:"center"}}>{row.country}</TableCell>
