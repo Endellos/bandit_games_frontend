@@ -1,26 +1,16 @@
-
-import {
-    BarElement,
-    CategoryScale,
-    Chart as ChartJS,
-    Legend,
-    LinearScale,
-    Tooltip,
-} from "chart.js";
-import { Bar } from "react-chartjs-2";
-import { Box, Paper, Typography } from "@mui/material";
-import { useMostPlayedGames } from "../../hooks/useMostPlayedGames.ts";
-import { useTopPlayersPerGame } from "../../hooks/useTopPlayersPerGame.ts";
+import {BarElement, CategoryScale, Chart as ChartJS, Legend, LinearScale, Tooltip,} from "chart.js";
+import {Bar} from "react-chartjs-2";
+import {Box, Paper, Typography} from "@mui/material";
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
 const AnalyticsPage = () => {
     const games = [
-        { name: "Game A", plays: 150, topPlayers: ["Player 1", "Player 2", "Player 3"] },
-        { name: "Game B", plays: 120, topPlayers: ["Player 4", "Player 5", "Player 6"] },
-        { name: "Game C", plays: 90, topPlayers: ["Player 7", "Player 8", "Player 9"] },
-        { name: "Game D", plays: 50, topPlayers: ["Player 10", "Player 11", "Player 12"] },
-        { name: "Game E", plays: 40, topPlayers: ["Player 13", "Player 14", "Player 15"] },
+        {name: "Game A", plays: 150, topPlayers: ["Player 1", "Player 2", "Player 3"]},
+        {name: "Game B", plays: 120, topPlayers: ["Player 4", "Player 5", "Player 6"]},
+        {name: "Game C", plays: 90, topPlayers: ["Player 7", "Player 8", "Player 9"]},
+        {name: "Game D", plays: 50, topPlayers: ["Player 10", "Player 11", "Player 12"]},
+        {name: "Game E", plays: 40, topPlayers: ["Player 13", "Player 14", "Player 15"]},
     ];
 
     const chartData = {
@@ -77,8 +67,8 @@ const AnalyticsPage = () => {
         },
     };
 
-    const { data: mostPlayedGames } = useMostPlayedGames();
-    const { data: topPlayersPerGame } = useTopPlayersPerGame();
+    // const { data: mostPlayedGames } = useMostPlayedGames();
+    // const { data: topPlayersPerGame } = useTopPlayersPerGame();
 
     return (
         <Box
@@ -91,7 +81,7 @@ const AnalyticsPage = () => {
                 bgcolor: "rgba(75, 192, 192, 0.2)",
                 padding: 1,
                 overflowY: "auto",
-                paddingTop: { xs: "100px", sm: "120px", md: "140px" },
+                paddingTop: {xs: "100px", sm: "120px", md: "140px"},
             }}
         >
             {/* Header */}
@@ -122,11 +112,11 @@ const AnalyticsPage = () => {
             <Box
                 sx={{
                     display: "flex",
-                    flexDirection: { xs: "column", sm: "row" },
+                    flexDirection: {xs: "column", sm: "row"},
                     width: "100%",
                     justifyContent: "center",
-                    gap: { xs: 4, sm: 6 },
-                    paddingX: { xs: 2, sm: 3 },
+                    gap: {xs: 4, sm: 6},
+                    paddingX: {xs: 2, sm: 3},
                     marginTop: 3,
                 }}
             >
@@ -151,7 +141,7 @@ const AnalyticsPage = () => {
                         variant="h3"
                         gutterBottom
                         sx={{
-                            fontSize: { xs: "1.5rem", sm: "1.8rem" },
+                            fontSize: {xs: "1.5rem", sm: "1.8rem"},
                             fontWeight: "bold",
                             textAlign: "center",
                         }}
@@ -159,8 +149,8 @@ const AnalyticsPage = () => {
                         Top 5 Played Games
                     </Typography>
 
-                    <Box sx={{ width: "100%", height: "100%" }}>
-                        <Bar data={chartData} options={chartOptions} />
+                    <Box sx={{width: "100%", height: "100%"}}>
+                        <Bar data={chartData} options={chartOptions}/>
                     </Box>
                 </Paper>
 
@@ -185,7 +175,7 @@ const AnalyticsPage = () => {
                         variant="h3"
                         gutterBottom
                         sx={{
-                            fontSize: { xs: "1.8rem", sm: "1.8rem" },
+                            fontSize: {xs: "1.8rem", sm: "1.8rem"},
                             fontWeight: "bold",
                             textAlign: "center",
                         }}
@@ -213,13 +203,13 @@ const AnalyticsPage = () => {
                                     textAlign: "center",
                                 }}
                             >
-                                <Typography variant="h5" sx={{ fontSize: "1.5rem", fontWeight: "bold" }}>
+                                <Typography variant="h5" sx={{fontSize: "1.5rem", fontWeight: "bold"}}>
                                     {game.name}
                                 </Typography>
 
-                                <ol style={{ paddingLeft: "0", listStylePosition: "inside", fontSize: "1.1rem" }}>
+                                <ol style={{paddingLeft: "0", listStylePosition: "inside", fontSize: "1.1rem"}}>
                                     {game.topPlayers.map((player, playerIndex) => (
-                                        <li key={playerIndex} style={{ fontSize: "1.1rem" }}>
+                                        <li key={playerIndex} style={{fontSize: "1.1rem"}}>
                                             {player}
                                         </li>
                                     ))}
