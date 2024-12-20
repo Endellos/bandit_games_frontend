@@ -4,6 +4,18 @@ import {IMessage} from "@stomp/stompjs";
 const useMatchFound = (client: any, isConnected: any,topic: string) => {
 
     const [matchUrl, setMatchUrl] = useState("");
+
+
+    useEffect(() => {
+        if (matchUrl) {
+            const timer = setTimeout(() => {
+                window.location.assign("http://localhost:5174");
+            }, 2000);
+
+            return () => clearTimeout(timer);
+        }
+    }, [matchUrl]);
+
     useEffect(() => {
         if (!client || !isConnected) return;
 

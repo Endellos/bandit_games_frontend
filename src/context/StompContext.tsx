@@ -1,4 +1,4 @@
-import { createContext, useContext, ReactNode, useEffect } from 'react';
+import { createContext, ReactNode } from 'react';
 import { useStompClient } from "../hooks/useStompClient.ts";
 import useMatchFound from "../hooks/useMatchFound.ts";
 import { jwtDecode } from "jwt-decode";
@@ -25,15 +25,15 @@ export const StompContextProvider = ({ children }: { children: ReactNode }) => {
     const matchUrl = useMatchFound(client, isConnected, `/user/${userId}/match`);
 
 
-    useEffect(() => {
-        if (matchUrl) {
-            const timer = setTimeout(() => {
-                window.location.assign("http://localhost:5174");
-            }, 4000);
-
-            return () => clearTimeout(timer);
-        }
-    }, [matchUrl]);
+    // useEffect(() => {
+    //     if (matchUrl) {
+    //         const timer = setTimeout(() => {
+    //             window.location.assign("http://localhost:5174");
+    //         }, 4000);
+    //
+    //         return () => clearTimeout(timer);
+    //     }
+    // }, [matchUrl]);
 
     return (
         <StompContext.Provider
@@ -44,12 +44,4 @@ export const StompContextProvider = ({ children }: { children: ReactNode }) => {
             {children}
         </StompContext.Provider>
     );
-};
-
-export const useStompContext = () => {
-    const context = useContext(StompContext);
-    if (!context) {
-        throw new Error("useGameContext must be used within a GameProvider");
-    }
-    return context;
 };
