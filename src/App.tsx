@@ -14,6 +14,7 @@ import StorePage from "./components/StorePage.tsx";
 import AnalyticsPage from "./components/analytics/AnalyticsPage.tsx";
 import PredictionsPage from "./components/predictions/PredictionsPage.tsx";
 import AddGamePage from "./components/AddGamePage.tsx";
+import MyGamesPage from "./components/MyGamesPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -55,6 +56,11 @@ function App() {
                                         </RouteGuard>
                                     }
                                 />
+                                <Route
+                                    path="/my-games"
+                                    element={<RouteGuard allowedRoles={["normal-player"]}><MyGamesPage/></RouteGuard>}
+                                />
+
                                 <Route
                                     path="/statistics"
                                     element={

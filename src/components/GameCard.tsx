@@ -1,5 +1,6 @@
 import React, {useState} from "react";
 import {
+    Box,
     Button,
     Card,
     CardActions,
@@ -9,6 +10,7 @@ import {
     DialogActions,
     DialogContent,
     DialogTitle,
+    Divider,
     Typography,
 } from "@mui/material";
 import {useNavigate} from "react-router-dom";
@@ -16,17 +18,21 @@ import Game from "../model/Game.ts";
 import {useGame} from "../hooks/useGames";
 import {getGameImage} from "../utils/gameImageMapping.ts";
 import {useCart} from "../hooks/useCart.ts";
+import ChildFriendlyIcon from "@mui/icons-material/ChildFriendly";
+import StarIcon from "@mui/icons-material/Star";
+import PeopleIcon from "@mui/icons-material/People";
+import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 
 interface GameCardProps {
     game: Game;
-    setCartVisible: React.Dispatch<React.SetStateAction<boolean>>; // Prop for toggling cart visibility
+    context?: "store" | "library"; // Prop for differentiating between store and library
+    setCartVisible?: React.Dispatch<React.SetStateAction<boolean>>; // Prop for toggling cart visibility
 }
 
-export const GameCard = ({game, setCartVisible}: GameCardProps) => {
+export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProps) => {
     const [openInfoDialog, setOpenInfoDialog] = useState(false);
     const [openCartDialog, setOpenCartDialog] = useState(false);
     const {data: gameDetails, isLoading} = useGame(game.name);
-
     const {cart, addToCart} = useCart(); // Use the cart context
     const navigate = useNavigate();
     const gameImage = getGameImage(game.name);
@@ -35,6 +41,18 @@ export const GameCard = ({game, setCartVisible}: GameCardProps) => {
 
     const handleCardClick = () => {
         navigate(`/store/${game.name}`);
+    };
+
+    const handlePlayNow = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        // Implement game launch logic here
+        console.log(`Launching game: ${game.name}`);
+    };
+
+    const handlePlayWithFriends = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        // Implement multiplayer launch logic here
+        console.log(`Launching multiplayer for: ${game.name}`);
     };
 
     const handleAddToCartClick = (e: React.MouseEvent) => {
@@ -47,7 +65,7 @@ export const GameCard = ({game, setCartVisible}: GameCardProps) => {
 
     const handleViewCart = () => {
         setOpenCartDialog(false); // Close the pop-up
-        setCartVisible(true); // Show the cart
+        setCartVisible?.(true); // Show the cart
     };
 
     const handleInfoClick = (e: React.MouseEvent) => {
@@ -67,7 +85,7 @@ export const GameCard = ({game, setCartVisible}: GameCardProps) => {
         <>
             {/* Card */}
             <Card
-                onClick={handleCardClick}
+                onClick={context === 'store' ? handleCardClick : undefined}
                 sx={{
                     flex: "0 0 300px",
                     maxWidth: "300px",
@@ -106,9 +124,11 @@ export const GameCard = ({game, setCartVisible}: GameCardProps) => {
                     <Typography gutterBottom variant="h5" component="div">
                         {game.name}
                     </Typography>
-                    <Typography variant="h6" color="text.secondary">
-                        {game.price}
-                    </Typography>
+                    {context === 'store' && (
+                        <Typography variant="h6" color="text.secondary">
+                            {game.price}
+                        </Typography>
+                    )}
                 </CardContent>
                 <CardActions sx={{
                     display: "flex",
@@ -117,191 +137,266 @@ export const GameCard = ({game, setCartVisible}: GameCardProps) => {
                     gap: "10px",
                     width: "100%",
                 }}>
-                    <Button
-                        size="medium"
-                        variant="contained"
-                        color="primary"
-                        onClick={handleAddToCartClick}
-                        disabled={isInCart} // Disable button if already in cart
-                        sx={{
-                            width: "80%",
-                            maxWidth: "250px",
-                            height: "45px",
-                            display: "flex",
-                            justifyContent: "center",
-                            alignItems: "center",
-                        }}
-                    >
-                        {isInCart ? "In Cart" : "Add to Cart"}
-                    </Button>
-                    <Button
-                        size="medium"
-                        variant="outlined"
-                        color="secondary"
-                        onClick={handleInfoClick}
-                        sx={{
-                            width: "80%",
-                            maxWidth: "250px",
-                            height: "45px",
-                        }}
-                    >
-                        Info
-                    </Button>
+                    {context === 'store' ? (
+                        <>
+                            <Button
+                                size="medium"
+                                variant="contained"
+                                color="primary"
+                                onClick={handleAddToCartClick}
+                                disabled={isInCart} // Disable button if already in cart
+                                sx={{
+                                    width: "80%",
+                                    maxWidth: "250px",
+                                    height: "45px",
+                                    display: "flex",
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                }}
+                            >
+                                {isInCart ? "In Cart" : "Add to Cart"}
+                            </Button>
+                            <Button
+                                size="medium"
+                                variant="outlined"
+                                color="secondary"
+                                onClick={handleInfoClick}
+                                sx={{
+                                    width: "80%",
+                                    maxWidth: "250px",
+                                    height: "45px",
+                                }}
+                            >
+                                Info
+                            </Button>
+                        </>
+                    ) : (
+                        <>
+                            <Button
+                                size="medium"
+                                variant="contained"
+                                color="primary"
+                                onClick={handlePlayNow}
+                                sx={{
+                                    width: "80%",
+                                    maxWidth: "250px",
+                                    height: "45px",
+                                }}
+                            >
+                                Play Now
+                            </Button>
+                            <Button
+                                size="medium"
+                                variant="contained"
+                                color="secondary"
+                                onClick={handlePlayWithFriends}
+                                sx={{
+                                    width: "80%",
+                                    maxWidth: "250px",
+                                    height: "45px",
+                                }}
+                            >
+                                Play with Friends
+                            </Button>
+                            <Button
+                                size="medium"
+                                variant="outlined"
+                                color="info"
+                                onClick={handleInfoClick}
+                                sx={{
+                                    width: "80%",
+                                    maxWidth: "250px",
+                                    height: "45px",
+                                }}
+                            >
+                                Info
+                            </Button>
+                        </>
+                    )}
                 </CardActions>
             </Card>
 
             {/* Add to Cart Pop-Up */}
-            <Dialog
-                open={openCartDialog}
-                onClose={handleCloseCart}
-                maxWidth="sm"
-                fullWidth
-                PaperProps={{
-                    style: {
-                        marginRight: "20px",
-                        borderRadius: "15px",
-                        boxShadow: "0 8px 20px rgba(0, 0, 0, 0.2)",
-                    },
-                }}
-            >
-                <DialogTitle
-                    style={{textAlign: "center", fontWeight: "bold", color: "#4CAF50"}}
+            {context === 'store' && (
+                <Dialog
+                    open={openCartDialog}
+                    onClose={handleCloseCart}
+                    maxWidth="sm"
+                    fullWidth
+                    PaperProps={{
+                        style: {
+                            marginRight: "20px",
+                            borderRadius: "15px",
+                            boxShadow: "0 8px 20px rgba(0, 0, 0, 0.2)",
+                        },
+                    }}
                 >
-                    🎉 Added to your cart!
-                </DialogTitle>
-                <DialogContent>
-                    <div
-                        style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "15px",
-                            padding: "20px",
-                            border: "1px solid #ddd",
-                            borderRadius: "10px",
-                            backgroundColor: "#f9f9f9",
-                        }}
+                    <DialogTitle
+                        style={{textAlign: "center", fontWeight: "bold", color: "#4CAF50"}}
                     >
-                        <img
-                            src={gameImage}
-                            alt={game.name}
+                        🎉 Added to your cart!
+                    </DialogTitle>
+                    <DialogContent>
+                        <div
                             style={{
-                                width: "100px",
-                                height: "100px",
-                                borderRadius: "8px",
-                                objectFit: "cover",
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "15px",
+                                padding: "20px",
+                                border: "1px solid #ddd",
+                                borderRadius: "10px",
+                                backgroundColor: "#f9f9f9",
                             }}
-                        />
-                        <div>
-                            <Typography
-                                variant="h6"
-                                style={{fontWeight: "bold", color: "#333"}}
-                            >
-                                {game.name}
-                            </Typography>
-                            <Typography
-                                variant="body2"
-                                style={{fontSize: "16px", color: "#555"}}
-                            >
-                                {game.price}
-                            </Typography>
+                        >
+                            <img
+                                src={gameImage}
+                                alt={game.name}
+                                style={{
+                                    width: "100px",
+                                    height: "100px",
+                                    borderRadius: "8px",
+                                    objectFit: "cover",
+                                }}
+                            />
+                            <div>
+                                <Typography
+                                    variant="h6"
+                                    style={{fontWeight: "bold", color: "#333"}}
+                                >
+                                    {game.name}
+                                </Typography>
+                                <Typography
+                                    variant="body2"
+                                    style={{fontSize: "16px", color: "#555"}}
+                                >
+                                    {game.price}
+                                </Typography>
+                            </div>
                         </div>
-                    </div>
-                </DialogContent>
-                <DialogActions style={{justifyContent: "space-between", padding: "20px"}}>
-                    <Button
-                        onClick={handleCloseCart}
-                        variant="outlined"
-                        color="secondary"
-                        style={{
-                            fontWeight: "bold",
-                            textTransform: "none",
-                            borderColor: "#9C27B0",
-                            color: "#9C27B0",
-                            padding: "10px 20px",
-                            width: "45%",
-                            fontSize: "16px",
-                        }}
-                    >
-                        Continue Shopping
-                    </Button>
-                    <Button
-                        onClick={handleViewCart} // Navigate to the cart
-                        variant="contained"
-                        color="primary"
-                        style={{
-                            fontWeight: "bold",
-                            textTransform: "none",
-                            padding: "10px 20px",
-                            width: "45%",
-                            fontSize: "16px",
-                        }}
-                    >
-                        View My Cart
-                    </Button>
-                </DialogActions>
-            </Dialog>
+                    </DialogContent>
+                    <DialogActions style={{justifyContent: "space-between", padding: "20px"}}>
+                        <Button
+                            onClick={handleCloseCart}
+                            variant="outlined"
+                            color="secondary"
+                            style={{
+                                fontWeight: "bold",
+                                textTransform: "none",
+                                borderColor: "#9C27B0",
+                                color: "#9C27B0",
+                                padding: "10px 20px",
+                                width: "45%",
+                                fontSize: "16px",
+                            }}
+                        >
+                            Continue Shopping
+                        </Button>
+                        <Button
+                            onClick={handleViewCart} // Navigate to the cart
+                            variant="contained"
+                            color="primary"
+                            style={{
+                                fontWeight: "bold",
+                                textTransform: "none",
+                                padding: "10px 20px",
+                                width: "45%",
+                                fontSize: "16px",
+                            }}
+                        >
+                            View My Cart
+                        </Button>
+                    </DialogActions>
+                </Dialog>
+            )}
 
             {/* Info Pop-Up Dialog */}
             <Dialog open={openInfoDialog} onClose={handleCloseInfo} maxWidth="sm" fullWidth>
                 <DialogTitle>
                     <Typography
                         variant="h4"
-                        style={{fontWeight: "bold", textAlign: "center"}}
+                        sx={{fontWeight: "bold", textAlign: "center"}}
                     >
-                        {game.name} Details
+                        {game?.name} Details
                     </Typography>
                 </DialogTitle>
                 <DialogContent>
                     {isLoading ? (
-                        <Typography style={{textAlign: "center", marginTop: "20px"}}>
+                        <Typography sx={{textAlign: "center", marginTop: "20px"}}>
                             Loading details...
                         </Typography>
                     ) : gameDetails ? (
-                        <div style={{padding: "20px", textAlign: "left"}}>
-                            {[
-                                ["Description", gameDetails.description],
-                                ["Release Date", gameDetails.releaseDate],
-                                ["Genre", gameDetails.genre],
-                                ["Age Limit", `${gameDetails.ageLimit}+`],
-                                ["Rating", `${gameDetails.rating}/5`],
-                            ].map(([label, value]) => (
-                                <div key={label} style={{marginBottom: "15px"}}>
-                                    <Typography
-                                        variant="h6"
-                                        style={{color: "#007BFF", marginBottom: "5px"}}
-                                    >
-                                        <strong>{label}:</strong>
+                        <CardContent
+                            sx={{
+                                display: "flex",
+                                flexDirection: "column",
+                                justifyContent: "center",
+                                padding: "20px",
+                            }}
+                        >
+                            {/* Description */}
+                            <Typography variant="body1" sx={{marginBottom: "10px"}}>
+                                {gameDetails?.description}
+                            </Typography>
+                            <Divider sx={{marginY: "10px"}}/>
+
+                            {/* Game Meta Details */}
+                            <Box sx={{display: "flex", flexDirection: "column", gap: 1}}>
+                                <Box sx={{display: "flex", alignItems: "center", gap: 1}}>
+                                    <PeopleIcon/>
+                                    <Typography variant="body1">
+                                        Genre: <strong>{gameDetails?.genre}</strong>
                                     </Typography>
-                                    <Typography variant="body1" style={{lineHeight: 1.6}}>
-                                        {value}
+                                </Box>
+                                <Box sx={{display: "flex", alignItems: "center", gap: 1}}>
+                                    <CalendarTodayIcon/>
+                                    <Typography variant="body1">
+                                        Released: {" "}
+                                        <strong>
+                                            {new Date(gameDetails?.releaseDate ?? "").toLocaleDateString()}
+                                        </strong>
                                     </Typography>
-                                </div>
-                            ))}
-                        </div>
+                                </Box>
+                                <Box sx={{display: "flex", alignItems: "center", gap: 1}}>
+                                    <StarIcon sx={{color: "#FFC107"}}/>
+                                    <Typography variant="body1">
+                                        Rating: <strong>{gameDetails?.rating} / 5</strong>
+                                    </Typography>
+                                </Box>
+                                <Box sx={{display: "flex", alignItems: "center", gap: 1}}>
+                                    <ChildFriendlyIcon sx={{color: "#FF5722"}}/>
+                                    <Typography variant="body1">
+                                        Age Limit: <strong>{gameDetails?.ageLimit}+</strong>
+                                    </Typography>
+                                </Box>
+                                <Box>
+                                    <Typography variant="h4" color="primary" fontWeight="bold">
+                                        {gameDetails?.price}
+                                    </Typography>
+                                </Box>
+                            </Box>
+                        </CardContent>
                     ) : (
                         <Typography
                             color="error"
-                            style={{textAlign: "center", marginTop: "20px"}}
+                            sx={{textAlign: "center", marginTop: "20px"}}
                         >
                             Failed to load game details
                         </Typography>
                     )}
                 </DialogContent>
-                <DialogActions style={{justifyContent: "center", padding: "20px"}}>
+                <DialogActions sx={{justifyContent: "center", padding: "20px"}}>
                     <Button
                         onClick={handleCloseInfo}
                         variant="contained"
                         color="primary"
-                        style={{
-                            padding: "10px 20px",
-                            fontSize: "16px",
-                            fontWeight: "bold",
-                        }}
+                        sx={{padding: "10px 20px", fontSize: "16px", fontWeight: "bold"}}
                     >
                         Close
                     </Button>
                 </DialogActions>
             </Dialog>
+
+
         </>
     );
 };

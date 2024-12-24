@@ -55,6 +55,12 @@ const Navbar = () => {
                                 Game Store
                             </Button>
                             {hasRole("normal-player") && !hasRole("admin") && (
+                                <Button color="inherit" onClick={() => navigate("/my-games")}>
+                                    My Games
+                                </Button>
+                            )}
+
+                            {hasRole("normal-player") && !hasRole("admin") && (
                                 <Button color="inherit" onClick={() => navigate("/profile")}>
                                     My Profile
                                 </Button>
