@@ -22,6 +22,11 @@ import ChildFriendlyIcon from "@mui/icons-material/ChildFriendly";
 import StarIcon from "@mui/icons-material/Star";
 import PeopleIcon from "@mui/icons-material/People";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import InfoIcon from '@mui/icons-material/Info';
+import CloseIcon from '@mui/icons-material/Close';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
 interface GameCardProps {
     game: Game;
@@ -32,7 +37,7 @@ interface GameCardProps {
 export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProps) => {
     const [openInfoDialog, setOpenInfoDialog] = useState(false);
     const [openCartDialog, setOpenCartDialog] = useState(false);
-    const {data: gameDetails, isLoading} = useGame(game.name);
+    const {data: gameDetails, isLoading} = useGame(game.id);
     const {cart, addToCart} = useCart(); // Use the cart context
     const navigate = useNavigate();
     const gameImage = getGameImage(game.name);
@@ -143,6 +148,7 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                                 size="medium"
                                 variant="contained"
                                 color="primary"
+                                startIcon={<ShoppingCartIcon/>}
                                 onClick={handleAddToCartClick}
                                 disabled={isInCart} // Disable button if already in cart
                                 sx={{
@@ -161,6 +167,7 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                                 variant="outlined"
                                 color="secondary"
                                 onClick={handleInfoClick}
+                                startIcon={<InfoIcon/>}
                                 sx={{
                                     width: "80%",
                                     maxWidth: "250px",
@@ -202,6 +209,7 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                                 size="medium"
                                 variant="outlined"
                                 color="info"
+                                startIcon={<InfoIcon/>}
                                 onClick={handleInfoClick}
                                 sx={{
                                     width: "80%",
@@ -279,6 +287,7 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                             onClick={handleCloseCart}
                             variant="outlined"
                             color="secondary"
+                            startIcon={<ArrowBackIcon/>}
                             style={{
                                 fontWeight: "bold",
                                 textTransform: "none",
@@ -295,6 +304,7 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                             onClick={handleViewCart} // Navigate to the cart
                             variant="contained"
                             color="primary"
+                            endIcon={<ArrowForwardIcon/>}
                             style={{
                                 fontWeight: "bold",
                                 textTransform: "none",
@@ -368,11 +378,13 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                                         Age Limit: <strong>{gameDetails?.ageLimit}+</strong>
                                     </Typography>
                                 </Box>
-                                <Box>
-                                    <Typography variant="h4" color="primary" fontWeight="bold">
-                                        {gameDetails?.price}
-                                    </Typography>
-                                </Box>
+                                {context === 'store' && (
+                                    <Box>
+                                        <Typography variant="h4" color="primary" fontWeight="bold">
+                                            {gameDetails?.price}
+                                        </Typography>
+                                    </Box>
+                                )}
                             </Box>
                         </CardContent>
                     ) : (
@@ -389,6 +401,7 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                         onClick={handleCloseInfo}
                         variant="contained"
                         color="primary"
+                        endIcon={<CloseIcon/>}
                         sx={{padding: "10px 20px", fontSize: "16px", fontWeight: "bold"}}
                     >
                         Close

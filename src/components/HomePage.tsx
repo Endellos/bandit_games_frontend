@@ -1,23 +1,17 @@
-import { useNavigate } from "react-router-dom";
-import { jwtDecode } from "jwt-decode";
-import { Box, Button, Typography } from "@mui/material";
+import {useNavigate} from "react-router-dom";
+import {Box, Button, Typography} from "@mui/material";
 import usePlayNow from "../hooks/usePlayNow.ts";
 import WaitingInLobbyPopUp from "./waitingInLobbyPopUp/WaitingInLobbyPopUp.tsx";
 import {useLeaveLobby} from "../hooks/useLeaveLobby.ts";
-
-interface DecodedToken {
-    sub: string;
-}
+import SecurityContext from "../context/SecurityContext.ts";
+import {useContext} from "react";
 
 const HomePage = () => {
     const navigate = useNavigate();
-    const { handleLogin, showPopup, setShowPopup, gameId } = usePlayNow(navigate);
-    const authToken = localStorage.getItem("authToken");
-
-    const userId = authToken ? jwtDecode<DecodedToken>(authToken)?.sub : null;
-    console.log(userId ? `User ID from token: ${userId}` : "No authToken found in localStorage");
-
-    const { mutateAsync } = useLeaveLobby(userId || "");
+    const {getUserId} = useContext(SecurityContext);
+    const {handleLogin, showPopup, setShowPopup, gameId} = usePlayNow(navigate);
+    const userId = getUserId();
+    const {mutateAsync} = useLeaveLobby(userId || "");
 
     const handleClose = async () => {
         setShowPopup(false);
@@ -107,7 +101,7 @@ const HomePage = () => {
                 >
                     Play BattleShip Now!
                 </Button>
-                <WaitingInLobbyPopUp open={showPopup} onClose={() => handleClose()} />
+                <WaitingInLobbyPopUp open={showPopup} onClose={() => handleClose()}/>
             </Box>
         </Box>
     );

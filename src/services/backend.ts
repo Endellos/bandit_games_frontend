@@ -1,6 +1,7 @@
 import axios from "axios";
-import {addAccessTokenToAuthHeader, getToken} from "./auth.ts";
+// import {addAccessTokenToAuthHeader, getToken} from "./auth.ts";
 import Game from "../model/Game.ts";
+import {addAccessTokenToAuthHeader, getToken} from "./auth.ts";
 
 
 const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL
@@ -13,61 +14,63 @@ addAccessTokenToAuthHeader(token); // Add the token to the default axios headers
 const fetchWithRetry = async (url: string, retries = 3, delay = 1000): Promise<any> => {
     for (let attempt = 0; attempt < retries; attempt++) {
         try {
-            const response = await axios.get(url, {headers: {Authorization: `Bearer ${getToken()}`}});
+            const response = await axios.get(url);
             return response.data;
         } catch (error) {
             console.error(`Attempt ${attempt + 1} failed. Retrying...`);
             if (attempt === retries - 1) throw error;
-            await new Promise((resolve) => setTimeout(resolve, delay)); // Wait before retrying
+            await new Promise((resolve) => setTimeout(resolve, delay));
         }
     }
 };
 
 export async function fetchUserProfile(userId: string) {
     try {
-        const accessToken = getToken();
-        if (!accessToken) {
-            throw new Error('Access token is missing.');
-        }
-
-        // Use fetchWithRetry to handle retry logic
-        return await fetchWithRetry(`${BACKEND_CORE_URL}/user/${userId}`, 3, 1000); // Return user profile data
+        return await fetchWithRetry(`${BACKEND_CORE_URL}/user/${userId}`, 3, 1000);
     } catch (error) {
         console.error('Failed to fetch user profile after retries:', error);
-        throw error; // Throw the error after retries fail
+        throw error;
     }
 }
 
-export const fetchGameById = async (name: string): Promise<Game> => {
+export const fetchGameById = async (id: number): Promise<Game> => {
+    const response = await axios.get(`${BACKEND_CORE_URL}/store/single-games/id/${id}`);
+    const game = response.data;
+    return formatGameResponse(game);
+};
+
+export const fetchGameByName = async (name: string): Promise<Game> => {
     const response = await axios.get(`${BACKEND_CORE_URL}/store/single-games/name/${name}`);
     const game = response.data;
-
-    return {
-        id: game.id,
-        name: game.name,
-        description: game.description,
-        genre: game.genre,
-        price: `$${Number(game.price).toFixed(2)}`, // Ensure price is a number
-        releaseDate: game.releaseDate,
-        rating: game.rating,
-        ageLimit: game.ageLimit,
-    };
+    return formatGameResponse(game);
 };
 
 export const fetchGames = async (): Promise<Game[]> => {
     const response = await axios.get(`${BACKEND_CORE_URL}/store/all-games`);
-    return response.data.map((game: Game) => ({
-        id: game.id,
-        name: game.name,
-        description: game.description,
-        genre: game.genre,
-        price: `$${Number(game.price).toFixed(2)}`, // Ensure price is a number
-        releaseDate: game.releaseDate,
-        rating: game.rating,
-        ageLimit: game.ageLimit,
-    }));
+    return response.data.map(formatGameResponse);
 };
 
+export const fetchPurchasedGames = async (userId: string | undefined): Promise<Game[]> => {
+    if (!userId) throw new Error('User not authenticated');
+
+    try {
+        const userResponse = await axios.get(`${BACKEND_CORE_URL}/user/${userId}`);
+        const userData = userResponse.data;
+
+        const purchasedGameNames = Object.keys(userData.gameAchievements || {})
+            .map((key) => {
+                const match = key.match(/gameName=([\w\s]+)/);
+                return match ? match[1].trim() : null;
+            })
+            .filter((name): name is string => name !== null);
+
+        const allGames = await fetchGames();
+        return allGames.filter((game) => purchasedGameNames.includes(game.name));
+    } catch (error) {
+        if (axios.isAxiosError(error) && error.response?.status === 404) return [];
+        throw error;
+    }
+};
 
 export const uploadGameMetadata = async (gameData: {
     name: string;
@@ -78,22 +81,10 @@ export const uploadGameMetadata = async (gameData: {
     rating: number;
     ageLimit: number;
 }): Promise<Game> => {
-    const accessToken = getToken();
-
-    if (!accessToken) {
-        throw new Error("Access token is missing. Please log in again.");
-    }
-
     try {
         const response = await axios.post(
             `${BACKEND_CORE_URL}/store/uploadGameMetadata`,
-            gameData,
-            {
-                headers: {
-                    Authorization: `Bearer ${accessToken}`,
-                    "Content-Type": "application/json",
-                },
-            }
+            gameData
         );
         return response.data;
     } catch (error) {
@@ -102,15 +93,11 @@ export const uploadGameMetadata = async (gameData: {
     }
 };
 
-export const fetchKeycloakUserInfo = async (accessToken: string) => {
+
+export const fetchKeycloakUserInfo = async () => {
     try {
         const response = await axios.get(
-            `${KEYCLOAK_URL}/realms/BG/protocol/openid-connect/userinfo`,
-            {
-                headers: {
-                    Authorization: `Bearer ${accessToken}`,
-                },
-            }
+            `${KEYCLOAK_URL}/realms/BG/protocol/openid-connect/userinfo`
         );
         return response.data;
     } catch (error) {
@@ -119,7 +106,8 @@ export const fetchKeycloakUserInfo = async (accessToken: string) => {
     }
 };
 
-export const registerUserInBackend = async (keycloakUser: any, accessToken: string) => {
+
+export const registerUserInBackend = async (keycloakUser: any) => {
     try {
         const payload = {
             userId: keycloakUser.sub,
@@ -129,18 +117,21 @@ export const registerUserInBackend = async (keycloakUser: any, accessToken: stri
             lastName: keycloakUser.family_name || "",
         };
 
-        await axios.post(
-            `${BACKEND_CORE_URL}/user/signup`,
-            payload,
-            {
-                headers: {
-                    Authorization: `Bearer ${accessToken}`,
-                },
-            }
-        );
+        await axios.post(`${BACKEND_CORE_URL}/user/signup`, payload);
         console.log("User successfully registered in backend.");
     } catch (error) {
         console.error("Failed to register user in backend", error);
         throw error;
     }
 };
+
+const formatGameResponse = (game: any): Game => ({
+    id: game.id,
+    name: game.name,
+    description: game.description,
+    genre: game.genre,
+    price: `$${Number(game.price).toFixed(2)}`,
+    releaseDate: game.releaseDate,
+    rating: game.rating,
+    ageLimit: game.ageLimit,
+});

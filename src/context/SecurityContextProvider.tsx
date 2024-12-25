@@ -1,8 +1,9 @@
 import {ReactNode, useEffect, useState} from 'react';
 import SecurityContext from './SecurityContext';
 import Keycloak from 'keycloak-js';
-import {addAccessTokenToAuthHeader, storeToken} from '../services/auth';
+import axios from "axios";
 import {registerUserWithBackend} from "./SendUserInfo.ts";
+import {addAccessTokenToAuthHeader, removeAccessTokenFromAuthHeader, storeToken} from "../services/auth.ts";
 
 
 interface IWithChildren {
@@ -10,15 +11,6 @@ interface IWithChildren {
 }
 
 // in the following lines I have added the keycloak configuration for connecting to the authentication server and later extracting the user information from the token and use this information to persisit a new user to the database in the backend application
-
-// const keycloakConfig = {
-//     url: 'VITE_KC_URL',
-//     realm: 'VITE_KC_REALM',
-//     clientId: 'VITE_KC_CLIENT_ID',
-// };
-
-
-
 // please dont change the following setting developers!
 const keycloakConfig = {
     url: import.meta.env.VITE_KC_URL,
@@ -26,11 +18,16 @@ const keycloakConfig = {
     clientId: import.meta.env.VITE_KC_CLIENT_ID,
 };
 
-
-
-
 // initialization of the KC
 const keycloak: Keycloak = new Keycloak(keycloakConfig);
+
+// Create axios interceptor to add token
+axios.interceptors.request.use(async (config) => {
+    if (keycloak.token) {
+        config.headers.Authorization = `Bearer ${keycloak.token}`;
+    }
+    return config;
+});
 
 
 export default function SecurityContextProvider({children}: IWithChildren) {
@@ -38,18 +35,18 @@ export default function SecurityContextProvider({children}: IWithChildren) {
         undefined
     );
 
-    console.log("Logged In User:", loggedInUser);
-
-
     useEffect(() => {
         const initializeKeycloak = async () => {
             try {
-                const authenticated = await keycloak.init({onLoad: 'check-sso'});
+                const authenticated = await keycloak.init({
+                    onLoad: 'check-sso',
+                });
 
                 if (authenticated) {
                     const token = keycloak.token!;
                     storeToken(token);
                     addAccessTokenToAuthHeader(token);
+
 
                     const tokenParsed = keycloak.tokenParsed;
                     console.log('Parsed JWT Token:', tokenParsed);
@@ -62,31 +59,36 @@ export default function SecurityContextProvider({children}: IWithChildren) {
 
                     console.log('Registering user if necessary...');
                     await registerUserWithBackend(tokenParsed);
-
                 }
+
             } catch (error) {
-                console.error('Keycloak initialization failed', error);
+                console.error('Keycloak initialization failed:', error);
             }
         };
 
         initializeKeycloak();
+
+        const refreshInterval = setInterval(() => {
+            keycloak.updateToken(70).catch(() => console.log('Failed to refresh token'));
+        }, 60000);
+
+        return () => clearInterval(refreshInterval);
     }, []);
 
 
-    const logout = (callback?: () => void) => {
-        keycloak.logout().then(() => {
+    const logout = async (callback?: () => void) => {
+        try {
+            await keycloak.logout();
             setLoggedInUser(undefined);
-            if (callback) {
-                localStorage.removeItem("alreadyRedirected");
-                localStorage.removeItem("authToken");
-                callback();
-            }
-        }).catch((error) => console.error("Keycloak logout failed", error));
+            removeAccessTokenFromAuthHeader();
+            if (callback) callback();
+        } catch (error) {
+            console.error("Keycloak logout failed", error);
+        }
     };
 
     const login = async () => {
         try {
-            localStorage.clear();
             await keycloak.login();
         } catch (error) {
             console.error("Keycloak login failed", error);
@@ -102,6 +104,7 @@ export default function SecurityContextProvider({children}: IWithChildren) {
         }
     };
 
+    const getUserId = () => loggedInUser?.userId;
 
     return (
         <SecurityContext.Provider value={{
@@ -110,6 +113,8 @@ export default function SecurityContextProvider({children}: IWithChildren) {
             login,
             logout,
             register,
+            getUserId,
+            keycloak
         }}>
             {children}
         </SecurityContext.Provider>

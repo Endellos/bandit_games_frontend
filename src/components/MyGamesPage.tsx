@@ -1,9 +1,9 @@
 import {Box, CircularProgress, Typography} from "@mui/material";
 import {GameCard} from "./GameCard.tsx";
-import {useGames} from "../hooks/useGames";
+import {useMyGames} from "../hooks/useGames";
 
 const MyGamesPage = () => {
-    const {data: games, isLoading, isError, error} = useGames();
+    const {data: games, isLoading, isError, error} = useMyGames();
 
     if (isLoading) {
         return (
