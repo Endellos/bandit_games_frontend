@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, {useContext, useState} from "react";
 import {
     Box,
     Button,
@@ -27,6 +27,11 @@ import InfoIcon from '@mui/icons-material/Info';
 import CloseIcon from '@mui/icons-material/Close';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import usePlayNow from "../hooks/usePlayNow.ts";
+import WaitingInLobbyPopUp from "./waitingInLobbyPopUp/WaitingInLobbyPopUp.tsx";
+import {useLeaveLobby} from "../hooks/useLeaveLobby.ts";
+import SecurityContext from "../context/SecurityContext.ts";
+import ListOfFriendsPopUp from "./listOfFriendsPopUp/ListOfFriendsPopUp.tsx";
 
 interface GameCardProps {
     game: Game;
@@ -35,29 +40,26 @@ interface GameCardProps {
 }
 
 export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProps) => {
+
+    const {loggedInUser} = useContext(SecurityContext);
     const [openInfoDialog, setOpenInfoDialog] = useState(false);
     const [openCartDialog, setOpenCartDialog] = useState(false);
     const {data: gameDetails, isLoading} = useGame(game.id);
     const {cart, addToCart} = useCart(); // Use the cart context
     const navigate = useNavigate();
     const gameImage = getGameImage(game.name);
-    const isInCart = cart.some((item) => item.id === game.id); // Check if the game is already in the cart
-
+    const isInCart = cart.some((item) => item.id === game.id);
+    const {handlePlayNow, showPopup, setShowPopup} = usePlayNow(game.id);
+    const [showPlayWithFriendsPopUp, setShowPlayWithFriendsPopUp] = useState(false);
+    const {mutateAsync} = useLeaveLobby(loggedInUser?.userId || "");
 
     const handleCardClick = () => {
         navigate(`/store/${game.name}`);
     };
 
-    const handlePlayNow = (e: React.MouseEvent) => {
-        e.stopPropagation();
-        // Implement game launch logic here
-        console.log(`Launching game: ${game.name}`);
-    };
 
-    const handlePlayWithFriends = (e: React.MouseEvent) => {
-        e.stopPropagation();
-        // Implement multiplayer launch logic here
-        console.log(`Launching multiplayer for: ${game.name}`);
+    const handlePlayWithFriends = () => {
+        setShowPlayWithFriendsPopUp(true);
     };
 
     const handleAddToCartClick = (e: React.MouseEvent) => {
@@ -67,6 +69,15 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
             setOpenCartDialog(true);
         }
     };
+
+    const handleClose = async () => {
+        setShowPopup(false);
+        await mutateAsync();
+    }
+
+    const handlePlayWithFriendsPopUpClose = async () =>{
+        setShowPlayWithFriendsPopUp(false);
+    }
 
     const handleViewCart = () => {
         setOpenCartDialog(false); // Close the pop-up
@@ -85,6 +96,12 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
     const handleCloseInfo = () => {
         setOpenInfoDialog(false);
     };
+
+    const friends = [
+        { username: "Alice" },
+        { username: "Bob" },
+        { username: "Charlie" },
+    ];
 
     return (
         <>
@@ -192,6 +209,7 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                             >
                                 Play Now
                             </Button>
+                            <WaitingInLobbyPopUp open={showPopup} onClose={() => handleClose()}/>
                             <Button
                                 size="medium"
                                 variant="contained"
@@ -205,6 +223,7 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                             >
                                 Play with Friends
                             </Button>
+                            <ListOfFriendsPopUp open={showPlayWithFriendsPopUp} onClose={() => handlePlayWithFriendsPopUpClose()} friends={friends} ></ListOfFriendsPopUp>
                             <Button
                                 size="medium"
                                 variant="outlined"
@@ -413,3 +432,4 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
         </>
     );
 };
+

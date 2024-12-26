@@ -10,7 +10,7 @@ const HomePage = () => {
 
     const {loggedInUser} = useContext(SecurityContext);
     const { isError, data: gameId } = useGetGameId(loggedInUser?.userId, "Battleship");
-    const {handleLogin, showPopup, setShowPopup} = usePlayNow(gameId);
+    const {handlePlayNow, showPopup, setShowPopup} = usePlayNow(gameId);
     const {mutateAsync} = useLeaveLobby(loggedInUser?.userId || "");
 
     const handleClose = async () => {
@@ -84,7 +84,7 @@ const HomePage = () => {
                 </Typography>
 
                 <Button
-                    onClick={handleLogin}
+                    onClick={handlePlayNow}
                     variant="contained"
                     id={gameId}
                     sx={{

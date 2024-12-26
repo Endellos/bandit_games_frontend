@@ -17,7 +17,7 @@ const usePlayNow = (gameId: string | undefined) => {
         onError: () => console.log("There was an error while trying to be in the lobby"),
     });
 
-    const handleLogin = () => {
+    const handlePlayNow = () => {
         if (loggedInUser?.userId || loggedInUser) {
             handlePlayNowClick();
         } else {
@@ -25,7 +25,7 @@ const usePlayNow = (gameId: string | undefined) => {
         }
     };
 
-    return { handleLogin, showPopup, setShowPopup };
+    return { handlePlayNow: handlePlayNow, showPopup, setShowPopup };
 };
 
 export default usePlayNow;

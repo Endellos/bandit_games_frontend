@@ -12,7 +12,7 @@ export function useGames() {
     });
 }
 
-export function useGame(id: number) {
+export function useGame(id: string) {
     return useQuery<Game, Error>({
         queryKey: ['game', id],
         queryFn: () => fetchGameById(id),
