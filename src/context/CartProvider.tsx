@@ -15,7 +15,7 @@ export const CartProvider = ({children}: CartProviderProps) => {
         }
     };
 
-    const removeFromCart = (gameId: number) => {
+    const removeFromCart = (gameId: string) => {
         setCart(cart.filter((item) => item.id !== gameId));
     };
 
