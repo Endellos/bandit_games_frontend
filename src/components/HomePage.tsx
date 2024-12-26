@@ -1,22 +1,26 @@
-import {useNavigate} from "react-router-dom";
 import {Box, Button, Typography} from "@mui/material";
 import usePlayNow from "../hooks/usePlayNow.ts";
 import WaitingInLobbyPopUp from "./waitingInLobbyPopUp/WaitingInLobbyPopUp.tsx";
 import {useLeaveLobby} from "../hooks/useLeaveLobby.ts";
 import SecurityContext from "../context/SecurityContext.ts";
 import {useContext} from "react";
+import {useGetGameId} from "../hooks/useGetGameId.ts";
 
 const HomePage = () => {
-    const navigate = useNavigate();
-    const {getUserId} = useContext(SecurityContext);
-    const {handleLogin, showPopup, setShowPopup, gameId} = usePlayNow(navigate);
-    const userId = getUserId();
-    const {mutateAsync} = useLeaveLobby(userId || "");
+
+    const {loggedInUser} = useContext(SecurityContext);
+    const { isError, data: gameId } = useGetGameId(loggedInUser?.userId, "Battleship");
+    const {handleLogin, showPopup, setShowPopup} = usePlayNow(gameId);
+    const {mutateAsync} = useLeaveLobby(loggedInUser?.userId || "");
 
     const handleClose = async () => {
         setShowPopup(false);
         await mutateAsync();
     };
+
+    if(isError){
+        console.log("game id of the game could not be found")
+    }
 
     return (
         <Box

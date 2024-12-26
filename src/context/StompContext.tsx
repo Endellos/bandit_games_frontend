@@ -1,28 +1,21 @@
-import { createContext, ReactNode } from 'react';
+import {createContext, ReactNode, useContext} from 'react';
 import { useStompClient } from "../hooks/useStompClient.ts";
 import useMatchFound from "../hooks/useMatchFound.ts";
-import { jwtDecode } from "jwt-decode";
+import SecurityContext from "./SecurityContext.ts";
 
 interface StompContextProps {
     matchUrl: string | undefined;
-}
-
-interface DecodedToken {
-    sub: string;
 }
 
 // Create a context for the WebSocket data
 const StompContext = createContext<StompContextProps | undefined>(undefined);
 
 export const StompContextProvider = ({ children }: { children: ReactNode }) => {
-    const token = localStorage.getItem("authToken");
 
+    const {loggedInUser} = useContext(SecurityContext);
+    const { client, isConnected } = useStompClient("ws://localhost:8090/api/ws");
 
-    const userId = token ? jwtDecode<DecodedToken>(token)?.sub : null;
-
-    const { client, isConnected } = useStompClient("ws://localhost:8090/api/ws", token);
-
-    const matchUrl = useMatchFound(client, isConnected, `/user/${userId}/match`);
+    const matchUrl = useMatchFound(client, isConnected, `/user/${loggedInUser?.userId}/match`);
 
 
     // useEffect(() => {

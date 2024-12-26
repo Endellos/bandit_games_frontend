@@ -9,7 +9,7 @@ interface JWTPayload {
 // In-memory token storage
 let currentToken: string | null = null;
 
-export function getUserIdFromToken(token: string | null): string | null {
+export function getUserId(token: string | null): string | null {
     try {
         if (!token) {
             console.warn('No token provided.');

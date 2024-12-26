@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import * as StompJs from "@stomp/stompjs";
+import {getToken} from "../services/auth.ts";
 
-export const useStompClient = (brokerURL: string, token: string | null) => {
+export const useStompClient = (brokerURL: string) => {
     const [client] = useState(() =>
         new StompJs.Client({
             brokerURL,
-            connectHeaders: { Authorization: `Bearer ${token}` },
+            connectHeaders: { Authorization: `Bearer ${getToken()}` },
         })
     );
 
