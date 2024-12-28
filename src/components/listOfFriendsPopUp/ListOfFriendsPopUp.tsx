@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, {useContext, useState} from "react";
 import {
     Dialog,
     DialogActions,
@@ -11,39 +11,45 @@ import {
     ListItemText,
     ListItemButton,
 } from "@mui/material";
+import useInviteFriendToPlay from "../../hooks/useInviteFriendToPlay.ts";
+import SecurityContext from "../../context/SecurityContext.ts";
 
-interface Friend {
+interface PlayerFriend {
     username: string;
 }
 
 interface ListOfFriendsPopUpProps {
     open: boolean;
     onClose: () => void;
-    friends: Friend[];
+    friends: PlayerFriend[];
+    gameId: string;
 }
 
 
 
-const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, friends }) => {
+const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, friends, gameId }) => {
+
+    const {loggedInUser} = useContext(SecurityContext);
     const [selectedFriend, setSelectedFriend] = useState<string | null>(null);
     const [waitingMessage, setWaitingMessage] = useState<string | null>(null);
+    const { handleFriendChosenToPlay } = useInviteFriendToPlay(loggedInUser?.userId, "edba2757-9f7f-4ee5-a627-a45ac956da56", gameId);
 
     const handleSelect = () => {
         if (selectedFriend) {
             setWaitingMessage(`Waiting for ${selectedFriend} to accept invitation`);
+            handleFriendChosenToPlay();
         }
     };
 
     const handleFriendClick = (username: string) => {
         setSelectedFriend(username);
-        setWaitingMessage(null); // Clear any previous waiting message
+        setWaitingMessage(null);
     };
 
     const handleClose = () => {
-        // Reset states to ensure the next time you open the popup, it's in the initial state
         setSelectedFriend(null);
         setWaitingMessage(null);
-        onClose(); // Close the dialog
+        onClose();
     };
 
     return (

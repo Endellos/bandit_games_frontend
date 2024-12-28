@@ -52,7 +52,6 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
     const {handlePlayNow, showPopup, setShowPopup} = usePlayNow(game.id);
     const [showPlayWithFriendsPopUp, setShowPlayWithFriendsPopUp] = useState(false);
     const {mutateAsync} = useLeaveLobby(loggedInUser?.userId || "");
-
     const handleCardClick = () => {
         navigate(`/store/${game.name}`);
     };
@@ -80,8 +79,8 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
     }
 
     const handleViewCart = () => {
-        setOpenCartDialog(false); // Close the pop-up
-        setCartVisible?.(true); // Show the cart
+        setOpenCartDialog(false);
+        setCartVisible?.(true);
     };
 
     const handleInfoClick = (e: React.MouseEvent) => {
@@ -223,7 +222,7 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                             >
                                 Play with Friends
                             </Button>
-                            <ListOfFriendsPopUp open={showPlayWithFriendsPopUp} onClose={() => handlePlayWithFriendsPopUpClose()} friends={friends} ></ListOfFriendsPopUp>
+                            <ListOfFriendsPopUp open={showPlayWithFriendsPopUp} onClose={() => handlePlayWithFriendsPopUpClose()} friends={friends} gameId={game.id} ></ListOfFriendsPopUp>
                             <Button
                                 size="medium"
                                 variant="outlined"

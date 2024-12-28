@@ -10,7 +10,7 @@ const usePlayNow = (gameId: string | undefined) => {
 
     const { mutate: handlePlayNowClick } = useMutation({
         mutationFn: async () => {
-            if (!loggedInUser?.userId || !gameId) throw new Error("User ID or Game ID is missing.");
+            if (!gameId) throw new Error("User ID or Game ID is missing.");
             return sendPlayerToLobby(loggedInUser?.userId, gameId);
         },
         onSuccess: () => setShowPopup(true),
