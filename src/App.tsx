@@ -15,6 +15,7 @@ import AnalyticsPage from "./components/analytics/AnalyticsPage.tsx";
 import PredictionsPage from "./components/predictions/PredictionsPage.tsx";
 import AddGamePage from "./components/AddGamePage.tsx";
 import MyGamesPage from "./components/MyGamesPage.tsx";
+import InvitationToPlayGamePopUp from "./components/invitationToPlayGamePopUp/InvitationToPlayGamePopUp.tsx";
 
 const queryClient = new QueryClient();
 
@@ -103,6 +104,7 @@ function App() {
                                 />
                             </Route>
                         </Routes>
+                        <InvitationToPlayGamePopUp />
                     </StompContextProvider>
                 </SecurityContextProvider>
             </BrowserRouter>
