@@ -1,4 +1,4 @@
-import React, {useContext, useState} from "react";
+import React, {useContext, useEffect, useState} from "react";
 import {
     Box,
     Button,
@@ -32,6 +32,7 @@ import WaitingInLobbyPopUp from "./waitingInLobbyPopUp/WaitingInLobbyPopUp.tsx";
 import {useLeaveLobby} from "../hooks/useLeaveLobby.ts";
 import SecurityContext from "../context/SecurityContext.ts";
 import ListOfFriendsPopUp from "./listOfFriendsPopUp/ListOfFriendsPopUp.tsx";
+import {useFriendsToPlayWith} from "../hooks/useFriendsToPlayWith.ts";
 
 interface GameCardProps {
     game: Game;
@@ -52,10 +53,17 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
     const {handlePlayNow, showPopup, setShowPopup} = usePlayNow(game.id);
     const [showPlayWithFriendsPopUp, setShowPlayWithFriendsPopUp] = useState(false);
     const {mutateAsync} = useLeaveLobby(loggedInUser?.userId || "");
+    const {mutate, data: friends} = useFriendsToPlayWith(loggedInUser?.userId || "", game.id);
     const handleCardClick = () => {
         navigate(`/store/${game.name}`);
     };
 
+
+    useEffect(() => {
+        if (loggedInUser?.userId && game.id) {
+            mutate();
+        }
+    }, [loggedInUser?.userId, game.id, mutate]);
 
     const handlePlayWithFriends = () => {
         setShowPlayWithFriendsPopUp(true);
@@ -95,12 +103,6 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
     const handleCloseInfo = () => {
         setOpenInfoDialog(false);
     };
-
-    const friends = [
-        { username: "Alice" },
-        { username: "Bob" },
-        { username: "Charlie" },
-    ];
 
     return (
         <>

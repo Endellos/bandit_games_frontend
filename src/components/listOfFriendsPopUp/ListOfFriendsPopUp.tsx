@@ -1,4 +1,4 @@
-import React, {useContext, useState} from "react";
+import React, { useContext, useState } from "react";
 import {
     Dialog,
     DialogActions,
@@ -14,35 +14,35 @@ import {
 import useInviteFriendToPlay from "../../hooks/useInviteFriendToPlay.ts";
 import SecurityContext from "../../context/SecurityContext.ts";
 
-interface PlayerFriend {
-    username: string;
-}
-
 interface ListOfFriendsPopUpProps {
     open: boolean;
     onClose: () => void;
-    friends: PlayerFriend[];
+    friends: { [key: string]: string } | undefined; // Change to plain object if needed
     gameId: string;
 }
 
-
-
 const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, friends, gameId }) => {
-
-    const {loggedInUser} = useContext(SecurityContext);
+    const { loggedInUser } = useContext(SecurityContext);
     const [selectedFriend, setSelectedFriend] = useState<string | null>(null);
+    const [selectedUserName, setSelectedUserName] = useState("")
     const [waitingMessage, setWaitingMessage] = useState<string | null>(null);
-    const { handleFriendChosenToPlay } = useInviteFriendToPlay(loggedInUser?.userId, "edba2757-9f7f-4ee5-a627-a45ac956da56", gameId);
+
+    const { handleFriendChosenToPlay } = useInviteFriendToPlay(
+        loggedInUser?.userId,
+        selectedFriend || "",
+        gameId
+    );
 
     const handleSelect = () => {
         if (selectedFriend) {
-            setWaitingMessage(`Waiting for ${selectedFriend} to accept invitation`);
+            setWaitingMessage(`Waiting for ${selectedUserName} to accept invitation`);
             handleFriendChosenToPlay();
         }
     };
 
-    const handleFriendClick = (username: string) => {
-        setSelectedFriend(username);
+    const handleFriendClick = (userId: string, userName: string) => {
+        setSelectedFriend(userId);
+        setSelectedUserName(userName)
         setWaitingMessage(null);
     };
 
@@ -52,6 +52,12 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
         onClose();
     };
 
+    // Convert plain object to Map if necessary
+    const friendsMap = friends ? new Map(Object.entries(friends)) : new Map();
+
+    // Debug: Check if friends are passed correctly
+    console.log("Converted Friends Map: ", friendsMap);
+
     return (
         <Dialog open={open} onClose={handleClose} aria-labelledby="friends-list-title" maxWidth="xs" fullWidth>
             <DialogTitle id="friends-list-title" align="center" sx={{ fontWeight: "bold" }}>
@@ -60,30 +66,31 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
             <DialogContent>
                 {!waitingMessage && (
                     <List>
-                        {friends.map((friend) => (
-                            <ListItem key={friend.username} disablePadding>
-                                <ListItemButton
-                                    onClick={() => handleFriendClick(friend.username)}
-                                    selected={friend.username === selectedFriend}
-                                >
-                                    <ListItemText
-                                        primary={friend.username}
-                                        primaryTypographyProps={{
-                                            fontWeight: friend.username === selectedFriend ? "bold" : "normal",
-                                        }}
-                                    />
-                                </ListItemButton>
-                            </ListItem>
-                        ))}
+                        {friendsMap.size > 0 ? (
+                            Array.from(friendsMap.entries()).map(([userId, userName]) => (
+                                <ListItem key={userId} disablePadding>
+                                    <ListItemButton
+                                        onClick={() => handleFriendClick(userId, userName)}
+                                        selected={userName === selectedFriend}
+                                    >
+                                        <ListItemText
+                                            primary={userName}
+                                            primaryTypographyProps={{
+                                                fontWeight: userName === selectedFriend ? "bold" : "normal",
+                                            }}
+                                        />
+                                    </ListItemButton>
+                                </ListItem>
+                            ))
+                        ) : (
+                            <Typography variant="body2" color="error" align="center">
+                                No friends available to display.
+                            </Typography>
+                        )}
                     </List>
                 )}
                 {waitingMessage && (
-                    <Typography
-                        variant="body2"
-                        align="center"
-                        color="primary"
-                        sx={{ mt: 2, fontStyle: "italic" }}
-                    >
+                    <Typography variant="body2" align="center" color="primary" sx={{ mt: 2, fontStyle: "italic" }}>
                         {waitingMessage}
                     </Typography>
                 )}
@@ -106,9 +113,8 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
                         Select
                     </Button>
                 )}
-
                 <Button
-                    onClick={handleClose}  // Close and reset state
+                    onClick={handleClose} // Close and reset state
                     variant="contained"
                     color="secondary"
                     sx={{
@@ -126,3 +132,5 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
 };
 
 export default ListOfFriendsPopUp;
+
+
