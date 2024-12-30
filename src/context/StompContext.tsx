@@ -52,7 +52,7 @@ import { InviteData } from "../model/inviteData.ts";
 interface StompContextProps {
     matchUrl: string | undefined;
     isPopupOpen: boolean;
-    inviteData: InviteData | null;
+    inviteData: InviteData;
     closePopup: () => void;
 }
 
@@ -67,9 +67,6 @@ export const StompContextProvider = ({ children }: { children: ReactNode }) => {
 
     // Use the custom hook to subscribe to invitations and manage the popup state
     const [isPopupOpen, inviteData, closePopup] = useNotifyInvitee(client, isConnected, `/user/${loggedInUser?.userId}/invitation`);
-    if(inviteData) {
-        console.log("invite data" + inviteData);
-    }
 
     return (
         <StompContext.Provider value={{ matchUrl, isPopupOpen, inviteData, closePopup }}>

@@ -1,4 +1,3 @@
-// import React from "react";
 // import {
 //     Dialog,
 //     DialogActions,
@@ -6,56 +5,47 @@
 //     Button,
 //     Box,
 // } from "@mui/material";
-// import HourglassEmptyIcon from "@mui/icons-material/HourglassEmpty";
-// import {useAcceptFriendInvitation} from "../../hooks/useAcceptFriendInvitation.ts";
-// import {useDeclineFriendInvitation} from "../../hooks/useDeclineFriendInvitation.ts";
+// import { useAcceptFriendInvitation } from "../../hooks/useAcceptFriendInvitation.ts";
+// import { useDeclineFriendInvitation } from "../../hooks/useDeclineFriendInvitation.ts";
+// import { useStompContext } from "../../context/StompContext.tsx";
+// import {useContext} from "react";
+// import SecurityContext from "../../context/SecurityContext.ts";
 //
-// interface WaitingInLobbyPopUpProps {
-//     open: boolean;
-//     onClose: () => void;
-//     roomId: string;
-//     playerId: string;
-//     inviterUsername: string;
-//     gameName: string;
-// }
+// const InvitationToPlayGamePopUp: React.FC = () => {
 //
-// const InvitationToPlayGamePopUp: React.FC<WaitingInLobbyPopUpProps> = ({
-//                                                                            open,
-//                                                                            onClose,
-//                                                                            roomId,
-//                                                                            playerId,
-//                                                                            inviterUsername,
-//                                                                            gameName,
-//                                                                        }) => {
-//     const { mutate: acceptInvite } = useAcceptFriendInvitation(roomId, playerId);
-//     const { mutate: declineInvite } = useDeclineFriendInvitation(roomId, playerId);
+//     const { isPopupOpen, inviteData, closePopup } = useStompContext();
+//     const {loggedInUser} = useContext(SecurityContext);
+//     const { roomId, inviterUsername, gameName } = inviteData;
+//
+//     // Unconditionally call the hooks here
+//     const { mutate: acceptInvite } = useAcceptFriendInvitation(roomId, loggedInUser?.userId || "");
+//     const { mutate: declineInvite } = useDeclineFriendInvitation(roomId, loggedInUser?.userId || "");
 //
 //     const handleAccept = () => {
 //         acceptInvite();
-//         onClose();
+//         closePopup();
 //     };
 //
 //     const handleDecline = () => {
 //         declineInvite();
-//         onClose();
+//         closePopup();
 //     };
 //
 //     return (
 //         <Dialog
-//             open={open}
-//             onClose={onClose}
+//             open={isPopupOpen}
+//             onClose={closePopup}
 //             aria-labelledby="waiting-lobby-title"
 //             maxWidth="xs"
 //             fullWidth
 //         >
 //             <Box display="flex" flexDirection="column" alignItems="center" p={2}>
-//                 <HourglassEmptyIcon sx={{ fontSize: 60, color: "primary.main", mb: 1 }} />
 //                 <DialogTitle
 //                     id="waiting-lobby-title"
 //                     align="center"
 //                     sx={{ fontWeight: "bold" }}
 //                 >
-//                     {`Player ${inviterUsername} invited you to play ${gameName}`}
+//                     {`${inviterUsername} invited you to play ${gameName}`}
 //                 </DialogTitle>
 //             </Box>
 //             <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
@@ -108,18 +98,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 import {
     Dialog,
     DialogActions,
@@ -127,48 +105,60 @@ import {
     Button,
     Box,
 } from "@mui/material";
-import HourglassEmptyIcon from "@mui/icons-material/HourglassEmpty";
 import { useAcceptFriendInvitation } from "../../hooks/useAcceptFriendInvitation.ts";
 import { useDeclineFriendInvitation } from "../../hooks/useDeclineFriendInvitation.ts";
-import {useStompContext} from "../../context/StompContext.tsx";
+import { useStompContext } from "../../context/StompContext.tsx";
+import { useContext, useEffect, useState } from "react";
+import SecurityContext from "../../context/SecurityContext.ts";
 
 const InvitationToPlayGamePopUp: React.FC = () => {
-
     const { isPopupOpen, inviteData, closePopup } = useStompContext();
+    const { loggedInUser } = useContext(SecurityContext);
 
-    if (!inviteData) return null;
+    // Guard against missing inviteData or loggedInUser
+    const [roomId, setRoomId] = useState<string>("");
+    const [inviterUsername, setInviterUsername] = useState<string>("");
+    const [gameName, setGameName] = useState<string>("");
 
-    const { roomId, playerId, inviterUsername, gameName } = inviteData;
+    // Only call the hooks if the inviteData is set
+    useEffect(() => {
+        if (inviteData) {
+            const { roomId, inviterUsername, gameName } = inviteData;
+            setRoomId(roomId);
+            setInviterUsername(inviterUsername);
+            setGameName(gameName);
+        }
+    }, [inviteData]);
 
-    const { mutate: acceptInvite } = useAcceptFriendInvitation(roomId, playerId);
-    const { mutate: declineInvite } = useDeclineFriendInvitation(roomId, playerId);
+    // Call mutation hooks only if roomId is not empty
+    const { mutate: acceptInvite } = useAcceptFriendInvitation(roomId, loggedInUser?.userId || "");
+    const { mutate: declineInvite } = useDeclineFriendInvitation(roomId, loggedInUser?.userId || "");
 
     const handleAccept = () => {
         acceptInvite();
-        closePopup(); // Close the popup after accepting
+        closePopup();
     };
 
     const handleDecline = () => {
         declineInvite();
-        closePopup(); // Close the popup after declining
+        closePopup();
     };
 
     return (
         <Dialog
-            open={isPopupOpen} // Control the popup visibility with isPopupOpen from context
-            onClose={closePopup} // Close the popup when the user clicks outside
+            open={isPopupOpen}
+            onClose={closePopup}
             aria-labelledby="waiting-lobby-title"
             maxWidth="xs"
             fullWidth
         >
             <Box display="flex" flexDirection="column" alignItems="center" p={2}>
-                <HourglassEmptyIcon sx={{ fontSize: 60, color: "primary.main", mb: 1 }} />
                 <DialogTitle
                     id="waiting-lobby-title"
                     align="center"
                     sx={{ fontWeight: "bold" }}
                 >
-                    {`Player ${inviterUsername} invited you to play ${gameName}`}
+                    {`${inviterUsername} invited you to play ${gameName}`}
                 </DialogTitle>
             </Box>
             <DialogActions sx={{ justifyContent: "center", pb: 2 }}>

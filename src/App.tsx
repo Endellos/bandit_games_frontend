@@ -37,7 +37,7 @@ function App() {
         <QueryClientProvider client={queryClient}>
             <BrowserRouter> {/* Wrap BrowserRouter at the top */}
                 <SecurityContextProvider>
-                    <StompContextProvider> {/* StompContextProvider now inside BrowserRouter */}
+                    <StompContextProvider>
                         <Routes>
                             <Route path="/" element={<Layout/>}>
                                 <Route index element={<HomePage/>}/>
