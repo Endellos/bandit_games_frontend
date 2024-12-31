@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { IMessage } from "@stomp/stompjs";
 
 const useInvitationDeclined = (
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     client: any,
     isConnected: boolean,
     topic: string,
