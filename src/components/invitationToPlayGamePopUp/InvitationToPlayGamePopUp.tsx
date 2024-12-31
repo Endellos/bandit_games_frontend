@@ -30,7 +30,6 @@ const InvitationToPlayGamePopUp: React.FC = () => {
         }
     }, [inviteData]);
 
-    // Call mutation hooks only if roomId is not empty
     const { mutate: acceptInvite } = useAcceptFriendInvitation(roomId, loggedInUser?.userId || "");
     const { mutate: declineInvite } = useDeclineFriendInvitation(roomId, loggedInUser?.userId || "");
 
