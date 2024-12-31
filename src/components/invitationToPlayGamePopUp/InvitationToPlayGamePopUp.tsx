@@ -15,12 +15,10 @@ const InvitationToPlayGamePopUp: React.FC = () => {
     const { isPopupOpen, inviteData, closePopup } = useStompContext();
     const { loggedInUser } = useContext(SecurityContext);
 
-    // Guard against missing inviteData or loggedInUser
     const [roomId, setRoomId] = useState<string>("");
     const [inviterUsername, setInviterUsername] = useState<string>("");
     const [gameName, setGameName] = useState<string>("");
 
-    // Only call the hooks if the inviteData is set
     useEffect(() => {
         if (inviteData) {
             const { roomId, inviterUsername, gameName } = inviteData;
