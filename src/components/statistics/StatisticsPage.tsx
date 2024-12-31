@@ -234,30 +234,30 @@ const StatisticsPage = () => {
     if (isError) {
         const mockData = [
             {
-                playerName: 'Player One',
-                gameName: 'Game A',
-                totalGamesPlayed: 50,
-                wins: 30,
-                loses: 20,
-                winLoseRatio: 1.5,
-                totalTimePlayed: "10 hours",
-                totalNumberOfMoves: 3000,
-                age: 28,
-                country: 'USA',
-                gender: Gender.FEMALE
+                player_name: "Alice",
+                game_name: "Chess",
+                total_games_played: 20,
+                total_wins: 15,
+                total_losses: 5,
+                total_moves: 200,
+                total_time_played_minutes: "120",
+                win_ratio: 0.75,
+                age: 25,
+                country: "USA",
+                gender: Gender.MALE
             },
             {
-                playerName: 'Player Two',
-                gameName: 'Game B',
-                totalGamesPlayed: 60,
-                wins: 40,
-                loses: 20,
-                winLoseRatio: 2.0,
-                totalTimePlayed: "15 hours",
-                totalNumberOfMoves: 3500,
-                age: 22,
-                country: 'Canada',
-                gender: Gender.MALE
+                player_name: 'Player Two',
+                game_name: 'Game B',
+                total_games_played: 60,
+                total_wins: 40,
+                total_losses: 20,
+                total_moves: 400,
+                total_time_played_minutes: "100",
+                win_ratio: 0.3,
+                age: 42,
+                country: "Venezuela",
+                gender: Gender.FEMALE
             }
         ];
 
