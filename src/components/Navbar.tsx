@@ -55,6 +55,12 @@ const Navbar = () => {
                                 Game Store
                             </Button>
                             {hasRole("normal-player") && !hasRole("admin") && (
+                                <Button color="inherit" onClick={() => navigate("/my-games")}>
+                                    My Games
+                                </Button>
+                            )}
+
+                            {hasRole("normal-player") && !hasRole("admin") && (
                                 <Button color="inherit" onClick={() => navigate("/profile")}>
                                     My Profile
                                 </Button>
@@ -79,7 +85,7 @@ const Navbar = () => {
 
                             {/* ProfilePage Picture and Menu */}
                             <IconButton onClick={handleMenuOpen} color="inherit">
-                                <Avatar alt={loggedInUser.name} src="/src/assets/profile-pic.png"/>
+                                <Avatar alt={loggedInUser?.name || "Profile"} src="/src/assets/profile-pic.png"/>
                             </IconButton>
 
                             {/* Dropdown Menu */}

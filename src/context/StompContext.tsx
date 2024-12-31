@@ -1,47 +1,51 @@
-import { createContext, ReactNode } from 'react';
+import { createContext, ReactNode, useContext } from 'react';
 import { useStompClient } from "../hooks/useStompClient.ts";
 import useMatchFound from "../hooks/useMatchFound.ts";
-import { jwtDecode } from "jwt-decode";
+import SecurityContext from "./SecurityContext.ts";
+import useNotifyInvitee from "../hooks/useNotifyInvitee.ts";
+import { InviteData } from "../model/inviteData.ts";
 
 interface StompContextProps {
     matchUrl: string | undefined;
+    isPopupOpen: boolean;
+    inviteData: InviteData;
+    closePopup: () => void;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    client: any;
+    isConnected: boolean;
 }
 
-interface DecodedToken {
-    sub: string;
-}
-
-// Create a context for the WebSocket data
 const StompContext = createContext<StompContextProps | undefined>(undefined);
 
 export const StompContextProvider = ({ children }: { children: ReactNode }) => {
-    const token = localStorage.getItem("authToken");
+    const { loggedInUser } = useContext(SecurityContext);
+    const { client, isConnected } = useStompClient("ws://localhost:8090/api/wss");
 
+    const matchUrl = useMatchFound(client, isConnected, `/user/${loggedInUser?.userId}/match`);
 
-    const userId = token ? jwtDecode<DecodedToken>(token)?.sub : null;
-
-    const { client, isConnected } = useStompClient("ws://localhost:8090/api/ws", token);
-
-    const matchUrl = useMatchFound(client, isConnected, `/user/${userId}/match`);
-
-
-    // useEffect(() => {
-    //     if (matchUrl) {
-    //         const timer = setTimeout(() => {
-    //             window.location.assign("http://localhost:5174");
-    //         }, 4000);
-    //
-    //         return () => clearTimeout(timer);
-    //     }
-    // }, [matchUrl]);
+    const [isPopupOpen, inviteData, closePopup] = useNotifyInvitee(client, isConnected, `/user/${loggedInUser?.userId}/invitation`);
 
     return (
         <StompContext.Provider
             value={{
-                matchUrl
+                matchUrl,
+                isPopupOpen,
+                inviteData,
+                closePopup,
+                client, 
+                isConnected,
             }}
         >
             {children}
         </StompContext.Provider>
     );
+};
+
+// eslint-disable-next-line react-refresh/only-export-components
+export const useStompContext = () => {
+    const context = useContext(StompContext);
+    if (!context) {
+        throw new Error('useStompContext must be used within a StompContextProvider');
+    }
+    return context;
 };
