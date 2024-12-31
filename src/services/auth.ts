@@ -1,30 +1,50 @@
 import axios from 'axios';
 
-// storing the token in the local storage
+interface JWTPayload {
+    sub?: string;
+    userId?: string;
+    exp: number;
+}
+
+// In-memory token storage
+let currentToken: string | null = null;
+
+export function getUserId(token: string | null): string | null {
+    try {
+        if (!token) {
+            console.warn('No token provided.');
+            return null;
+        }
+
+        const [, payloadBase64] = token.split('.');
+        const payload = JSON.parse(atob(payloadBase64)) as JWTPayload;
+        const userId = payload.sub || payload.userId;
+
+        if (!userId) {
+            console.warn('No user ID found in token payload.');
+            return null;
+        }
+
+        return userId;
+    } catch (error) {
+        console.error('Failed to extract user ID from token:', error);
+        return null;
+    }
+}
+
 export function storeToken(token: string) {
     try {
-        localStorage.setItem('authToken', token);
-        console.log('Token stored successfully.');
+        currentToken = token;
+        console.log('Token stored in memory.');
     } catch (error) {
         console.error('Failed to store the token:', error);
     }
 }
 
-// getting the token from the local storage
 export function getToken(): string | null {
-    try {
-        const token = localStorage.getItem('authToken');
-        if (!token) {
-            console.warn('No token found in local storage.');
-        }
-        return token;
-    } catch (error) {
-        console.error('Failed to retrieve the token:', error);
-        return null;
-    }
+    return currentToken;
 }
 
-// attaching the token to the fetch request
 export function addAccessTokenToAuthHeader(token: string | undefined) {
     if (token) {
         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
@@ -35,17 +55,16 @@ export function addAccessTokenToAuthHeader(token: string | undefined) {
     }
 }
 
-// remove the token from the fetch request headers
 export function removeAccessTokenFromAuthHeader() {
     try {
         delete axios.defaults.headers.common['Authorization'];
-        console.log('Token removed from axios headers.');
+        currentToken = null;
+        console.log('Token removed from headers and memory.');
     } catch (error) {
         console.error('Failed to remove the token from headers:', error);
     }
 }
 
-// checking if the token is still valid based on expiration time
 export function isTokenExpired(token: string): boolean {
     try {
         const [, payloadBase64] = token.split('.');
@@ -59,10 +78,9 @@ export function isTokenExpired(token: string): boolean {
     }
 }
 
-
 export async function refreshToken(refreshTokenUrl: string): Promise<string | null> {
     try {
-        const token = getToken();
+        const token = currentToken;
         if (!token || isTokenExpired(token)) {
             console.warn('Token is expired or not available; attempting to refresh.');
             const response = await axios.post(refreshTokenUrl, {token});

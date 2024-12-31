@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {Box, Button, Card, CardContent, CardMedia, CircularProgress, Divider, Typography,} from "@mui/material";
 import {useParams} from "react-router-dom";
-import {fetchGameById} from "../services/backend"; // Import your fetch function
+import {fetchGameByName} from "../services/backend"; // Import your fetch function
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import PeopleIcon from "@mui/icons-material/People";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
@@ -29,7 +29,7 @@ const GameDetailPage = () => {
                 return;
             }
             try {
-                const data = await fetchGameById(name);
+                const data = await fetchGameByName(name);
                 setGame(data);
             } catch (err) {
                 console.error("Error fetching game details:", err);

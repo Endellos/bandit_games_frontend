@@ -1,5 +1,7 @@
 import {Button, Typography} from "@mui/material";
 import {useCart} from "../hooks/useCart";
+import PaymentIcon from '@mui/icons-material/Payment';
+import DeleteIcon from '@mui/icons-material/Delete';
 
 export const Cart = () => {
     const {cart, removeFromCart} = useCart();
@@ -62,6 +64,7 @@ export const Cart = () => {
                                 variant="outlined"
                                 color="error"
                                 size="small"
+                                endIcon={<DeleteIcon/>}
                                 onClick={() => removeFromCart(game.id)}
                             >
                                 Remove
@@ -95,6 +98,7 @@ export const Cart = () => {
                     <Button
                         variant="contained"
                         color="primary"
+                        endIcon={<PaymentIcon/>}
                         fullWidth
                         onClick={handleProceedToPayment} // Trigger payment flow
                         style={{
