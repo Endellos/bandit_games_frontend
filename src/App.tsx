@@ -14,6 +14,8 @@ import StorePage from "./components/StorePage.tsx";
 import AnalyticsPage from "./components/analytics/AnalyticsPage.tsx";
 import PredictionsPage from "./components/predictions/PredictionsPage.tsx";
 import AddGamePage from "./components/AddGamePage.tsx";
+import MyGamesPage from "./components/MyGamesPage.tsx";
+import InvitationToPlayGamePopUp from "./components/invitationToPlayGamePopUp/InvitationToPlayGamePopUp.tsx";
 
 const queryClient = new QueryClient();
 
@@ -35,7 +37,7 @@ function App() {
         <QueryClientProvider client={queryClient}>
             <BrowserRouter> {/* Wrap BrowserRouter at the top */}
                 <SecurityContextProvider>
-                    <StompContextProvider> {/* StompContextProvider now inside BrowserRouter */}
+                    <StompContextProvider>
                         <Routes>
                             <Route path="/" element={<Layout/>}>
                                 <Route index element={<HomePage/>}/>
@@ -55,6 +57,11 @@ function App() {
                                         </RouteGuard>
                                     }
                                 />
+                                <Route
+                                    path="/my-games"
+                                    element={<RouteGuard allowedRoles={["normal-player"]}><MyGamesPage/></RouteGuard>}
+                                />
+
                                 <Route
                                     path="/statistics"
                                     element={
@@ -97,6 +104,7 @@ function App() {
                                 />
                             </Route>
                         </Routes>
+                        <InvitationToPlayGamePopUp />
                     </StompContextProvider>
                 </SecurityContextProvider>
             </BrowserRouter>

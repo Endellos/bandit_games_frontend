@@ -1,4 +1,5 @@
-import { createContext } from 'react';
+import {createContext} from 'react';
+import Keycloak from "keycloak-js";
 
 export interface ISecurityContext {
     isAuthenticated: () => boolean;
@@ -10,12 +11,18 @@ export interface ISecurityContext {
     login: () => Promise<void>;
     logout: (callback?: () => void) => void;
     register: () => Promise<void>;
+    getUserId: () => string | undefined;
+    keycloak?: Keycloak;
 }
 
 export default createContext<ISecurityContext>({
     isAuthenticated: () => false,
     loggedInUser: undefined,
-    login: async () => { },
-    logout: () => { },
-    register: async () => { },
+    login: async () => {
+    },
+    logout: () => {
+    },
+    register: async () => {
+    },
+    getUserId: () => undefined,
 });

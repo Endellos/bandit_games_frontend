@@ -1,28 +1,26 @@
-import { useNavigate } from "react-router-dom";
-import { jwtDecode } from "jwt-decode";
-import { Box, Button, Typography } from "@mui/material";
+import {Box, Button, Typography} from "@mui/material";
 import usePlayNow from "../hooks/usePlayNow.ts";
 import WaitingInLobbyPopUp from "./waitingInLobbyPopUp/WaitingInLobbyPopUp.tsx";
 import {useLeaveLobby} from "../hooks/useLeaveLobby.ts";
-
-interface DecodedToken {
-    sub: string;
-}
+import SecurityContext from "../context/SecurityContext.ts";
+import {useContext} from "react";
+import {useGetGameId} from "../hooks/useGetGameId.ts";
 
 const HomePage = () => {
-    const navigate = useNavigate();
-    const { handleLogin, showPopup, setShowPopup, gameId } = usePlayNow(navigate);
-    const authToken = localStorage.getItem("authToken");
 
-    const userId = authToken ? jwtDecode<DecodedToken>(authToken)?.sub : null;
-    console.log(userId ? `User ID from token: ${userId}` : "No authToken found in localStorage");
-
-    const { mutateAsync } = useLeaveLobby(userId || "");
+    const {loggedInUser} = useContext(SecurityContext);
+    const { isError, data: gameId } = useGetGameId(loggedInUser?.userId, "Battleship");
+    const {handlePlayNow, showPopup, setShowPopup} = usePlayNow(gameId);
+    const {mutateAsync} = useLeaveLobby(loggedInUser?.userId || "");
 
     const handleClose = async () => {
         setShowPopup(false);
         await mutateAsync();
     };
+
+    if(isError){
+        console.log("game id of the game could not be found")
+    }
 
     return (
         <Box
@@ -86,7 +84,7 @@ const HomePage = () => {
                 </Typography>
 
                 <Button
-                    onClick={handleLogin}
+                    onClick={handlePlayNow}
                     variant="contained"
                     id={gameId}
                     sx={{
@@ -107,7 +105,7 @@ const HomePage = () => {
                 >
                     Play BattleShip Now!
                 </Button>
-                <WaitingInLobbyPopUp open={showPopup} onClose={() => handleClose()} />
+                <WaitingInLobbyPopUp open={showPopup} onClose={() => handleClose()}/>
             </Box>
         </Box>
     );
