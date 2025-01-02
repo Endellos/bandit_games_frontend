@@ -27,8 +27,8 @@ const StatisticsPage = () => {
     const filterPlayerNameText = 'playerName';
     const { data: gameNames } = useGameNames();
     const { isLoading, data, isError } = useStatistics(filter);
-    const { isLoading: statisticsByGameNameLoading, data: statisticsByGameName } = useStatisticsByGameName(filterValue, filterByGameName);
-    const { isLoading: statisticsByPlayerNameLoading, data: statisticsByPlayerName } = useStatisticsByPlayerName(filterValue, filterByPlayerName);
+    const { isLoading: statisticsByGameNameLoading, data: statisticsByGameName, isError: statisticsByGameNameError } = useStatisticsByGameName(filterValue, filterByGameName);
+    const { isLoading: statisticsByPlayerNameLoading, data: statisticsByPlayerName, isError: statisticsByPlayerNameError } = useStatisticsByPlayerName(filterValue, filterByPlayerName);
 
     useEffect(() => {
         if (!filter) {
@@ -95,9 +95,36 @@ const StatisticsPage = () => {
         return <StatisticsLoadingData message="Loading data" />;
     }
 
-    if (isError) {
-        return <Typography variant="h6">An error occurred while fetching statistics.</Typography>;
+
+    if (isError || statisticsByGameNameError || statisticsByPlayerNameError) {
+        return (
+            <Box
+                sx={{
+                    display: 'flex',
+                    flexDirection: 'column', // Ensures elements are stacked vertically
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    height: '100vh',
+                    width: '100vw',
+                    top: 0,
+                    left: 0,
+                    padding: 2, // Optional: Add some padding to prevent content from touching edges
+                }}
+            >
+                <Typography variant="h6" sx={{ textAlign: 'center' }}>
+                    An error occurred while fetching statistics.
+                </Typography>
+                <Button
+                    variant="contained"
+                    sx={{ marginTop: 3 }} // Adds some margin between the error message and button
+                    onClick={() => window.location.reload()}
+                >
+                    Try Again
+                </Button>
+            </Box>
+        );
     }
+
 
     return (
         <Box
