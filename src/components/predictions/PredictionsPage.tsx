@@ -106,7 +106,22 @@ const FormPage = () => {
                     />
                 ))}
                 <FormControl fullWidth required>
-                    <InputLabel sx={{ color: 'white' }}>Gender</InputLabel>
+                    <InputLabel
+                        sx={{
+                            color: 'white',
+                            '&.Mui-focused': {
+                                color: 'white', // Keep the label color white on focus
+                            },
+                            '&.MuiInputLabel-shrink': {
+                                top: '-5px', // Ensure the label is moved up when shrunk
+                                color: 'white',
+                            },
+                            transition: 'top 0.2s ease-in-out', // Smooth transition for label position
+                        }}
+                        shrink={formData.gender !== ''} // Ensures the label shrinks when a value is selected
+                    >
+                        Gender
+                    </InputLabel>
                     <Select
                         value={formData.gender}
                         onChange={(e) => handleChange('gender', e.target.value)}
@@ -122,6 +137,7 @@ const FormPage = () => {
                         <MenuItem value="Other">Other</MenuItem>
                     </Select>
                 </FormControl>
+
                 <Button
                     variant="contained"
                     color="primary"
