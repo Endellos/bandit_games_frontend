@@ -1,376 +1,143 @@
-import {useEffect, useState} from "react";
+import { useState } from 'react';
 import {
     Box,
-    Button,
-    Checkbox,
-    FormControl,
-    FormControlLabel,
-    MenuItem,
-    Select,
-    TextField,
     Typography,
-} from "@mui/material";
-import {ExpertiseClassification} from "../../model/ExpertiseClassification.ts";
-import {useGameNames} from "../../hooks/useGameNames.ts";
-import PredictionsTable from "./PredictionsTable.tsx";
-import {GamePlayerPrediction} from "../../model/GamePlayerPrediction.ts";
-import {useGetPredictions} from "../../hooks/useGetPredictions.ts";
+    TextField,
+    Button,
+    Select,
+    MenuItem,
+    FormControl,
+    InputLabel,
+} from '@mui/material';
 
-const PredictionsPage = () => {
-    const [expertise, setExpertise] = useState<string>(ExpertiseClassification.NOVICE);
-    const [gameName, setGameName] = useState("BattleShip");
-    const [playerName, setPlayerName] = useState("");
-    const [playerNameChecked, setPlayerNameChecked] = useState(false);
-    const [gameNameChecked, setGameNameChecked] = useState(false);
-    const [expertiseChecked, setExpertiseChecked] = useState(false);
-    const [filterParams, setFilterParams] = useState<Record<string, string>>({});
-    const [predictionsToShow, setPredictionsToShow] = useState<GamePlayerPrediction[] | undefined>(undefined);
-    const {data: gameNames} = useGameNames();
+type FormData = {
+    total_games_played: string;
+    total_moves: string;
+    total_wins: string;
+    total_losses: string;
+    total_time_played_minutes: string;
+    gender: string;
+    country: string;
+    game_name: string;
+    age: string;
+};
 
-    const mockPredictions = [
-        {
-            playerName: "JohnDoe",
-            gameName: "BattleShip",
-            churn: 0.2,
-            gameEngagement: 0.85,
-            winProbability: 0.65,
-            expertiseClassification: ExpertiseClassification.NOVICE,
-        },
-        {
-            playerName: "JaneSmith",
-            gameName: "ChessMaster",
-            churn: 0.1,
-            gameEngagement: 0.95,
-            winProbability: 0.8,
-            expertiseClassification: ExpertiseClassification.INTERMEDIATE,
-        },
-        {
-            playerName: "GamerGuy99",
-            gameName: "SpaceAdventures",
-            churn: 0.5,
-            gameEngagement: 0.6,
-            winProbability: 0.4,
-            expertiseClassification: ExpertiseClassification.EXPERT,
-        },
-    ];
+const FormPage = () => {
+    const [formData, setFormData] = useState<FormData>({
+        total_games_played: '',
+        total_moves: '',
+        total_wins: '',
+        total_losses: '',
+        total_time_played_minutes: '',
+        gender: '',
+        country: '',
+        game_name: '',
+        age: '',
+    });
 
-    const fetchFilteredPredictions = async () => {
-        const params: Record<string, string> = {};
-
-        if (playerNameChecked && playerName) {
-            params.playerName = playerName;
-        }
-        if (gameNameChecked && gameName) {
-            params.gameName = gameName;
-        }
-        if (expertiseChecked && expertise) {
-            params.expertise = expertise;
-        }
-        setFilterParams(params);
+    const handleChange = (field: keyof FormData, value: string) => {
+        setFormData((prev) => ({ ...prev, [field]: value }));
     };
 
-
-    const {
-        data: filteredPredictions,
-        isFetched: filteredPredictionsFetched,
-    } = useGetPredictions(filterParams);
-
-    useEffect(() => {
-        if (filteredPredictionsFetched) {
-            setPredictionsToShow(filteredPredictions);
-            console.log("tried")
+    const handleSubmit = () => {
+        const isEmptyField = Object.values(formData).some((field) => field === '');
+        if (isEmptyField) {
+            alert('Please fill out all required fields.');
+            return;
         }
-    }, [filteredPredictionsFetched]);
 
-    const handleFilterButtonClick = () => {
-        fetchFilteredPredictions();
+        console.log('Submitted Data:', formData);
+        alert('Form submitted successfully!');
     };
 
     return (
         <Box
             sx={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "flex-start",
-                width: "100vw",
-                height: "100vh",
-                padding: 2,
-                marginTop: 16,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: '100vw',
+                height: '100vh',
+                padding: 3,
+                backgroundColor: '#121212', // Dark background for contrast
+                color: 'white', // White text color
             }}
         >
-            <Typography
-                variant="h4"
-                sx={{
-                    fontWeight: "bold",
-                }}
-            >
-                Filter by
+            <Typography variant="h4" sx={{ marginBottom: 4, color: 'white' }}>
+                Player Statistics Form
             </Typography>
-
             <Box
+                component="form"
                 sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: 3,
-                    marginTop: 4,
-                    width: "50%",
-                    "@media (max-width: 768px)": {
-                        width: "90%",
-                    },
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 2,
+                    width: '100%',
+                    maxWidth: 400,
                 }}
             >
-                {/* Game Name Filter */}
-                <Box
-                    sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        width: "80%",
-                        gap: 2,
-                        "@media (max-width: 768px)": {
-                            flexDirection: "column",
-                            width: "100%",
-                            gap: 1,
-                        },
-                    }}
-                >
-                    <FormControl
-                        variant="outlined"
-                        sx={{
-                            width: "50%",
-                            marginLeft: "25%",
-                            "@media (max-width: 768px)": {
-                                width: "100%",
-                                marginLeft: 0,
-                            },
-                        }}
-                    >
-                        <Select
-                            value={gameName}
-                            onChange={(e) => setGameName(e.target.value)}
-                            sx={{
-                                textAlign: "center",
-                                backgroundColor: "white",
-                                borderColor: "white",
-                                "& .MuiOutlinedInput-root": {
-                                    "& fieldset": {
-                                        borderColor: "#ccc",
-                                    },
-                                },
-                                "&:hover .MuiOutlinedInput-root": {
-                                    "& fieldset": {
-                                        borderColor: "#888",
-                                    },
-                                },
-                            }}
-                        >
-                            {gameNames?.map((gameName) => (
-                                <MenuItem key={gameName} value={gameName}>
-                                    {gameName}
-                                </MenuItem>
-                            ))}
-                        </Select>
-                    </FormControl>
-                    <FormControlLabel
-                        control={
-                            <Checkbox
-                                checked={gameNameChecked}
-                                onChange={(e) => setGameNameChecked(e.target.checked)}
-                                sx={{
-                                    color: "white",
-                                    "&.Mui-checked": {
-                                        color: "white",
-                                    },
-                                    "& .MuiSvgIcon-root": {
-                                        fill: "white",
-                                    },
-                                    "&:hover": {
-                                        backgroundColor: "transparent",
-                                    },
-                                }}
-                            />
-                        }
-                        label="Game name"
-                        sx={{
-                            marginLeft: 2,
-                            "@media (max-width: 768px)": {
-                                marginLeft: 0,
-                            },
-                        }}
-                    />
-                </Box>
-
-                {/* Player Name Filter */}
-                <Box
-                    sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        width: "80%",
-                        gap: 2,
-                        "@media (max-width: 768px)": {
-                            flexDirection: "column",
-                            width: "100%",
-                            gap: 1,
-                        },
-                    }}
-                >
+                {[
+                    { label: 'Total Games Played', field: 'total_games_played', type: 'number' },
+                    { label: 'Total Moves', field: 'total_moves', type: 'number' },
+                    { label: 'Total Wins', field: 'total_wins', type: 'number' },
+                    { label: 'Total Losses', field: 'total_losses', type: 'number' },
+                    { label: 'Total Time Played (Minutes)', field: 'total_time_played_minutes', type: 'number' },
+                    { label: 'Country', field: 'country', type: 'text' },
+                    { label: 'Game Name', field: 'game_name', type: 'text' },
+                    { label: 'Age', field: 'age', type: 'number' },
+                ].map(({ label, field, type }) => (
                     <TextField
-                        variant="outlined"
-                        value={playerName}
-                        onChange={(e) => setPlayerName(e.target.value)}
+                        key={field}
+                        label={label}
+                        type={type}
+                        value={formData[field as keyof FormData]} // Ensure TypeScript knows that field is a key of FormData
+                        onChange={(e) => handleChange(field as keyof FormData, e.target.value)} // Cast field as keyof FormData
+                        required
                         sx={{
-                            width: "50%",
-                            backgroundColor: "white",
-                            borderColor: "white",
-                            marginLeft: "25%",
-                            "@media (max-width: 768px)": {
-                                width: "100%",
-                                marginLeft: 0,
-                            },
-                            "& .MuiInputBase-input": {
-                                textAlign: "center",
-                            },
-                        }}
-                        placeholder="Filter by player name"
-                    />
-                    <FormControlLabel
-                        control={
-                            <Checkbox
-                                checked={playerNameChecked}
-                                onChange={(e) => setPlayerNameChecked(e.target.checked)}
-                                sx={{
-                                    color: "white",
-                                    "&.Mui-checked": {
-                                        color: "white",
-                                    },
-                                    "& .MuiSvgIcon-root": {
-                                        fill: "white",
-                                    },
-                                    "&:hover": {
-                                        backgroundColor: "transparent",
-                                    },
-                                }}
-                            />
-                        }
-                        label="Player name"
-                        sx={{
-                            marginLeft: 2,
-                            "@media (max-width: 768px)": {
-                                marginLeft: 0,
+                            '& .MuiInputBase-input': { color: 'white' },
+                            '& .MuiInputLabel-root': { color: 'white' },
+                            '& .MuiOutlinedInput-root': {
+                                '& fieldset': { borderColor: 'white' },
+                                '&:hover fieldset': { borderColor: 'white' },
+                                '&.Mui-focused fieldset': { borderColor: 'white' },
                             },
                         }}
                     />
-                </Box>
-
-                <Box
-                    sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        width: "80%",
-                        gap: 2,
-                        "@media (max-width: 768px)": {
-                            flexDirection: "column",
-                            width: "100%",
-                            gap: 1,
-                        },
-                    }}
-                >
-                    <FormControl
-                        variant="outlined"
+                ))}
+                <FormControl fullWidth required>
+                    <InputLabel sx={{ color: 'white' }}>Gender</InputLabel>
+                    <Select
+                        value={formData.gender}
+                        onChange={(e) => handleChange('gender', e.target.value)}
                         sx={{
-                            width: "50%",
-                            marginLeft: "25%",
-                            "@media (max-width: 768px)": {
-                                width: "100%",
-                                marginLeft: 0,
-                            },
+                            '& .MuiInputBase-input': { color: 'white' },
+                            '& .MuiOutlinedInput-notchedOutline': { borderColor: 'white' },
+                            '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'white' },
+                            '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: 'white' },
                         }}
                     >
-                        <Select
-                            value={expertise}
-                            onChange={(e) => setExpertise(e.target.value)}
-                            sx={{
-                                backgroundColor: "white",
-                                borderColor: "white",
-                                textAlign: "center",
-                                "& .MuiOutlinedInput-root": {
-                                    "& fieldset": {
-                                        borderColor: "#ccc",
-                                    },
-                                },
-                                "&:hover .MuiOutlinedInput-root": {
-                                    "& fieldset": {
-                                        borderColor: "#888",
-                                    },
-                                },
-                            }}
-                        >
-                            <MenuItem value={ExpertiseClassification.NOVICE}>Novice</MenuItem>
-                            <MenuItem value={ExpertiseClassification.INTERMEDIATE}>Intermediate</MenuItem>
-                            <MenuItem value={ExpertiseClassification.EXPERT}>Expert</MenuItem>
-
-                        </Select>
-                    </FormControl>
-                    <FormControlLabel
-                        control={
-                            <Checkbox
-                                checked={expertiseChecked}
-                                onChange={(e) => setExpertiseChecked(e.target.checked)}
-                                sx={{
-                                    color: "white",
-                                    "&.Mui-checked": {
-                                        color: "white",
-                                    },
-                                    "& .MuiSvgIcon-root": {
-                                        fill: "white",
-                                    },
-                                    "&:hover": {
-                                        backgroundColor: "transparent",
-                                    },
-                                }}
-                            />
-                        }
-                        label="Player level"
-                        sx={{
-                            marginLeft: 2,
-                            "@media (max-width: 768px)": {
-                                marginLeft: 0,
-                            },
-                        }}
-                    />
-                </Box>
-
-                {/* Filter Apply Button */}
+                        <MenuItem value="Male">Male</MenuItem>
+                        <MenuItem value="Female">Female</MenuItem>
+                        <MenuItem value="Other">Other</MenuItem>
+                    </Select>
+                </FormControl>
                 <Button
                     variant="contained"
-                    onClick={handleFilterButtonClick}
+                    color="primary"
+                    onClick={handleSubmit}
                     sx={{
-                        marginTop: 4,
-                        backgroundColor: "#3f51b5",
-                        color: "white",
-                        "&:hover": {
-                            backgroundColor: "#303f9f",
-                        },
+                        marginTop: 2,
+                        backgroundColor: 'white',
+                        color: '#121212',
+                        '&:hover': { backgroundColor: '#f5f5f5' },
                     }}
                 >
-                    Apply Filters
+                    Submit
                 </Button>
             </Box>
-
-            <Typography
-                variant="h4"
-                sx={{
-                    fontWeight: "bold",
-                    marginTop: 6,
-                }}
-            >
-                Predictions
-            </Typography>
-
-            <PredictionsTable data={predictionsToShow || mockPredictions}></PredictionsTable>
         </Box>
     );
 };
 
-export default PredictionsPage;
+export default FormPage;
