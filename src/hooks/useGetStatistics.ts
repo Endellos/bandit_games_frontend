@@ -5,6 +5,6 @@ export const useStatistics = (filter:string) => {
     return useQuery({
         queryKey: ['statistics'],
         queryFn: () => getAllStatistics(),
-        enabled: filter === "",
+        enabled: filter === ""
     });
 };

@@ -30,18 +30,17 @@ const StatisticsTable: React.FC<StatisticsTableProps> = ({ data }) => {
                 <TableBody>
                     {data?.map((row, index) => (
                         <TableRow key={index}>
-                            <TableCell sx={{textAlign:"center"}}>{row.playerName}</TableCell>
-                            <TableCell sx={{textAlign:"center"}}>{row.gameName}</TableCell>
-                            <TableCell sx={{textAlign:"center"}}>{row.totalGamesPlayed}</TableCell>
-                            <TableCell sx={{textAlign:"center"}}>{row.wins}</TableCell>
-                            <TableCell sx={{textAlign:"center"}}>{row.loses}</TableCell>
-                            <TableCell sx={{textAlign:"center"}}>{row.winLoseRatio.toFixed(2)}</TableCell>
-                            <TableCell sx={{textAlign:"center"}}>{row.totalTimePlayed}</TableCell>
-                            <TableCell sx={{textAlign:"center"}}>{row.highestScore || "N/A"}</TableCell>
-                            <TableCell sx={{textAlign:"center"}}>{row.totalNumberOfMoves}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.player_name}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.game_name}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.total_games_played}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.total_wins}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.total_losses}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.total_moves}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.total_time_played_minutes}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.win_ratio.toFixed(2)}</TableCell>
                             <TableCell sx={{textAlign:"center"}}>{row.age}</TableCell>
-                            <TableCell sx={{textAlign:"center"}}>{row.country}</TableCell>
                             <TableCell sx={{textAlign:"center"}}>{row.gender}</TableCell>
+                            <TableCell sx={{textAlign:"center"}}>{row.country}</TableCell>
                         </TableRow>
                     ))}
                 </TableBody>
