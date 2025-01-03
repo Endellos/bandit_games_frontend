@@ -3,6 +3,7 @@ import { Bar } from "react-chartjs-2";
 import { Box, Paper, Typography } from "@mui/material";
 import { useMostPlayedGames } from "../../hooks/useMostPlayedGames.ts";
 import { useTopPlayersPerGame } from "../../hooks/useTopPlayersPerGame.ts";
+import {TopPlayer} from "../../model/TopPlayer.ts";
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
@@ -193,24 +194,58 @@ const AnalyticsPage = () => {
                             <Box
                                 key={index}
                                 sx={{
-                                    marginBottom: 2,
-                                    padding: 1,
+                                    marginBottom: 3,
+                                    padding: 2,
                                     borderBottom: "1px solid #ddd",
-                                    textAlign: "center",
+                                    display: "flex",              // Use flexbox
+                                    flexDirection: "column",      // Stack items vertically
+                                    alignItems: "center",         // Center horizontally
+                                    justifyContent: "flex-start", // Ensure proper top alignment
+                                    textAlign: "center",          // Center the text
+                                    width: "100%",
+                                    maxWidth: "600px",            // Optional: Limit max width for better alignment
+                                    marginX: "auto",              // Center horizontally within the parent
                                 }}
                             >
-                                <Typography variant="h5" sx={{ fontSize: "1.5rem", fontWeight: "bold" }}>
-                                    {game.gameName}
+                                <Typography
+                                    variant="h5"
+                                    sx={{
+                                        fontSize: "1.5rem",
+                                        fontWeight: "bold",
+                                        marginBottom: 2, // Space between title and list
+                                    }}
+                                >
+                                    {game.game_name}
                                 </Typography>
 
-                                <ol style={{ paddingLeft: "0", listStylePosition: "inside", fontSize: "1.1rem" }}>
-                                    {game.top3Players.map((player, playerIndex) => (
-                                        <li key={playerIndex} style={{ fontSize: "1.1rem" }}>
-                                            {player}
+                                <ol
+                                    style={{
+                                        paddingLeft: 0,                // Remove default padding for alignment
+                                        listStylePosition: "inside",    // Align list numbers with the text
+                                        fontSize: "1.1rem",
+                                        lineHeight: "2rem",             // Add vertical spacing between list items
+                                        width: "100%",
+                                        margin: 0,                     // Remove default margin to prevent extra spacing
+                                    }}
+                                >
+                                    {game.top_players.map((player: TopPlayer, playerIndex) => (
+                                        <li
+                                            key={playerIndex}
+                                            style={{
+                                                display: "flex",          // Use flexbox for list items
+                                                alignItems: "center",     // Vertically align the number and text
+                                                justifyContent: "center", // Ensure the content is centered horizontally
+                                                marginBottom: "0.5rem",   // Space between players
+                                            }}
+                                        >
+                                            <span style={{ marginRight: "0.5rem" }}>{playerIndex + 1}.</span> {/* Player rank number */}
+                                            {player.player_name}  {/* Player name */}
                                         </li>
                                     ))}
                                 </ol>
                             </Box>
+
+
                         ))}
                     </Box>
                 </Paper>

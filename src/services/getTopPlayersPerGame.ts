@@ -1,9 +1,9 @@
 import axios from 'axios';
-import {TopPlayersPerGame} from "../model/TopPlayersPerGame.ts";
+import { TopPlayersPerGame } from '../model/TopPlayersPerGame.ts';
 
-const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL
-
+const STATS_URL: string = import.meta.env.VITE_STATS_URL;
 
 export const getTopPlayersPerGame = async (): Promise<TopPlayersPerGame[]> => {
-    return await axios.get(`${BACKEND_CORE_URL}/top-players-per-game`);
+    const response = await axios.get(`${STATS_URL}/top-players`);
+    return response.data.games;
 };
