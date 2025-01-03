@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {IMessage} from "@stomp/stompjs";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const useMatchFound = (client: any, isConnected: any,topic: string) => {
 
     const [matchUrl, setMatchUrl] = useState("");

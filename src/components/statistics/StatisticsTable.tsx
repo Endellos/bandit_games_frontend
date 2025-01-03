@@ -20,11 +20,10 @@ const StatisticsTable: React.FC<StatisticsTableProps> = ({ data }) => {
                         <TableCell sx={{textAlign:"center"}}>Loses</TableCell>
                         <TableCell sx={{textAlign:"center"}}>Win/Lose Ratio</TableCell>
                         <TableCell sx={{textAlign:"center"}}>Total Time Played</TableCell>
-                        <TableCell sx={{textAlign:"center"}}>Highest Score</TableCell>
                         <TableCell sx={{textAlign:"center"}}>Total Number of Moves</TableCell>
                         <TableCell sx={{textAlign:"center"}}>Age</TableCell>
-                        <TableCell sx={{textAlign:"center"}}>Country</TableCell>
                         <TableCell sx={{textAlign:"center"}}>Gender</TableCell>
+                        <TableCell sx={{textAlign:"center"}}>Country</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>

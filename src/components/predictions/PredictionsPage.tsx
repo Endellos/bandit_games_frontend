@@ -9,45 +9,31 @@ import {
     FormControl,
     InputLabel,
 } from '@mui/material';
-
-type FormData = {
-    total_games_played: string;
-    total_moves: string;
-    total_wins: string;
-    total_losses: string;
-    total_time_played_minutes: string;
-    gender: string;
-    country: string;
-    game_name: string;
-    age: string;
-};
+import PredictionFormData from "../../model/PredictionFormData.ts";
+import {useSendDataForPredictions} from "../../hooks/useSendDataForPredictions.ts";
 
 const FormPage = () => {
-    const [formData, setFormData] = useState<FormData>({
-        total_games_played: '',
-        total_moves: '',
-        total_wins: '',
-        total_losses: '',
-        total_time_played_minutes: '',
+    const [formData, setFormData] = useState<PredictionFormData>({
+        total_games_played: 0,
+        total_moves: 0,
+        total_wins: 0,
+        total_losses: 0,
+        total_time_played_minutes: 0,
         gender: '',
         country: '',
         game_name: '',
-        age: '',
+        age: 15,
     });
 
-    const handleChange = (field: keyof FormData, value: string) => {
+    const handleChange = (field: keyof PredictionFormData, value: string) => {
         setFormData((prev) => ({ ...prev, [field]: value }));
     };
 
-    const handleSubmit = () => {
-        const isEmptyField = Object.values(formData).some((field) => field === '');
-        if (isEmptyField) {
-            alert('Please fill out all required fields.');
-            return;
-        }
+    const {mutate:sendData, data:predictionResults} = useSendDataForPredictions(formData)
 
-        console.log('Submitted Data:', formData);
-        alert('Form submitted successfully!');
+
+    const handleSubmit = async () => {
+        sendData();
     };
 
     return (
@@ -60,8 +46,8 @@ const FormPage = () => {
                 width: '100vw',
                 height: '100vh',
                 padding: 3,
-                backgroundColor: '#121212', // Dark background for contrast
-                color: 'white', // White text color
+                backgroundColor: '#121212',
+                color: 'white',
             }}
         >
             <Typography variant="h4" sx={{ marginBottom: 4, color: 'white' }}>
@@ -91,8 +77,8 @@ const FormPage = () => {
                         key={field}
                         label={label}
                         type={type}
-                        value={formData[field as keyof FormData]} // Ensure TypeScript knows that field is a key of FormData
-                        onChange={(e) => handleChange(field as keyof FormData, e.target.value)} // Cast field as keyof FormData
+                        value={formData[field as keyof PredictionFormData]}
+                        onChange={(e) => handleChange(field as keyof PredictionFormData, e.target.value)} // Make sure this matches the type
                         required
                         sx={{
                             '& .MuiInputBase-input': { color: 'white' },
@@ -105,6 +91,7 @@ const FormPage = () => {
                         }}
                     />
                 ))}
+
                 <FormControl fullWidth required>
                     <InputLabel
                         sx={{
@@ -113,12 +100,12 @@ const FormPage = () => {
                                 color: 'white', // Keep the label color white on focus
                             },
                             '&.MuiInputLabel-shrink': {
-                                top: '-5px', // Ensure the label is moved up when shrunk
+                                top: '-5px',
                                 color: 'white',
                             },
-                            transition: 'top 0.2s ease-in-out', // Smooth transition for label position
+                            transition: 'top 0.2s ease-in-out',
                         }}
-                        shrink={formData.gender !== ''} // Ensures the label shrinks when a value is selected
+                        shrink={formData.gender !== ''}
                     >
                         Gender
                     </InputLabel>
@@ -144,7 +131,6 @@ const FormPage = () => {
                     onClick={handleSubmit}
                     sx={{
                         marginTop: 2,
-                        backgroundColor: 'white',
                         color: '#121212',
                         '&:hover': { backgroundColor: '#f5f5f5' },
                     }}
