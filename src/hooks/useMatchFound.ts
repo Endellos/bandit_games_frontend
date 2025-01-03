@@ -10,7 +10,7 @@ const useMatchFound = (client: any, isConnected: any,topic: string) => {
         if (matchUrl) {
             const timer = setTimeout(() => {
                 window.location.assign("https://gray-pond-06ad62603.4.azurestaticapps.net");
-            }, 2000);
+            }, 5000);
 
             return () => clearTimeout(timer);
         }
