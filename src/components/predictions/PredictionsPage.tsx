@@ -26,6 +26,8 @@ const FormPage = () => {
         age: 15,
     });
 
+    const [tryAgainIfError, setTryAgainIfError] = useState(true);
+
     const [showResults, setShowResults] = useState(false);
     const handleChange = (field: keyof PredictionFormData, value: string) => {
         setFormData((prev) => ({ ...prev, [field]: value }));
@@ -36,6 +38,7 @@ const FormPage = () => {
     const handleSubmit = async () => {
         sendData();
         setShowResults(true);
+        setTryAgainIfError(true);
     };
 
     const handlePredictAgain = () => {
@@ -52,6 +55,7 @@ const FormPage = () => {
             age: 15,
         });
         setShowResults(false);
+        setTryAgainIfError(false);
     };
 
     if (showResults && predictionResults && Object.keys(predictionResults).length > 0) {
@@ -72,15 +76,32 @@ const FormPage = () => {
                 color: 'white',
             }}
         >
-            <Typography variant="h4" sx={{ marginBottom: 4, color: 'white' }}>
-                Player Statistics Form
-            </Typography>
-
-            {isError && (
-                <Typography variant="h6" sx={{ color: 'red', marginBottom: 2 }}>
-                    There was an error when trying to make the prediction, check that you are setting valid values
+            {!showResults && (
+                <Typography variant="h4" sx={{ marginBottom: 4, color: 'white' }}>
+                    Player Statistics Form
                 </Typography>
             )}
+
+            {isError && tryAgainIfError && (
+                <>
+                    <Typography variant="h6" sx={{ color: 'red', marginBottom: 2 }}>
+                        There was an error when trying to make the prediction, check that you are setting valid values
+                    </Typography>
+                    <Button
+                        variant="contained"
+                        color="primary"
+                        onClick={handlePredictAgain}
+                        sx={{
+                            marginTop: 2,
+                            color: '#121212',
+                            '&:hover': { backgroundColor: '#f5f5f5' },
+                        }}
+                    >
+                        Try Again
+                    </Button>
+                </>
+            )}
+
 
             {!showResults && (
                 <Box
@@ -105,7 +126,7 @@ const FormPage = () => {
                             label={label}
                             type={type}
                             value={formData[field as keyof PredictionFormData]}
-                            onChange={(e) => handleChange(field as keyof PredictionFormData, e.target.value)} // Make sure this matches the type
+                            onChange={(e) => handleChange(field as keyof PredictionFormData, e.target.value)}
                             required
                             sx={{
                                 '& .MuiInputBase-input': { color: 'white' },
