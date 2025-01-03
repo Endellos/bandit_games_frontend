@@ -1,12 +1,13 @@
 import React from 'react';
-import { Box, Typography, Card, CardContent, Grid2, LinearProgress } from '@mui/material';
+import { Box, Typography, Card, CardContent, Grid2, LinearProgress, Button } from '@mui/material';
 import PredictionData from '../../model/PredictionData';
 
 type PredictionResultsProps = {
     predictions: PredictionData;
+    onPredictAgain: () => void;
 };
 
-const PredictionResults: React.FC<PredictionResultsProps> = ({ predictions }) => {
+const PredictionResults: React.FC<PredictionResultsProps> = ({ predictions, onPredictAgain }) => {
     const { churn_prediction, engagement_prediction, skill_assessment, win_probability } = predictions.predictions;
 
     return (
@@ -16,11 +17,11 @@ const PredictionResults: React.FC<PredictionResultsProps> = ({ predictions }) =>
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                padding: 3,
                 backgroundColor: '#121212',
                 color: 'white',
                 width: '100vw',
                 height: '100vh',
+                paddingBottom: 3,
             }}
         >
             <Typography variant="h4" sx={{ marginBottom: 4 }}>
@@ -29,12 +30,12 @@ const PredictionResults: React.FC<PredictionResultsProps> = ({ predictions }) =>
 
             <Grid2
                 container
-                spacing={3}
                 sx={{
                     maxWidth: 800,
                     display: 'grid',
                     gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
                     gap: '16px',
+                    marginBottom: 3,
                 }}
             >
                 {/* Churn Prediction */}
@@ -68,7 +69,7 @@ const PredictionResults: React.FC<PredictionResultsProps> = ({ predictions }) =>
                                     borderRadius: 5,
                                     backgroundColor: '#666',
                                     '& .MuiLinearProgress-bar': {
-                                        backgroundColor: '#4caf50',
+                                        backgroundColor: '#2196f3',
                                     },
                                 }}
                             />
@@ -122,7 +123,7 @@ const PredictionResults: React.FC<PredictionResultsProps> = ({ predictions }) =>
                                     borderRadius: 5,
                                     backgroundColor: '#666',
                                     '& .MuiLinearProgress-bar': {
-                                        backgroundColor: '#f44336',
+                                        backgroundColor: '#2196f3',
                                     },
                                 }}
                             />
@@ -133,8 +134,21 @@ const PredictionResults: React.FC<PredictionResultsProps> = ({ predictions }) =>
                     </Card>
                 </Grid2>
             </Grid2>
+
+            <Button
+                variant="contained"
+                color="primary"
+                sx={{
+                    marginTop: 4,
+                    color: '#121212',
+                }}
+                onClick={onPredictAgain}
+            >
+                Predict Again
+            </Button>
         </Box>
     );
 };
 
 export default PredictionResults;
+
