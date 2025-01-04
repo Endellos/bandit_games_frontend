@@ -1,10 +1,34 @@
-import mkcert from 'vite-plugin-mkcert';
+// import mkcert from 'vite-plugin-mkcert';
+//
+// export default {
+//   server: {
+//     https: true,
+//     host: 'localhost',
+//     port: 5173,
+//   },
+//   plugins: [mkcert()],
+// };
 
-export default {
-  server: {
-    https: true,
-    host: 'localhost',
-    port: 5173,
+
+
+
+
+
+
+
+
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  build: {
+    outDir: 'dist', // Specify the output directory for the production build
+    sourcemap: false, // Disable source maps for smaller production builds
+    rollupOptions: {
+      output: {
+        entryFileNames: 'assets/[name].[hash].js',
+        chunkFileNames: 'assets/[name].[hash].js',
+        assetFileNames: 'assets/[name].[hash].[ext]',
+      },
+    },
   },
-  plugins: [mkcert()],
-};
+});
