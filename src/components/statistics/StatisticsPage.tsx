@@ -1,498 +1,129 @@
-import { Box, Button, Typography, TextField, Select, MenuItem, InputLabel, FormControl, Slider } from '@mui/material';
-import {useState, useEffect} from 'react';
-import StatisticsTable from "./StatisticsTable.tsx";
-import { downloadCSV } from "../../utils/csvUtils.ts";
-import { Gender } from "../../model/Gender.ts";
-import {PlayerGameStatistic} from "../../model/PlayerGameStatistic.ts";
-import StatisticsLoadingData from "./StatisticsLoadingData.tsx";
-import {useGameNames} from "../../hooks/useGameNames.ts";
-import {useStatisticsByGameName} from "../../hooks/useGetStatisticsByGameName.ts";
-import {useStatisticsByPlayerName} from "../../hooks/useGetStatisticsByPlayerName.ts";
-import {useStatisticsByAge} from "../../hooks/useGetStatisticsByAge.ts";
-import {useStatisticsByGender} from "../../hooks/useGetStatisticsByGender.ts";
-import {useStatisticsByCountry} from "../../hooks/useGetStatisticsByCountry.ts";
-import {useStatistics} from "../../hooks/useGetStatistics.ts";
+import {
+    Box,
+    Button,
+    Typography,
+    TextField,
+    Select,
+    MenuItem,
+    FormControl,
+} from '@mui/material';
+import { useState, useEffect } from 'react';
+import StatisticsTable from './StatisticsTable.tsx';
+import { downloadCSV } from '../../utils/csvUtils.ts';
+import { PlayerGameStatistic } from '../../model/PlayerGameStatistic.ts';
+import StatisticsLoadingData from './StatisticsLoadingData.tsx';
+import { useGameNames } from '../../hooks/useGameNames.ts';
+import { useStatisticsByGameName } from '../../hooks/useGetStatisticsByGameName.ts';
+import { useStatisticsByPlayerName } from '../../hooks/useGetStatisticsByPlayerName.ts';
+import { useStatistics } from '../../hooks/useGetStatistics.ts';
 
 const StatisticsPage = () => {
-
-    const [filter, setFilter] = useState("");
-    const [filterValue, setFilterValue] = useState("");
-    const [age, setAge] = useState<number>(15);
+    const [filter, setFilter] = useState('');
+    const [filterValue, setFilterValue] = useState('');
     const [statisticsToShow, setStatisticsToShow] = useState<PlayerGameStatistic[] | undefined>(undefined);
     const [filterByGameName, setFilterByGameName] = useState(false);
     const [filterByPlayerName, setFilterByPlayerName] = useState(false);
-    const [filterByAge, setFilterByAge] = useState(false);
-    const [filterByGender, setFilterByGender] = useState(false);
-    const [filterByCountry, setFilterByCountry] = useState(false);
-    const filterGameNameText = "gameName";
-    const filterPlayerNameText = "playerName";
-    const filterAgeText = "age";
-    const filterGenderText = "gender";
-    const filterCountryText = "country";
-    const defaultFilterGameName = "BattleShip";
-    const defaultFilterGender = Gender.MALE;
-
+    const filterGameNameText = 'gameName';
+    const filterPlayerNameText = 'playerName';
     const { data: gameNames } = useGameNames();
+    const { isLoading, data, isError } = useStatistics(filter);
+    const { isLoading: statisticsByGameNameLoading, data: statisticsByGameName, isError: statisticsByGameNameError } = useStatisticsByGameName(filterValue, filterByGameName);
+    const { isLoading: statisticsByPlayerNameLoading, data: statisticsByPlayerName, isError: statisticsByPlayerNameError } = useStatisticsByPlayerName(filterValue, filterByPlayerName);
 
-    const {
-        isLoading,
-        data,
-        isError,
-        isSuccess,
-    } = useStatistics(filter);
+    useEffect(() => {
+        if (!filter) {
+            setStatisticsToShow(data);
+        }
+    }, [data, filter]);
+
+    useEffect(() => {
+        if (filterByGameName && filterValue) {
+            setStatisticsToShow(statisticsByGameName);
+        } else if (filterByPlayerName && filterValue) {
+            setStatisticsToShow(statisticsByPlayerName);
+        }
+    }, [filterByGameName, filterByPlayerName, filterValue, statisticsByGameName, statisticsByPlayerName]);
+
+    useEffect(() => {
+        setFilterByPlayerName(false);
+        setFilterByGameName(false);
+    }, [filterValue]);
 
     const handleDownload = () => {
-        if (data) {
-            downloadCSV(data, 'analytics-data.csv');
+        if (statisticsToShow) {
+            downloadCSV(statisticsToShow, 'analytics-data.csv');
         }
     };
-
-    const {
-        isLoading: statisticsByGameNameLoading,
-        data: statisticsByGameName,
-        isFetched: statisticsByGameNameFetched,
-    } = useStatisticsByGameName(filterValue, filterByGameName);
-
-    const {
-        isLoading: statisticsByPlayerNameLoading,
-        data: statisticsByPlayerName,
-        isFetched: statisticsByPlayerNameFetched,
-    } = useStatisticsByPlayerName(filterValue, filterByPlayerName);
-
-    const {
-        isLoading: statisticsByAgeLoading,
-        data: statisticsByAge,
-        isFetched: statisticsByAgeFetched,
-    } = useStatisticsByAge(age, filterByAge);
-
-    const {
-        isLoading: statisticsByGenderLoading,
-        data: statisticsByGender,
-        isFetched: statisticsByGenderFetched,
-    } = useStatisticsByGender(filterValue, filterByGender);
-
-    const {
-        isLoading: statisticsByCountryLoading,
-        data: statisticsByCountry,
-        isFetched: statisticsByCountryFetched,
-    } = useStatisticsByCountry(filterValue, filterByCountry);
-
-
-
-    useEffect(() => {
-        if (statisticsByGameNameFetched) {
-            setFilterByGameName(false);
-        }
-    }, [statisticsByGameNameFetched, filterByGameName]);
-
-    useEffect(() => {
-        if (statisticsByPlayerNameFetched) {
-            setFilterByPlayerName(false);
-        }
-    }, [statisticsByPlayerNameFetched, filterByPlayerName]);
-
-    useEffect(() => {
-        if (statisticsByAgeFetched) {
-            setFilterByAge(false);
-        }
-    }, [statisticsByAgeFetched, filterByAge]);
-
-    useEffect(() => {
-        if (statisticsByGenderFetched) {
-            setFilterByGender(false);
-        }
-    }, [statisticsByGenderFetched, filterByGender]);
-
-    useEffect(() => {
-        if (statisticsByCountryFetched) {
-            setFilterByCountry(false);
-        }
-    }, [statisticsByCountryFetched, filterByCountry]);
-
-
-
-
-    if(statisticsByGameNameLoading ){
-
-        return (
-            <StatisticsLoadingData message={" by game name"}></StatisticsLoadingData>
-        );
-    }
-
-    if(statisticsByPlayerNameLoading){
-
-        return (
-            <StatisticsLoadingData message={" by player name"}></StatisticsLoadingData>
-        );
-    }
-
-    if(statisticsByAgeLoading){
-
-        return (
-            <StatisticsLoadingData message={" by age"}></StatisticsLoadingData>
-        );
-    }
-
-
-    if(statisticsByGenderLoading){
-
-        return (
-            <StatisticsLoadingData message={" by gender"}></StatisticsLoadingData>
-        );
-    }
-
-    if(statisticsByCountryLoading){
-
-        return (
-            <StatisticsLoadingData message={" by country"}></StatisticsLoadingData>
-        );
-    }
-
-
-
-    if(statisticsByGameName){
-        setStatisticsToShow(statisticsByGameName);
-    }
-
-    if(statisticsByPlayerName){
-        setStatisticsToShow(statisticsByPlayerName);
-    }
-
-    if(statisticsByAge){
-        setStatisticsToShow(statisticsByAge);
-    }
-
-    if(statisticsByGender){
-        setStatisticsToShow(statisticsByGender);
-    }
-
-    if(statisticsByCountry){
-        setStatisticsToShow(statisticsByCountry);
-    }
-
 
     const handleApplyFilter = () => {
         switch (filter) {
             case filterGameNameText:
-                setFilterValueToDefaultValueIfNeeded(filterGameNameText);
                 setFilterByGameName(true);
+                setFilterByPlayerName(false);
                 break;
             case filterPlayerNameText:
                 setFilterByPlayerName(true);
-                break;
-            case filterAgeText:
-                setFilterByAge(true);
-                break;
-            case filterGenderText:
-                setFilterValueToDefaultValueIfNeeded(filterGenderText);
-                setFilterByGender(true);
-                break;
-            case filterCountryText:
-                setFilterByCountry(true);
+                setFilterByGameName(false);
                 break;
             default:
-                console.log("impossible filter");
+                console.error('Unknown filter type');
         }
     };
-
-    const setFilterValueToDefaultValueIfNeeded = (filterText: string) =>{
-
-        if(filterText === filterGameNameText && filterValue === ""){
-            setFilterValue(defaultFilterGameName);
-        }
-
-        if(filterText === filterGenderText && filterValue === ""){
-            setFilterValue(defaultFilterGender);
-        }
-    }
 
     const handleFilterChange = (filterType: string) => {
         setFilter(filterType);
-        setFilterValue("");
+
+        if(filterType === filterGameNameText){
+            setFilterValue("BattleShip")
+        }
+        else {
+            setFilterValue('');
+        }
+
+        console.log("Filter Value Updated:", filterValue); // Check the filter value
     };
 
-    const handleHideFilterChange = () =>{
-
-        setFilter("");
-        setFilterValue("");
-    }
-
-    const handleAgeChange = (_event: Event, newValue: number | number[]) => {
-        setAge(newValue as number);
-    };
-
-    if (isLoading) {
-        return (
-            <StatisticsLoadingData message={""}></StatisticsLoadingData>
-        );
-    }
-
-    if(isSuccess){
+    const handleHideFilterChange = () => {
+        setFilter('');
+        setFilterValue('');
+        setFilterByGameName(false);
+        setFilterByPlayerName(false);
         setStatisticsToShow(data);
+    };
+
+    if (isLoading || statisticsByGameNameLoading || statisticsByPlayerNameLoading) {
+        return <StatisticsLoadingData message="Loading data" />;
     }
 
-    if (isError) {
-        const mockData = [
-            {
-                player_name: "Alice",
-                game_name: "Chess",
-                total_games_played: 20,
-                total_wins: 15,
-                total_losses: 5,
-                total_moves: 200,
-                total_time_played_minutes: "120",
-                win_ratio: 0.75,
-                age: 25,
-                country: "USA",
-                gender: Gender.MALE
-            },
-            {
-                player_name: 'Player Two',
-                game_name: 'Game B',
-                total_games_played: 60,
-                total_wins: 40,
-                total_losses: 20,
-                total_moves: 400,
-                total_time_played_minutes: "100",
-                win_ratio: 0.3,
-                age: 42,
-                country: "Venezuela",
-                gender: Gender.FEMALE
-            }
-        ];
 
+    if (isError || statisticsByGameNameError || statisticsByPlayerNameError) {
         return (
             <Box
                 sx={{
                     display: 'flex',
-                    flexDirection: 'column',
+                    flexDirection: 'column', // Ensures elements are stacked vertically
+                    justifyContent: 'center',
                     alignItems: 'center',
-                    justifyContent: 'flex-start',
-                    width: '100vw',
                     height: '100vh',
-                    padding: 0,
+                    width: '100vw',
+                    top: 0,
+                    left: 0,
+                    padding: 2, // Optional: Add some padding to prevent content from touching edges
                 }}
             >
-                <Typography
-                    variant="h4" // Makes the header larger
-                    sx={{
-                        marginTop: 16, // Adds spacing from the top of the container
-                    }}
-                >
-                    Filter By
+                <Typography variant="h6" sx={{ textAlign: 'center' }}>
+                    An error occurred while fetching statistics.
                 </Typography>
-                <Box
-                    sx={{
-                        display: 'flex',
-                        justifyContent: 'center',
-                        gap: 2,
-                        flexWrap: 'wrap',
-                        marginTop: 3,
-                    }}
+                <Button
+                    variant="contained"
+                    sx={{ marginTop: 3 }} // Adds some margin between the error message and button
+                    onClick={() => window.location.reload()}
                 >
-                    <Button variant="contained" onClick={() => handleFilterChange(filterGameNameText)}>Game Name</Button>
-                    <Button variant="contained" onClick={() => handleFilterChange(filterPlayerNameText)}>Player Name</Button>
-                    <Button variant="contained" onClick={() => handleFilterChange(filterAgeText)}>Age</Button>
-                    <Button variant="contained" onClick={() => handleFilterChange(filterGenderText)}>Gender</Button>
-                    <Button variant="contained" onClick={() => handleFilterChange(filterCountryText)}>Country</Button>
-
-                    <Button variant="contained" onClick={handleDownload}>
-                        Download CSV
-                    </Button>
-                </Box>
-
-                {filter && (
-                    <Box sx={{ marginTop: 2, textAlign: 'center' }}>
-                        <Typography variant="h6">{`Filtering by ${filter.charAt(0).toUpperCase() + filter.slice(1)}`}</Typography>
-                        {filter === 'age' && (
-                            <Box>
-                                <Slider
-                                    value={age}
-                                    onChange={handleAgeChange}
-                                    valueLabelDisplay="auto"
-                                    min={0}
-                                    max={100}
-                                    sx={{ marginTop: 2, backgroundColor: 'white', borderColor: 'white' }}
-                                />
-                                <TextField
-                                    type="number"
-                                    value={age}
-                                    onChange={(e) => setAge(Number(e.target.value))}
-                                    variant="outlined"
-                                    sx={{ width: 100, marginTop: 2, backgroundColor: 'white', borderColor: 'white'}}
-                                />
-                            </Box>
-                        )}
-                        {filter === 'gender' && (
-                            <FormControl variant="outlined" sx={{ width: 150, marginTop: 2, display:"block", marginLeft: '15%'}}>
-                                <InputLabel
-                                    sx={{
-                                        marginLeft: '35%',
-                                        '&.Mui-focused': {
-                                            color: 'white',
-                                        },
-                                        '&.MuiFormLabel-filled': {
-                                            color: 'white',
-                                        },
-                                        '&.MuiFormLabel-shrink': {
-                                            color: 'white',
-                                        },
-                                    }}
-                                >
-                                    Gender
-                                </InputLabel>
-                                <Select
-                                    value={filterValue || defaultFilterGender}
-                                    onChange={(e) => setFilterValue(e.target.value)}
-                                    label="Gender"
-                                    sx={{
-                                        width: 200,
-                                        marginTop: 2,
-                                        backgroundColor: 'white',
-                                        borderColor: 'white',
-                                        '& .MuiOutlinedInput-root': {
-                                            '& fieldset': {
-                                                borderColor: 'white',
-                                            },
-                                            '&:hover fieldset': {
-                                                borderColor: 'white',
-                                            },
-                                            '&.Mui-focused fieldset': {
-                                                borderColor: 'white',
-                                            },
-                                        },
-                                        '&.Mui-focused': {
-                                            backgroundColor: 'white',
-                                        },
-                                    }}
-                                >
-                                    <MenuItem value={Gender.MALE}>Male</MenuItem>
-                                    <MenuItem value={Gender.FEMALE}>Female</MenuItem>
-                                </Select>
-                            </FormControl>
-
-                        )}
-
-
-
-
-                        {filter === 'gameName' && (
-                            <FormControl variant="outlined" sx={{ width: 150, marginTop: 2, display:"block", marginLeft: '15%'}}>
-                                <InputLabel
-                                    sx={{
-                                        marginLeft: '35%',
-                                        '&.Mui-focused': {
-                                            color: 'white',
-                                        },
-                                        '&.MuiFormLabel-filled': {
-                                            color: 'white',
-                                        },
-                                        '&.MuiFormLabel-shrink': {
-                                            color: 'white',
-                                        },
-                                    }}
-                                >
-                                    Game name
-                                </InputLabel>
-
-                                <Select
-                                    value={filterValue || defaultFilterGameName}
-                                    onChange={(e) => setFilterValue(e.target.value)}
-                                    label="Game name"
-                                    sx={{
-                                        width: 200,
-                                        marginTop: 2,
-                                        backgroundColor: 'white',
-                                        borderColor: 'white',
-                                        '& .MuiOutlinedInput-root': {
-                                            '& fieldset': {
-                                                borderColor: 'white',
-                                            },
-                                            '&:hover fieldset': {
-                                                borderColor: 'white',
-                                            },
-                                            '&.Mui-focused fieldset': {
-                                                borderColor: 'white',
-                                            },
-                                        },
-                                        '&.Mui-focused': {
-                                            backgroundColor: 'white',
-                                        },
-                                    }}
-                                >
-                                    {gameNames?.map((gameName) => (
-                                        <MenuItem key={gameName} value={gameName}>
-                                            {gameName}
-                                        </MenuItem>
-                                    ))}
-                                </Select>
-                            </FormControl>
-
-                        )}
-
-
-
-
-                        {filter !== 'age' && filter !== 'gender' && filter !== 'gameName' &&  (
-                            <TextField
-                                label={filter.charAt(0).toUpperCase() + filter.slice(1)}
-                                value={filterValue}
-                                onChange={(e) => setFilterValue(e.target.value)}
-                                variant="outlined"
-                                fullWidth
-                                sx={{
-                                    marginTop: 2,
-                                    backgroundColor: 'white',
-                                    '& .MuiInputLabel-root': {
-                                        color: 'gray',
-                                        textAlign: 'center',
-                                        top:'35%',
-                                        left: '50%',
-                                        transform: 'translateX(-50%)',
-                                    },
-                                    '& .MuiInputLabel-root.Mui-focused': {
-                                        opacity: 0,
-                                    },
-                                    '& .MuiInputLabel-root.MuiFormLabel-filled': {
-                                        opacity: 0,
-                                    },
-                                    '& .MuiOutlinedInput-root': {
-                                        '& fieldset': {
-                                            opacity: 0,
-                                        },
-                                        '&:hover fieldset': {
-                                            opacity: 0,
-                                        },
-                                        '&.Mui-focused fieldset': {
-                                            opacity: 0,
-                                        },
-                                    },
-                                    '& .MuiInputBase-input': {
-                                        textAlign: 'center',
-                                        color: 'black',
-                                    },
-                                }}
-                            />
-                        )}
-                        <Button variant="contained" sx={{ marginTop: 3 }} onClick={() => handleApplyFilter()} >Apply filter</Button>
-                        <Button variant="contained" sx={{ marginTop: 3, marginLeft:2 }} onClick={() => handleHideFilterChange()} >Hide Filter</Button>
-                    </Box>
-                )}
-
-                <Typography
-                    variant="h4" // Makes the header larger
-                    sx={{
-                        marginTop: 8, // Adds spacing from the top of the container
-                    }}
-                >
-                    Statistics
-                </Typography>
-                <StatisticsTable data={mockData} />
+                    Try Again
+                </Button>
             </Box>
-        )
+        );
     }
-
-
 
 
     return (
@@ -507,23 +138,29 @@ const StatisticsPage = () => {
                 padding: 0,
             }}
         >
-
-            <Typography>Filter Statistics</Typography>
+            <Typography
+                variant="h4"
+                sx={{
+                    marginTop: 16,
+                }}
+            >
+                Filter By
+            </Typography>
             <Box
                 sx={{
                     display: 'flex',
                     justifyContent: 'center',
                     gap: 2,
                     flexWrap: 'wrap',
-                    marginTop: '10%',
+                    marginTop: 3,
                 }}
             >
-                <Button variant="contained" onClick={() => handleFilterChange('gameName')}>Game Name</Button>
-                <Button variant="contained" onClick={() => handleFilterChange('playerName')}>Player Name</Button>
-                <Button variant="contained" onClick={() => handleFilterChange('age')}>Age</Button>
-                <Button variant="contained" onClick={() => handleFilterChange('gender')}>Gender</Button>
-                <Button variant="contained" onClick={() => handleFilterChange('country')}>Country</Button>
-
+                <Button variant="contained" onClick={() => handleFilterChange(filterGameNameText)}>
+                    Game Name
+                </Button>
+                <Button variant="contained" onClick={() => handleFilterChange(filterPlayerNameText)}>
+                    Player Name
+                </Button>
                 <Button variant="contained" onClick={handleDownload}>
                     Download CSV
                 </Button>
@@ -531,127 +168,103 @@ const StatisticsPage = () => {
 
             {filter && (
                 <Box sx={{ marginTop: 2, textAlign: 'center' }}>
-                    <Typography variant="h6">{`Filtering by ${filter.charAt(0).toUpperCase() + filter.slice(1)}`}</Typography>
-                    {filter === 'age' && (
-                        <Box>
-                            <Slider
-                                value={age}
-                                onChange={handleAgeChange}
-                                valueLabelDisplay="auto"
-                                min={0}
-                                max={100}
-                                sx={{ marginTop: 2, backgroundColor: 'white', borderColor: 'white' }}
-                            />
-                            <TextField
-                                type="number"
-                                value={age}
-                                onChange={(e) => setAge(Number(e.target.value))}
-                                variant="outlined"
-                                sx={{ width: 100,
-                                    marginTop: 2,
-                                    backgroundColor: 'white',
-                                    borderColor: 'white'}}
-                            />
-                        </Box>
-                    )}
-                    {filter === 'gender' && (
-                        <FormControl variant="outlined" sx={{ width: 150, marginTop: 2, display:"block", marginLeft: '15%'}}>
-                            <InputLabel
-                                sx={{
-                                    marginLeft: '35%',
-                                    '&.Mui-focused': {
-                                        color: 'white',
+                    <Typography variant="h6">{`Filtering by ${filter}`}</Typography>
+                    {filter === filterGameNameText ? (
+                        <FormControl
+                            variant="outlined"
+                            sx={{
+                                width: 150,
+                                marginTop: 2,
+                                backgroundColor: 'white', // White background
+                                '& .MuiInputLabel-root': {
+                                    color: 'black', // Label color
+                                },
+                                '& .MuiOutlinedInput-root': {
+                                    '& fieldset': {
+                                        borderColor: 'white', // Hide the border
                                     },
-                                    '&.MuiFormLabel-filled': {
-                                        color: 'white',
+                                    '&:hover fieldset': {
+                                        borderColor: 'white', // Hide border on hover
                                     },
-                                    '&.MuiFormLabel-shrink': {
-                                        color: 'white',
+                                    '&.Mui-focused fieldset': {
+                                        borderColor: 'white', // Hide border when focused
                                     },
-                                }}
-                            >
-                                Gender
-                            </InputLabel>
+                                },
+                                '& .MuiInputBase-input': {
+                                    color: 'black', // Text color inside the input
+                                    textAlign: 'center', // Center the text
+                                },
+                            }}
+                        >
                             <Select
                                 value={filterValue}
                                 onChange={(e) => setFilterValue(e.target.value)}
-                                label="Gender"
-                                sx={{
-                                    width: 200,
-                                    marginTop: 2,
-                                    backgroundColor: 'white',
-                                    borderColor: 'white',
-                                    '& .MuiOutlinedInput-root': {
-                                        '& fieldset': {
-                                            borderColor: 'white',
-                                        },
-                                        '&:hover fieldset': {
-                                            borderColor: 'white',
-                                        },
-                                        '&.Mui-focused fieldset': {
-                                            borderColor: 'white',
-                                        },
-                                    },
-                                    '&.Mui-focused': {
-                                        backgroundColor: 'white',
-                                    },
-                                }}
+                                label="Game Name"
                             >
-                                <MenuItem value={Gender.MALE}>Male</MenuItem>
-                                <MenuItem value={Gender.FEMALE}>Female</MenuItem>
+                                {gameNames?.map((gameName) => (
+                                    <MenuItem key={gameName} value={gameName}>
+                                        {gameName}
+                                    </MenuItem>
+                                ))}
                             </Select>
                         </FormControl>
-
-                    )}
-                    {filter !== 'age' && filter !== 'gender' && (
+                    ) : (
                         <TextField
-                            label={filter.charAt(0).toUpperCase() + filter.slice(1)}
                             value={filterValue}
                             onChange={(e) => setFilterValue(e.target.value)}
-                            variant="outlined"
                             fullWidth
                             sx={{
                                 marginTop: 2,
                                 backgroundColor: 'white',
                                 '& .MuiInputLabel-root': {
-                                    color: 'gray',
-                                    textAlign: 'center',
-                                    top:'35%',
+                                    color: 'black',
+                                    transition: 'all 0.3s ease',
+                                    position: 'absolute',
+                                    top: '50%',
                                     left: '50%',
-                                    transform: 'translateX(-50%)',
-                                },
-                                '& .MuiInputLabel-root.Mui-focused': {
-                                    opacity: 0,
-                                },
-                                '& .MuiInputLabel-root.MuiFormLabel-filled': {
-                                    opacity: 0,
+                                    transform: 'translate(-50%, -50%)',
+                                    pointerEvents: 'none',
                                 },
                                 '& .MuiOutlinedInput-root': {
                                     '& fieldset': {
-                                        opacity: 0,
+                                        borderColor: 'black',
                                     },
                                     '&:hover fieldset': {
-                                        opacity: 0,
+                                        borderColor: 'black',
                                     },
                                     '&.Mui-focused fieldset': {
-                                        opacity: 0,
+                                        borderColor: 'black',
                                     },
                                 },
                                 '& .MuiInputBase-input': {
-                                    textAlign: 'center',
                                     color: 'black',
+                                    textAlign: 'center',
                                 },
                             }}
                         />
                     )}
-                    <Button variant="contained" sx={{ marginTop: 3 }} onClick={() => handleApplyFilter()} >Apply filter</Button>
-                    <Button variant="contained" sx={{ marginTop: 3, marginLeft:2 }} onClick={() => handleHideFilterChange()} >Hide Filter</Button>
+
+                    <Box sx={{ marginTop: 3 }}>
+                        <Button variant="contained" onClick={handleApplyFilter}>
+                            Apply Filter
+                        </Button>
+                        <Button
+                            variant="contained"
+                            sx={{ marginLeft: 2 }}
+                            onClick={handleHideFilterChange}
+                        >
+                            Hide Filter
+                        </Button>
+                    </Box>
                 </Box>
             )}
 
+            <Typography variant="h4" sx={{ marginTop: 8 }}>
+                Statistics
+            </Typography>
             <StatisticsTable data={statisticsToShow} />
         </Box>
-    )
+    );
 };
 
 export default StatisticsPage;

@@ -11,6 +11,6 @@ export interface PlayerGameStatistic {
     total_time_played_minutes: string;
     win_ratio: number;
     age: number;
-    country: string;
     gender: Gender;
+    country: string;
 }
