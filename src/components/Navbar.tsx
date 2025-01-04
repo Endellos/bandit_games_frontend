@@ -34,7 +34,7 @@ const Navbar = () => {
                     onClick={() => navigate("/")}
                     sx={{mr: 2}}
                 >
-                    <img src="../../logo.png" alt="Logo" style={{width: 80, height: 80}}/>
+                    <img src="../../public/logo.png" alt="Logo" style={{width: 80, height: 80}}/>
                 </IconButton>
 
                 {/* Title */}
