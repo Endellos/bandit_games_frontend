@@ -2,21 +2,21 @@ stages:
   - build
   - deploy
 
+
 image: node:18
 
 build:
   stage: build
   script:
     - npm install
-    - npm run build  # Ensure React app is built correctly
+    - npm run build
   artifacts:
     paths:
-      - build/  # Change this to "build" instead of "dist"
-
+      - dist/
 deploy:
   stage: deploy
   script:
     - npm install -g @azure/static-web-apps-cli
-    - swa deploy --app-location ./ --output-location ./build --env production --deployment-token $AZURE_STATIC_WEB_APPS_API_TOKEN
+    - swa deploy --app-location ./ --output-location ./dist --env production --deployment-token $AZURE_STATIC_WEB_APPS_API_TOKEN
   only:
-    - try-deployment  # Only deploy when "try-deployment" branch is pushed
+    - try-deployment
