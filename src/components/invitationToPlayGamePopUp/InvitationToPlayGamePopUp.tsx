@@ -10,23 +10,36 @@ import { useDeclineFriendInvitation } from "../../hooks/useDeclineFriendInvitati
 import { useStompContext } from "../../context/StompContext.tsx";
 import { useContext, useEffect, useState } from "react";
 import SecurityContext from "../../context/SecurityContext.ts";
+import useInvitationDeclined from "../../hooks/useInvitationDeclined.ts";
 
 const InvitationToPlayGamePopUp: React.FC = () => {
     const { isPopupOpen, inviteData, closePopup } = useStompContext();
     const { loggedInUser } = useContext(SecurityContext);
+    const { client, isConnected } = useStompContext();
 
-    // Guard against missing inviteData or loggedInUser
     const [roomId, setRoomId] = useState<string>("");
     const [inviterUsername, setInviterUsername] = useState<string>("");
     const [gameName, setGameName] = useState<string>("");
+    const [waitingMessage, setWaitingMessage] = useState<string>("");
 
-    // Only call the hooks if the inviteData is set
+    const handleInvitationDeclined = () => {
+        setWaitingMessage(`${inviterUsername} canceled the invitation.`);
+    };
+
+    useInvitationDeclined(
+        client,
+        isConnected,
+        `/user/${loggedInUser?.userId}/invitation-declined`,
+        handleInvitationDeclined
+    );
+
     useEffect(() => {
         if (inviteData) {
             const { roomId, inviterUsername, gameName } = inviteData;
             setRoomId(roomId);
             setInviterUsername(inviterUsername);
             setGameName(gameName);
+            setWaitingMessage("");
         }
     }, [inviteData]);
 
@@ -40,6 +53,10 @@ const InvitationToPlayGamePopUp: React.FC = () => {
 
     const handleDecline = () => {
         declineInvite();
+        closePopup();
+    };
+
+    const handleClose = () => {
         closePopup();
     };
 
@@ -57,39 +74,59 @@ const InvitationToPlayGamePopUp: React.FC = () => {
                     align="center"
                     sx={{ fontWeight: "bold" }}
                 >
-                    {`${inviterUsername} invited you to play ${gameName}`}
+                    {waitingMessage
+                        ? waitingMessage
+                        : `${inviterUsername} invited you to play ${gameName}`}
                 </DialogTitle>
             </Box>
             <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
-                <Button
-                    onClick={handleAccept}
-                    variant="contained"
-                    color="secondary"
-                    sx={{
-                        textTransform: "none",
-                        fontWeight: "bold",
-                        px: 3,
-                        boxShadow: "none",
-                        ":hover": { backgroundColor: "secondary.dark" },
-                    }}
-                >
-                    Accept
-                </Button>
-
-                <Button
-                    onClick={handleDecline}
-                    variant="contained"
-                    color="secondary"
-                    sx={{
-                        textTransform: "none",
-                        fontWeight: "bold",
-                        px: 3,
-                        boxShadow: "none",
-                        ":hover": { backgroundColor: "secondary.dark" },
-                    }}
-                >
-                    Decline
-                </Button>
+                {!waitingMessage ? (
+                    <>
+                        <Button
+                            onClick={handleAccept}
+                            variant="contained"
+                            color="secondary"
+                            sx={{
+                                textTransform: "none",
+                                fontWeight: "bold",
+                                px: 3,
+                                boxShadow: "none",
+                                ":hover": { backgroundColor: "secondary.dark" },
+                            }}
+                        >
+                            Accept
+                        </Button>
+                        <Button
+                            onClick={handleDecline}
+                            variant="contained"
+                            color="secondary"
+                            sx={{
+                                textTransform: "none",
+                                fontWeight: "bold",
+                                px: 3,
+                                boxShadow: "none",
+                                ":hover": { backgroundColor: "secondary.dark" },
+                            }}
+                        >
+                            Decline
+                        </Button>
+                    </>
+                ) : (
+                    <Button
+                        onClick={handleClose}
+                        variant="contained"
+                        color="secondary"
+                        sx={{
+                            textTransform: "none",
+                            fontWeight: "bold",
+                            px: 3,
+                            boxShadow: "none",
+                            ":hover": { backgroundColor: "secondary.dark" },
+                        }}
+                    >
+                        Close
+                    </Button>
+                )}
             </DialogActions>
         </Dialog>
     );
