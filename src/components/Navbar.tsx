@@ -2,6 +2,7 @@ import {useContext, useState} from "react";
 import {useNavigate} from "react-router-dom";
 import {AppBar, Avatar, Box, Button, IconButton, Menu, MenuItem, Toolbar, Typography} from "@mui/material";
 import SecurityContext from "../context/SecurityContext.ts";
+import logo from '../assets/logo.png';
 
 const Navbar = () => {
     const navigate = useNavigate();
@@ -34,7 +35,7 @@ const Navbar = () => {
                     onClick={() => navigate("/")}
                     sx={{mr: 2}}
                 >
-                    <img src="../assets/logo.png" alt="Logo" style={{width: 80, height: 80}}/>
+                    <img src={logo} alt="Logo" style={{width: 80, height: 80}}/>
                 </IconButton>
 
                 {/* Title */}
