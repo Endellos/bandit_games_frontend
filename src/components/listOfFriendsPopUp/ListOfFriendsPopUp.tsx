@@ -24,6 +24,7 @@ interface ListOfFriendsPopUpProps {
 import useInvitationDeclined from "../../hooks/useInvitationDeclined.ts";
 import {useStompContext} from "../../context/StompContext.tsx";
 import useNotifyInvitee from "../../hooks/useNotifyInvitee.ts";
+import {useDeclineFriendInvitation} from "../../hooks/useDeclineFriendInvitation.ts";
 
 
 const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, friends, gameId }) => {
@@ -33,11 +34,13 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
     const [waitingMessage, setWaitingMessage] = useState<string | null>(null);
     const { client, isConnected } = useStompContext();
 
-    const { handleFriendChosenToPlay } = useInviteFriendToPlay(
+    const { handleFriendChosenToPlay, roomId } = useInviteFriendToPlay(
         loggedInUser?.userId,
         selectedFriend || "",
         gameId
     );
+
+    const { mutate: declineInvite } = useDeclineFriendInvitation(roomId, loggedInUser?.userId || "");
 
     const handleInvitationDeclined = () => {
         setWaitingMessage(`${selectedUserName} declined invitation.`);
@@ -62,6 +65,7 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
     const handleClose = () => {
         setSelectedFriend(null);
         setWaitingMessage(null);
+        declineInvite();
         onClose();
     };
 
