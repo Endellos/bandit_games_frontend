@@ -40,7 +40,7 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
         gameId
     );
 
-    console.log(roomId || "");
+    const { mutate: declineInvite } = useDeclineFriendInvitation(roomId, loggedInUser?.userId || "");
 
     const handleInvitationDeclined = () => {
         setWaitingMessage(`${selectedUserName} declined invitation.`);
@@ -48,7 +48,6 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
 
     useNotifyInvitee(client, isConnected, `/user/${loggedInUser?.userId}/invitation`);
     useInvitationDeclined(client, isConnected,`/user/${loggedInUser?.userId}/invitation-declined`, handleInvitationDeclined )
-    const { mutate: declineInvite } = useDeclineFriendInvitation(roomId, loggedInUser?.userId || "");
 
     const handleSelect = () => {
         if (selectedFriend) {
@@ -66,7 +65,7 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
     const handleClose = () => {
         setSelectedFriend(null);
         setWaitingMessage(null);
-        declineInvite()
+        declineInvite();
         onClose();
     };
 
