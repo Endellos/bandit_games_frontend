@@ -165,7 +165,6 @@
 
 
 
-
 import React, { useContext, useState } from "react";
 import {
     Dialog,
@@ -240,45 +239,62 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
 
     return (
         <Dialog open={open} onClose={handleClose} aria-labelledby="friends-list-title" maxWidth="xs" fullWidth>
-            <DialogTitle id="friends-list-title" align="center" sx={{ fontWeight: "bold" }}>
-                Select a Friend
-            </DialogTitle>
+            {!selectedFriend ? (
+                <DialogTitle id="friends-list-title" align="center" sx={{ fontWeight: "bold" }}>
+                    Select a Friend
+                </DialogTitle>
+            ) : null}
             <DialogContent>
-                {!waitingMessage && (
-                    <List>
-                        {friendsMap.size > 0 ? (
-                            Array.from(friendsMap.entries()).map(([userId, userName]) => (
-                                <ListItem key={userId} disablePadding>
-                                    <ListItemButton
-                                        onClick={() => handleFriendClick(userId, userName)}
-                                        selected={userName === selectedFriend}
-                                    >
-                                        <ListItemText
-                                            primary={userName}
-                                            primaryTypographyProps={{
-                                                fontWeight: userName === selectedFriend ? "bold" : "normal",
-                                            }}
-                                        />
-                                    </ListItemButton>
-                                </ListItem>
-                            ))
-                        ) : (
-                            <Typography variant="body2" color="error" align="center">
-                                No friends available to display.
-                            </Typography>
-                        )}
-                    </List>
-                )}
-                {waitingMessage && (
+                {!waitingMessage ? (
+                    !selectedFriend ? (
+                        <List>
+                            {friendsMap.size > 0 ? (
+                                Array.from(friendsMap.entries()).map(([userId, userName]) => (
+                                    <ListItem key={userId} disablePadding>
+                                        <ListItemButton
+                                            onClick={() => handleFriendClick(userId, userName)}
+                                            selected={userId === selectedFriend}
+                                        >
+                                            <ListItemText
+                                                primary={userName}
+                                                primaryTypographyProps={{
+                                                    fontWeight: userId === selectedFriend ? "bold" : "normal",
+                                                }}
+                                            />
+                                        </ListItemButton>
+                                    </ListItem>
+                                ))
+                            ) : (
+                                <Typography variant="body2" color="error" align="center">
+                                    No friends available to display.
+                                </Typography>
+                            )}
+                        </List>
+                    ) : (
+                        <Typography
+                            variant="h6"
+                            align="center"
+                            color="black"
+                            sx={{
+                                mt: 2,
+                                fontStyle: "italic",
+                                fontWeight: "bold",
+                                fontSize: "1.2rem",
+                            }}
+                        >
+                            Waiting for {selectedUserName} to accept invitation
+                        </Typography>
+                    )
+                ) : (
                     <Typography
-                        variant="h6" // Larger font size
+                        variant="h6"
                         align="center"
-                        color="black" // Black text color
+                        color="black"
                         sx={{
                             mt: 2,
                             fontStyle: "italic",
-                            fontWeight: "bold", // Optional: Emphasis
-                            fontSize: "1.2rem", // Adjust size as needed
+                            fontWeight: "bold",
+                            fontSize: "1.2rem",
                         }}
                     >
                         {waitingMessage}
@@ -286,7 +302,7 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
                 )}
             </DialogContent>
             <DialogActions sx={{ justifyContent: "center", px: 3, pb: 2 }}>
-                {!waitingMessage && (
+                {!waitingMessage && !selectedFriend && (
                     <Button
                         onClick={handleSelect}
                         variant="contained"
