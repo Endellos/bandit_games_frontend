@@ -9,6 +9,7 @@ export const GAME_IMAGES: { [key: string]: string } = {
     "Street Fighter": new URL("../assets/logo-streetfighter.png", import.meta.url).href,
     "Tetris": new URL("../assets/logo-tetris.png", import.meta.url).href,
     "Zelda": new URL("../assets/logo-zelda.png", import.meta.url).href,
+    "logo": new URL("../assets/logo.png", import.meta.url).href,
 };
 
 export const getGameImage = (gameName: string): string => {
