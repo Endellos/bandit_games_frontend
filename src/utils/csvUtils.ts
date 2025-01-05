@@ -13,31 +13,26 @@ const formatTimeObject = (timeObject: { hours?: number; minutes: number; seconds
 
 export const downloadCSV = (data: PlayerGameStatistic[], filename: string) => {
 
-    // This is to extract the headers
     const headers = Object.keys(data[0]);
 
-    // This is to map the data to CSV format
     const csvRows = [
         headers.join(','),
         ...data.map((row) => {
             return headers
                 .map((fieldName) => {
-                    const value = row[fieldName as keyof PlayerGameStatistic]; // Access the value in a type-safe way
+                    const value = row[fieldName as keyof PlayerGameStatistic];
 
-                    // This is to handle null or undefined values
                     if (value === null || value === undefined) {
                         return '';
                     }
 
-                    // If value is a nested object (e.g., totalTimePlayed or duration) i should format it as a string
                     if (typeof value === 'object') {
                         return formatTimeObject(value);
                     }
 
-                    // Otherwise, simply return the value as a string
                     return value.toString();
                 })
-                .join(','); // Join each field in a row with commas
+                .join(',');
         }),
     ];
 
