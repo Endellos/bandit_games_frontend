@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import {getStatisticsByGameName} from "../services/getStatisticsByGameName.ts";
+import {getStatisticsByPlayerName} from "../services/getStatisticsByPlayerName.ts";
 
 export const useStatisticsByPlayerName = (filterValue:string, filterByPlayerName: boolean) => {
     return useQuery({
         queryKey: ['statistics-player-name'],
-        queryFn: () => getStatisticsByGameName(filterValue),
+        queryFn: () => getStatisticsByPlayerName(filterValue),
         enabled: filterByPlayerName,
     });
 };

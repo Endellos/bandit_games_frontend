@@ -19,7 +19,7 @@ const StatisticsLoadingData: React.FC<StatisticsLoadingDataProps> = ({ message }
         >
             <CircularProgress size={50} sx={{ marginBottom: 2 }} />
             <Typography variant="h6" color="white">
-                Loading statistics{message}, please wait...
+                {message} please wait...
             </Typography>
         </Box>
     );

@@ -35,7 +35,7 @@ function Layout() {
 function App() {
     return (
         <QueryClientProvider client={queryClient}>
-            <BrowserRouter> {/* Wrap BrowserRouter at the top */}
+            <BrowserRouter>
                 <SecurityContextProvider>
                     <StompContextProvider>
                         <Routes>
