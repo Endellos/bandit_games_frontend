@@ -17,15 +17,14 @@ import SecurityContext from "../../context/SecurityContext.ts";
 interface ListOfFriendsPopUpProps {
     open: boolean;
     onClose: () => void;
-    friends: { [key: string]: string } | undefined; // Change to plain object if needed
+    friends: { [key: string]: string } | undefined;
     gameId: string;
 }
 
 import useInvitationDeclined from "../../hooks/useInvitationDeclined.ts";
-import {useStompContext} from "../../context/StompContext.tsx";
+import { useStompContext } from "../../context/StompContext.tsx";
 import useNotifyInvitee from "../../hooks/useNotifyInvitee.ts";
-import {useDeclineFriendInvitation} from "../../hooks/useDeclineFriendInvitation.ts";
-
+import { useDeclineFriendInvitation } from "../../hooks/useDeclineFriendInvitation.ts";
 
 const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, friends, gameId }) => {
     const { loggedInUser } = useContext(SecurityContext);
@@ -47,7 +46,7 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
     };
 
     useNotifyInvitee(client, isConnected, `/user/${loggedInUser?.userId}/invitation`);
-    useInvitationDeclined(client, isConnected,`/user/${loggedInUser?.userId}/invitation-declined`, handleInvitationDeclined )
+    useInvitationDeclined(client, isConnected, `/user/${loggedInUser?.userId}/invitation-declined`, handleInvitationDeclined);
 
     const handleSelect = () => {
         if (selectedFriend) {
@@ -73,11 +72,13 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
 
     return (
         <Dialog open={open} onClose={handleClose} aria-labelledby="friends-list-title" maxWidth="xs" fullWidth>
-            <DialogTitle id="friends-list-title" align="center" sx={{ fontWeight: "bold" }}>
-                Select a Friend
-            </DialogTitle>
+            {!waitingMessage && (
+                <DialogTitle id="friends-list-title" align="center" sx={{ fontWeight: "bold" }}>
+                    Select a Friend
+                </DialogTitle>
+            )}
             <DialogContent>
-                {!waitingMessage && (
+                {!waitingMessage ? (
                     <List>
                         {friendsMap.size > 0 ? (
                             Array.from(friendsMap.entries()).map(([userId, userName]) => (
@@ -101,9 +102,18 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
                             </Typography>
                         )}
                     </List>
-                )}
-                {waitingMessage && (
-                    <Typography variant="body2" align="center" color="primary" sx={{ mt: 2, fontStyle: "italic" }}>
+                ) : (
+                    <Typography
+                        variant="h6"
+                        align="center"
+                        color="black"
+                        sx={{
+                            mt: 2,
+                            fontStyle: "italic",
+                            fontWeight: "bold",
+                            fontSize: "1.2rem",
+                        }}
+                    >
                         {waitingMessage}
                     </Typography>
                 )}
@@ -137,12 +147,12 @@ const ListOfFriendsPopUp: React.FC<ListOfFriendsPopUpProps> = ({ open, onClose, 
                         ":hover": { backgroundColor: "secondary.dark" },
                     }}
                 >
-                    Close
+                    {waitingMessage ? "Cancel" : "Close"}
                 </Button>
             </DialogActions>
         </Dialog>
+
     );
 };
 
 export default ListOfFriendsPopUp;
-
