@@ -1,15 +1,31 @@
-import { BarElement, CategoryScale, Chart as ChartJS, Legend, LinearScale, Tooltip } from "chart.js";
+import {
+    BarElement,
+    CategoryScale,
+    Chart as ChartJS,
+    Legend,
+    LinearScale,
+    Tooltip,
+} from "chart.js";
 import { Bar } from "react-chartjs-2";
 import { Box, Paper, Typography } from "@mui/material";
 import { useMostPlayedGames } from "../../hooks/useMostPlayedGames.ts";
 import { useTopPlayersPerGame } from "../../hooks/useTopPlayersPerGame.ts";
-import {TopPlayer} from "../../model/TopPlayer.ts";
+import { TopPlayer } from "../../model/TopPlayer.ts";
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
 const AnalyticsPage = () => {
-    const { data: mostPlayedGames } = useMostPlayedGames();
-    const { data: topPlayersPerGame } = useTopPlayersPerGame();
+    const {
+        data: mostPlayedGames,
+        isLoading: mostPlayedGamesLoading,
+        isError: mostPlayedGamesError,
+    } = useMostPlayedGames();
+
+    const {
+        data: topPlayersPerGame,
+        isLoading: topPlayersPerGameLoading,
+        isError: topPlayersPerGameError,
+    } = useTopPlayersPerGame();
 
     const chartOptions = {
         responsive: true,
@@ -123,9 +139,9 @@ const AnalyticsPage = () => {
                     sx={{
                         width: {
                             xs: "100%",
-                            sm: "40%", // Reduced width
+                            sm: "40%",
                         },
-                        height: "65vh", // Adjusted height
+                        height: "65vh",
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
@@ -147,7 +163,24 @@ const AnalyticsPage = () => {
                     </Typography>
 
                     <Box sx={{ width: "100%", height: "100%" }}>
-                        <Bar data={chartData} options={chartOptions} />
+                        {mostPlayedGamesLoading ? (
+                            <Typography
+                                variant="body1"
+                                sx={{ textAlign: "center" }}
+                            >
+                                Fetching data...
+                            </Typography>
+                        ) : mostPlayedGamesError ? (
+                            <Typography
+                                variant="body1"
+                                color="error"
+                                sx={{ textAlign: "center" }}
+                            >
+                                Error fetching data for the "Top 5 Played Games" chart.
+                            </Typography>
+                        ) : (
+                            <Bar data={chartData} options={chartOptions} />
+                        )}
                     </Box>
                 </Paper>
 
@@ -157,9 +190,9 @@ const AnalyticsPage = () => {
                     sx={{
                         width: {
                             xs: "100%",
-                            sm: "40%", // Reduced width
+                            sm: "40%",
                         },
-                        height: "65vh", // Adjusted height
+                        height: "65vh",
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
@@ -190,63 +223,86 @@ const AnalyticsPage = () => {
                             alignItems: "center",
                         }}
                     >
-                        {topPlayersPerGame?.map((game, index) => (
-                            <Box
-                                key={index}
-                                sx={{
-                                    marginBottom: 3,
-                                    padding: 2,
-                                    borderBottom: "1px solid #ddd",
-                                    display: "flex",              // Use flexbox
-                                    flexDirection: "column",      // Stack items vertically
-                                    alignItems: "center",         // Center horizontally
-                                    justifyContent: "flex-start", // Ensure proper top alignment
-                                    textAlign: "center",          // Center the text
-                                    width: "100%",
-                                    maxWidth: "600px",            // Optional: Limit max width for better alignment
-                                    marginX: "auto",              // Center horizontally within the parent
-                                }}
+                        {topPlayersPerGameLoading ? (
+                            <Typography
+                                variant="body1"
+                                sx={{ textAlign: "center" }}
                             >
-                                <Typography
-                                    variant="h5"
+                                Fetching data...
+                            </Typography>
+                        ) : topPlayersPerGameError ? (
+                            <Typography
+                                variant="body1"
+                                color="error"
+                                sx={{ textAlign: "center" }}
+                            >
+                                Error fetching data for the "Top Players Per Game" chart.
+                            </Typography>
+                        ) : (
+                            topPlayersPerGame?.map((game, index) => (
+                                <Box
+                                    key={index}
                                     sx={{
-                                        fontSize: "1.5rem",
-                                        fontWeight: "bold",
-                                        marginBottom: 2, // Space between title and list
-                                    }}
-                                >
-                                    {game.game_name}
-                                </Typography>
-
-                                <ol
-                                    style={{
-                                        paddingLeft: 0,                // Remove default padding for alignment
-                                        listStylePosition: "inside",    // Align list numbers with the text
-                                        fontSize: "1.1rem",
-                                        lineHeight: "2rem",             // Add vertical spacing between list items
+                                        marginBottom: 3,
+                                        padding: 2,
+                                        borderBottom: "1px solid #ddd",
+                                        display: "flex",
+                                        flexDirection: "column",
+                                        alignItems: "center",
+                                        justifyContent: "flex-start",
+                                        textAlign: "center",
                                         width: "100%",
-                                        margin: 0,                     // Remove default margin to prevent extra spacing
+                                        maxWidth: "600px",
+                                        marginX: "auto",
                                     }}
                                 >
-                                    {game.top_players.map((player: TopPlayer, playerIndex) => (
-                                        <li
-                                            key={playerIndex}
-                                            style={{
-                                                display: "flex",          // Use flexbox for list items
-                                                alignItems: "center",     // Vertically align the number and text
-                                                justifyContent: "center", // Ensure the content is centered horizontally
-                                                marginBottom: "0.5rem",   // Space between players
-                                            }}
-                                        >
-                                            <span style={{ marginRight: "0.5rem" }}>{playerIndex + 1}.</span> {/* Player rank number */}
-                                            {player.player_name}  {/* Player name */}
-                                        </li>
-                                    ))}
-                                </ol>
-                            </Box>
+                                    <Typography
+                                        variant="h5"
+                                        sx={{
+                                            fontSize: "1.5rem",
+                                            fontWeight: "bold",
+                                            marginBottom: 2,
+                                        }}
+                                    >
+                                        {game.game_name}
+                                    </Typography>
 
-
-                        ))}
+                                    <ol
+                                        style={{
+                                            paddingLeft: 0,
+                                            listStylePosition: "inside",
+                                            fontSize: "1.1rem",
+                                            lineHeight: "2rem",
+                                            width: "100%",
+                                            margin: 0,
+                                        }}
+                                    >
+                                        {game.top_players.map(
+                                            (player: TopPlayer, playerIndex) => (
+                                                <li
+                                                    key={playerIndex}
+                                                    style={{
+                                                        display: "flex",
+                                                        alignItems: "center",
+                                                        justifyContent: "center",
+                                                        marginBottom: "0.5rem",
+                                                    }}
+                                                >
+                                                    <span
+                                                        style={{
+                                                            marginRight: "0.5rem",
+                                                        }}
+                                                    >
+                                                        {playerIndex + 1}.
+                                                    </span>
+                                                    {player.player_name}
+                                                </li>
+                                            )
+                                        )}
+                                    </ol>
+                                </Box>
+                            ))
+                        )}
                     </Box>
                 </Paper>
             </Box>
