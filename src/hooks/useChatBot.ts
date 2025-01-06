@@ -1,27 +1,24 @@
-import { useState } from "react";
-import axios from "axios";
+import { useMutation } from "@tanstack/react-query";
+import { sendMessagePostInChatbot } from "../services/sendMessagePostInChatbot.ts";
 
-const useChatBot = (apiUrl: string) => {
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+export const useChatBot = () => {
+    const mutation = useMutation({
+        mutationFn: (message: string) => sendMessagePostInChatbot(message),
+        onSuccess: (data) => {
+            console.log("Message sent successfully:", data);
+        },
+        onError: (error: Error) => {
+            console.error("Failed to send message to chatbot:", error);
+        },
+    });
 
-    const sendMessage = async (userInput: string) => {
-        setIsLoading(true);
-        setError(null);
+    // Explicitly check mutation's status for loading and error states
+    const isLoading = mutation.status === "pending"
+    const isError = mutation.status === "error";
 
-        try {
-            const response = await axios.post(apiUrl, { message: userInput });
-            return response.data.message;
-        } catch (err) {
-            setError("Failed to connect to the chatbot. Please try again.");
-            console.error("Error sending message to chatbot:", err);
-            return null;
-        } finally {
-            setIsLoading(false);
-        }
+    return {
+        sendMessage: mutation.mutateAsync, // Expose the async mutation function
+        isLoading,
+        isError,
     };
-
-    return { isLoading, error, sendMessage };
 };
-
-export default useChatBot;
