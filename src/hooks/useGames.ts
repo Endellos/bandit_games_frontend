@@ -1,6 +1,12 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import Game from "../model/Game"; // Adjust the import path as needed
-import {fetchGameById, fetchGames, fetchPurchasedGames, uploadGameMetadata} from "../services/backend";
+import {
+    fetchGameById,
+    fetchGames,
+    fetchPurchasedGames,
+    uploadAchievements,
+    uploadGameMetadata
+} from "../services/backend";
 import {useAuth} from "./useAuth.ts";
 
 export function useGames() {
@@ -44,6 +50,15 @@ export function useUploadGame() {
         },
         onError: (error) => {
             console.error("Error uploading game:", error);
+        },
+    });
+}
+
+export function useUploadAchievements() {
+    return useMutation({
+        mutationFn: uploadAchievements,
+        onError: (error) => {
+            console.error("Error uploading achievements:", error);
         },
     });
 }

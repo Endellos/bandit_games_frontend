@@ -93,6 +93,31 @@ export const uploadGameMetadata = async (gameData: {
     }
 };
 
+export const uploadAchievements = async (achievements: {
+    achievements: Array<{
+        gameName: string;
+        name: string;
+        description: string;
+        criteria: Array<{
+            key: string;
+            operator: string;
+            value: number;
+        }>;
+        rewardPoints: number;
+    }>;
+}): Promise<any> => {
+    try {
+        const response = await axios.post(
+            `${BACKEND_CORE_URL}/achievement/add`,
+            achievements
+        );
+        return response.data;
+    } catch (error) {
+        console.error("Error uploading achievements:", error);
+        throw error;
+    }
+};
+
 
 export const fetchKeycloakUserInfo = async () => {
     try {

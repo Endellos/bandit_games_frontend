@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import {Box, Button, CircularProgress, Paper, Rating, TextField, Typography} from "@mui/material";
 import {useNavigate} from "react-router-dom";
-import {useUploadGame} from "../hooks/useGames"; // Import the custom hook
+import {useUploadAchievements, useUploadGame} from "../hooks/useGames"; // Import the custom hook
 
 const AddGamePage = () => {
     const [formData, setFormData] = useState({
@@ -12,9 +12,14 @@ const AddGamePage = () => {
         releaseDate: "",
         rating: 0,
         ageLimit: "",
+        url: "",
     });
 
+    const [achievementsJson, setAchievementsJson] = useState("");
+    const [jsonError, setJsonError] = useState<string | null>(null);
+
     const {mutate: uploadGame, isPending} = useUploadGame(); // Use the custom hook
+    const {mutate: uploadAchievements, isPending: isUploadingAchievements} = useUploadAchievements();
     const navigate = useNavigate();
     const [error, setError] = useState<string | null>(null);
 
@@ -33,6 +38,30 @@ const AddGamePage = () => {
         }));
     };
 
+    const handleAchievementsChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+        setAchievementsJson(e.target.value);
+        setJsonError(null);
+    };
+
+    const handleUploadAchievements = () => {
+        try {
+            const achievements = JSON.parse(achievementsJson);
+            uploadAchievements(achievements, {
+                onSuccess: () => {
+                    setJsonError(null);
+                    setAchievementsJson("");
+                },
+                onError: (error) => {
+                    setJsonError("Failed to upload achievements. Please try again.");
+                    console.error("Error uploading achievements:", error);
+                },
+            });
+        } catch (e) {
+            setJsonError("Invalid JSON format. Please check your input." + e);
+        }
+    };
+
+
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         setError(null);
@@ -45,6 +74,7 @@ const AddGamePage = () => {
             releaseDate: formData.releaseDate,
             rating: formData.rating,
             ageLimit: parseInt(formData.ageLimit),
+            url: formData.url,
         };
 
         // Use the mutation function to upload game
@@ -144,6 +174,26 @@ const AddGamePage = () => {
                         required
                     />
 
+                    <TextField
+                        label="Age Limit"
+                        name="ageLimit"
+                        type="number"
+                        value={formData.ageLimit}
+                        onChange={handleChange}
+                        fullWidth
+                        required
+                    />
+
+                    <TextField
+                        label="Game URL"
+                        name="url"
+                        multiline
+                        value={formData.url}
+                        onChange={handleChange}
+                        fullWidth
+                        required
+                    />
+
                     <Box display="flex" flexDirection="column" gap={1}>
                         <Typography variant="body1" fontWeight="bold">
                             Rating:
@@ -157,15 +207,35 @@ const AddGamePage = () => {
                         />
                     </Box>
 
-                    <TextField
-                        label="Age Limit"
-                        name="ageLimit"
-                        type="number"
-                        value={formData.ageLimit}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                    />
+                    <Box sx={{mt: 3}}>
+                        <Typography variant="h6" gutterBottom>
+                            Game Achievements
+                        </Typography>
+                        <TextField
+                            label="Achievements JSON"
+                            multiline
+                            rows={6}
+                            value={achievementsJson}
+                            onChange={handleAchievementsChange}
+                            fullWidth
+                            error={!!jsonError}
+                            helperText={jsonError}
+                            placeholder='{"achievements": [{"gameName": "gameName", "name": "achievement name", ...}]}'
+                        />
+                        <Box mt={2} display="flex" justifyContent="flex-end">
+                            <Button
+                                variant="outlined"
+                                onClick={handleUploadAchievements}
+                                disabled={isUploadingAchievements || !achievementsJson}
+                            >
+                                {isUploadingAchievements ? (
+                                    <CircularProgress size={24}/>
+                                ) : (
+                                    "Upload Achievements"
+                                )}
+                            </Button>
+                        </Box>
+                    </Box>
 
                     <Box mt={2} display="flex" justifyContent="center">
                         <Button variant="contained" color="primary" type="submit" disabled={isPending}>
