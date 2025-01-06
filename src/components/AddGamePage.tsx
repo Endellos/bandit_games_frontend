@@ -2,6 +2,7 @@ import React, {useState} from "react";
 import {Box, Button, CircularProgress, Paper, Rating, TextField, Typography} from "@mui/material";
 import {useNavigate} from "react-router-dom";
 import {useUploadAchievements, useUploadGame} from "../hooks/useGames"; // Import the custom hook
+import {CheckCircle2} from "lucide-react";
 
 const AddGamePage = () => {
     const [formData, setFormData] = useState({
@@ -17,6 +18,7 @@ const AddGamePage = () => {
 
     const [achievementsJson, setAchievementsJson] = useState("");
     const [jsonError, setJsonError] = useState<string | null>(null);
+    const [showSuccess, setShowSuccess] = useState(false);
 
     const {mutate: uploadGame, isPending} = useUploadGame(); // Use the custom hook
     const {mutate: uploadAchievements, isPending: isUploadingAchievements} = useUploadAchievements();
@@ -45,22 +47,39 @@ const AddGamePage = () => {
 
     const handleUploadAchievements = () => {
         try {
+            // Validate JSON format
             const achievements = JSON.parse(achievementsJson);
+
+            // Validate required structure
+            if (!achievements.achievements || !Array.isArray(achievements.achievements)) {
+                throw new Error('Invalid achievements format. Must include "achievements" array.');
+            }
+
+            // Validate each achievement
+            achievements.achievements.forEach((achievement: any, index: number) => {
+                if (!achievement.gameName || !achievement.name || !achievement.description ||
+                    !achievement.criteria || !Array.isArray(achievement.criteria) ||
+                    typeof achievement.rewardPoints !== 'number') {
+                    throw new Error(`Invalid achievement format at index ${index}`);
+                }
+            });
+
             uploadAchievements(achievements, {
                 onSuccess: () => {
                     setJsonError(null);
                     setAchievementsJson("");
+                    setShowSuccess(true);
+                    setTimeout(() => setShowSuccess(false), 3000); // Hide after 3 seconds
                 },
-                onError: (error) => {
-                    setJsonError("Failed to upload achievements. Please try again.");
+                onError: (error: Error) => {
+                    setJsonError(error.message || "Failed to upload achievements. Please try again.");
                     console.error("Error uploading achievements:", error);
                 },
             });
-        } catch (e) {
-            setJsonError("Invalid JSON format. Please check your input." + e);
+        } catch (e: any) {
+            setJsonError(e.message || "Invalid JSON format. Please check your input.");
         }
     };
-
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -222,7 +241,15 @@ const AddGamePage = () => {
                             helperText={jsonError}
                             placeholder='{"achievements": [{"gameName": "gameName", "name": "achievement name", ...}]}'
                         />
-                        <Box mt={2} display="flex" justifyContent="flex-end">
+                        <Box mt={2} display="flex" justifyContent="flex-end" alignItems="center" gap={2}>
+                            {showSuccess && (
+                                <Box display="flex" alignItems="center" gap={1}>
+                                    <CheckCircle2 className="text-green-500" size={24}/>
+                                    <Typography color="success.main">
+                                        Achievements uploaded successfully!
+                                    </Typography>
+                                </Box>
+                            )}
                             <Button
                                 variant="outlined"
                                 onClick={handleUploadAchievements}

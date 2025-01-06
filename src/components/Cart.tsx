@@ -1,117 +1,143 @@
-import {Button, Typography} from "@mui/material";
+import {Box, Button, Paper, Typography} from "@mui/material";
 import {useCart} from "../hooks/useCart";
+import {CartItem} from "../context/CartContext";
 import PaymentIcon from '@mui/icons-material/Payment';
-import DeleteIcon from '@mui/icons-material/Delete';
+import {useState} from 'react';
+import {loadStripe} from '@stripe/stripe-js';
+import {Elements} from '@stripe/react-stripe-js';
+import {StripePaymentForm} from "./StripePaymentForm.tsx";
+
+// Initialize stripe outside of component to avoid recreating it
+const stripePromise = loadStripe('pk_test_51QeB1CAVidmKrgyT2qgZEVku91jGawIw3yLsG5e97q7c4BeqS3y1v4kCoXKU64JBYuFLETQ767dcMILBGpUM2Psp00DruV2fT3');
+
+// Using CartItem type from context
 
 export const Cart = () => {
-    const {cart, removeFromCart} = useCart();
+    const {cart, removeFromCart, clearCart} = useCart();
+    const [isPaymentOpen, setIsPaymentOpen] = useState(false);
 
     const total = cart.reduce(
         (sum, game) => sum + parseFloat(game.price.replace("$", "")),
         0
     );
 
-    const handleProceedToPayment = () => {
-        alert("Proceeding to payment..."); // Replace this with actual navigation or payment integration
+    const handlePaymentSuccess = () => {
+        clearCart?.();
+        // You might want to show a success message or redirect
     };
 
     return (
-        <div style={{
-            display: "flex", flexDirection: "column", height: "100%", boxSizing: "border-box",
-            padding: "10px",
-        }}>
-            <Typography
-                variant="h4"
-                style={{
-                    marginBottom: "20px",
-                    textAlign: "center",
-                    fontWeight: "bold",
-                }}
-            >
-                Cart
-            </Typography>
-
+        <Box
+            sx={{
+                display: "flex",
+                flexDirection: "column",
+                height: "100%",
+                boxSizing: "border-box",
+                p: 1.25,
+                bgcolor: "background.default"
+            }}
+        >
             {cart.length === 0 ? (
-                <Typography
-                    variant="body1"
-                    style={{textAlign: "center", marginTop: "50px"}}
-                >
-                    Your cart is empty
-                </Typography>
-            ) : (
-                <div style={{flex: 1, overflowY: "auto", marginBottom: "20px"}}>
-                    {cart.map((game) => (
-                        <div
-                            key={game.id}
-                            style={{
-                                display: "flex",
-                                justifyContent: "space-between",
-                                alignItems: "center",
-                                marginBottom: "15px",
-                                padding: "10px",
-                                border: "1px solid #ddd",
-                                borderRadius: "5px",
-                                backgroundColor: "#fff",
-                                boxShadow: "0 2px 5px rgba(0,0,0,0.2)",
-
-                            }}
-                        >
-                            <div>
-                                <Typography variant="h6">{game.name}</Typography>
-                                <Typography variant="body2">{game.price}</Typography>
-                            </div>
-                            <Button
-                                variant="outlined"
-                                color="error"
-                                size="small"
-                                endIcon={<DeleteIcon/>}
-                                onClick={() => removeFromCart(game.id)}
-                            >
-                                Remove
-                            </Button>
-                        </div>
-                    ))}
-                </div>
-            )}
-
-            {cart.length > 0 && (
-                <div
-                    style={{
-                        padding: "20px 10px",
-                        borderTop: "1px solid #ddd",
-                        backgroundColor: "#fff",
-                        borderRadius: "10px",
-                        boxShadow: "0 -2px 5px rgba(0,0,0,0.2)",
+                <Box
+                    sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        height: "100%"
                     }}
                 >
-                    <Typography
-                        variant="h5"
-                        style={{
-                            textAlign: "center",
-                            fontWeight: "bold",
-                            marginBottom: "20px",
-                        }}
-                    >
-                        Total: ${total.toFixed(2)}
+                    <Typography variant="h6" color="text.secondary">
+                        Your cart is empty
                     </Typography>
+                </Box>
+            ) : (
+                <>
+                    <Box sx={{flex: 1, overflowY: "auto", mb: 2}}>
+                        {(cart as CartItem[]).map((game) => (
+                            <Paper
+                                key={game.id}
+                                elevation={2}
+                                sx={{
+                                    display: "flex",
+                                    justifyContent: "space-between",
+                                    alignItems: "center",
+                                    mb: 2,
+                                    p: 1.25,
+                                    borderRadius: 1
+                                }}
+                            >
+                                <Box>
+                                    <Typography variant="h6">
+                                        {game.name}
+                                    </Typography>
+                                    <Typography variant="body2" color="text.secondary">
+                                        {game.price}
+                                    </Typography>
+                                </Box>
+                                <Button
+                                    variant="outlined"
+                                    color="error"
+                                    size="small"
+                                    onClick={() => removeFromCart?.(game.id)}
+                                >
+                                    Remove
+                                </Button>
+                            </Paper>
+                        ))}
+                    </Box>
 
-                    <Button
-                        variant="contained"
-                        color="primary"
-                        endIcon={<PaymentIcon/>}
-                        fullWidth
-                        onClick={handleProceedToPayment} // Trigger payment flow
-                        style={{
-                            padding: "12px",
-                            fontSize: "16px",
-                            fontWeight: "bold",
-                            borderRadius: "8px",
+                    <Paper
+                        elevation={3}
+                        sx={{
+                            p: 2.5,
+                            borderRadius: "10px",
+                            bgcolor: "background.paper",
+                            position: "sticky",
+                            bottom: 0
                         }}
                     >
-                        Proceed to Payment
-                    </Button>
-                </div>
+                        <Typography
+                            variant="h5"
+                            sx={{
+                                textAlign: "center",
+                                fontWeight: "bold",
+                                mb: 2.5
+                            }}
+                        >
+                            Total: ${total.toFixed(2)}
+                        </Typography>
+
+                        <Button
+                            variant="contained"
+                            color="primary"
+                            endIcon={<PaymentIcon/>}
+                            fullWidth
+                            onClick={() => setIsPaymentOpen(true)}
+                            sx={{
+                                py: 1.5,
+                                fontSize: "1rem",
+                                fontWeight: "bold",
+                                borderRadius: 1,
+                                textTransform: "none"
+                            }}
+                        >
+                            Proceed to Payment
+                        </Button>
+                    </Paper>
+                </>
             )}
-        </div>
+
+            {stripePromise && (
+                <Elements stripe={stripePromise}>
+                    <StripePaymentForm
+                        isOpen={isPaymentOpen}
+                        onClose={() => setIsPaymentOpen(false)}
+                        cartItems={cart as CartItem[]}
+                        total={total}
+                        onSuccess={handlePaymentSuccess}
+                    />
+                </Elements>
+            )}
+        </Box>
     );
 };
