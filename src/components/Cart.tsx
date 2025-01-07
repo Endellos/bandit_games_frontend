@@ -1,4 +1,4 @@
-import {Box, Button, Paper, Typography} from "@mui/material";
+import {Alert, Box, Button, Paper, Snackbar, Typography} from "@mui/material";
 import {useCart} from "../hooks/useCart";
 import {CartItem} from "../context/CartContext";
 import PaymentIcon from '@mui/icons-material/Payment';
@@ -6,6 +6,8 @@ import {useState} from 'react';
 import {loadStripe} from '@stripe/stripe-js';
 import {Elements} from '@stripe/react-stripe-js';
 import {StripePaymentForm} from "./StripePaymentForm.tsx";
+import {useNavigate} from 'react-router-dom';
+
 
 // Initialize stripe outside of component to avoid recreating it
 const stripePromise = loadStripe('pk_test_51QeB1CAVidmKrgyT2qgZEVku91jGawIw3yLsG5e97q7c4BeqS3y1v4kCoXKU64JBYuFLETQ767dcMILBGpUM2Psp00DruV2fT3');
@@ -15,6 +17,8 @@ const stripePromise = loadStripe('pk_test_51QeB1CAVidmKrgyT2qgZEVku91jGawIw3yLsG
 export const Cart = () => {
     const {cart, removeFromCart, clearCart} = useCart();
     const [isPaymentOpen, setIsPaymentOpen] = useState(false);
+    const [snackbarOpen, setSnackbarOpen] = useState(false);
+    const navigate = useNavigate();
 
     const total = cart.reduce(
         (sum, game) => sum + parseFloat(game.price.replace("$", "")),
@@ -23,7 +27,16 @@ export const Cart = () => {
 
     const handlePaymentSuccess = () => {
         clearCart?.();
-        // You might want to show a success message or redirect
+        setSnackbarOpen(true); // Show the snackbar
+    };
+
+    // Handle closing of the snackbar and navigate to My Games page
+    const handleSnackbarClose = (_event?: React.SyntheticEvent | Event, reason?: string) => {
+        if (reason === 'clickaway') {
+            return; // Prevent closing if the user clicks away
+        }
+        setSnackbarOpen(false);
+        navigate('/my-games'); // Redirect to My Games page
     };
 
     return (
@@ -138,6 +151,18 @@ export const Cart = () => {
                     />
                 </Elements>
             )}
+
+            {/* Snackbar for success message */}
+            <Snackbar
+                open={snackbarOpen}
+                autoHideDuration={3000} // Snackbar will disappear after 3 seconds
+                onClose={handleSnackbarClose}
+                anchorOrigin={{vertical: 'top', horizontal: 'center'}}
+            >
+                <Alert onClose={handleSnackbarClose} severity="success" sx={{width: '100%'}}>
+                    Purchase successful! Redirecting to 'My Games'...
+                </Alert>
+            </Snackbar>
         </Box>
     );
 };
