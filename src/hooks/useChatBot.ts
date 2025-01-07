@@ -1,24 +1,32 @@
-import { useMutation } from "@tanstack/react-query";
-import { sendMessagePostInChatbot } from "../services/sendMessagePostInChatbot.ts";
+import { useState, useCallback } from "react";
 
-export const useChatBot = () => {
-    const mutation = useMutation({
-        mutationFn: (message: string) => sendMessagePostInChatbot(message),
-        onSuccess: (data) => {
-            console.log("Message sent successfully:", data);
-        },
-        onError: (error: Error) => {
-            console.error("Failed to send message to chatbot:", error);
-        },
-    });
+export const useChatBot = (
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    client: any,
+    isConnected: boolean,
+    message: string,
+    playerId: string | undefined
+) => {
+    const [error, setError] = useState("");
 
-    // Explicitly check mutation's status for loading and error states
-    const isLoading = mutation.status === "pending"
-    const isError = mutation.status === "error";
+    const sendMessage = useCallback(async () => {
+
+        if(client && isConnected) {
+            client.publish({
+                destination: "/app/chat",
+                body: JSON.stringify({message, playerId}),
+            });
+
+            console.log("Question sent through websockets")
+        }
+        else{
+            setError("A response could not be generated")
+        }
+
+    }, [client, isConnected, message, playerId]);
 
     return {
-        sendMessage: mutation.mutateAsync, // Expose the async mutation function
-        isLoading,
-        isError,
+        sendMessage,
+        error,
     };
 };
