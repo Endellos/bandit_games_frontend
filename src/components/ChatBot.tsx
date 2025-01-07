@@ -59,16 +59,16 @@ const Chatbot = () => {
                     position: "fixed",
                     bottom: "40px",
                     right: "30px",
-                    backgroundColor: "#4caf50",
+                    background: "linear-gradient(135deg, #6a11cb, #2575fc)",
                     color: "white",
                     zIndex: 1000,
-                    boxShadow: "0 4px 10px rgba(0, 0, 0, 0.3)",
+                    boxShadow: "0 8px 20px rgba(0, 0, 0, 0.3)",
                     borderRadius: "50%",
-                    width: "50px",
-                    height: "50px",
+                    width: "60px",
+                    height: "60px",
                 }}
             >
-                <ChatIcon />
+                <ChatIcon style={{ fontSize: "30px" }} />
             </IconButton>
 
             <Drawer
@@ -77,10 +77,11 @@ const Chatbot = () => {
                 onClose={toggleChat}
                 PaperProps={{
                     style: {
-                        width: "600px",
+                        width: "500px",
                         borderRadius: "10px 0 0 10px",
-                        boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
+                        boxShadow: "0 8px 20px rgba(0, 0, 0, 0.2)",
                         overflow: "hidden",
+                        background: "linear-gradient(135deg, #f3f4f6, #fdfbfb)",
                     },
                 }}
             >
@@ -90,8 +91,11 @@ const Chatbot = () => {
                     alignItems="center"
                     justifyContent="space-between"
                     p={2}
-                    bgcolor="#4caf50"
-                    color="white"
+                    style={{
+                        background: "linear-gradient(135deg, #6a11cb, #2575fc)",
+                        color: "white",
+                        boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
+                    }}
                 >
                     <Typography variant="h6" style={{ fontWeight: "bold" }}>
                         Chatbot
@@ -101,10 +105,16 @@ const Chatbot = () => {
                     </IconButton>
                 </Box>
 
-                <Box p={2} flexGrow={1} overflow="auto">
-
-
-
+                {/* Messages */}
+                <Box
+                    p={2}
+                    flexGrow={1}
+                    overflow="auto"
+                    style={{
+                        backgroundColor: "#f3f4f6",
+                        height: "calc(100vh - 140px)",
+                    }}
+                >
                     <List>
                         {messages.map((message, index) => {
                             const isUserMessage = message.startsWith("You:");
@@ -117,13 +127,25 @@ const Chatbot = () => {
                                 >
                                     <Paper
                                         style={{
-                                            padding: "10px",
-                                            borderRadius: "15px",
-                                            backgroundColor: isUserMessage ? "#c8e6c9" : "#e8f5e9",
+                                            padding: "10px 15px",
+                                            borderRadius: "20px",
+                                            backgroundColor: isUserMessage ? "#d6eaff" : "#f5f5f5",
+                                            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)",
                                             maxWidth: "70%",
                                         }}
                                     >
-                                        <ListItemText primary={message} />
+                                        <ListItemText
+                                            primary={
+                                                <Typography
+                                                    variant="body2"
+                                                    style={{
+                                                        color: isUserMessage ? "#0d47a1" : "#424242",
+                                                    }}
+                                                >
+                                                    {message}
+                                                </Typography>
+                                            }
+                                        />
                                     </Paper>
                                 </ListItem>
                             );
@@ -131,11 +153,10 @@ const Chatbot = () => {
 
                         {loading && (
                             <ListItem style={{ justifyContent: "flex-start" }}>
-                                <CircularProgress size={24} style={{ color: "#4caf50" }} />
+                                <CircularProgress size={24} style={{ color: "#6a11cb" }} />
                             </ListItem>
                         )}
                     </List>
-
 
                     {error && (
                         <Typography color="error" variant="body2" align="center">
@@ -150,24 +171,33 @@ const Chatbot = () => {
                     display="flex"
                     alignItems="center"
                     borderTop="1px solid #ddd"
-                    bgcolor="#f1f8e9" // Light green
+                    style={{
+                        background: "linear-gradient(135deg, #eef2f3, #f9f9f9)",
+                        boxShadow: "0 -2px 10px rgba(0, 0, 0, 0.1)",
+                    }}
                 >
                     <TextField
                         variant="outlined"
                         size="small"
-                        placeholder="Type a message"
+                        placeholder="Type a message..."
                         fullWidth
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
-                        style={{ backgroundColor: "white", borderRadius: "5px" }}
+                        style={{
+                            backgroundColor: "white",
+                            borderRadius: "8px",
+                        }}
                     />
                     <IconButton
                         onClick={handleSendMessage}
                         style={{
                             marginLeft: "10px",
-                            backgroundColor: "#4caf50",
+                            background: "linear-gradient(135deg, #6a11cb, #2575fc)",
                             color: "white",
                             borderRadius: "50%",
+                            width: "45px",
+                            height: "45px",
+                            boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
                         }}
                     >
                         <SendIcon />
