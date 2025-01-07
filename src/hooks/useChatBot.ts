@@ -1,27 +1,32 @@
-import { useState } from "react";
-import axios from "axios";
+import { useState, useCallback } from "react";
 
-const useChatBot = (apiUrl: string) => {
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+export const useChatBot = (
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    client: any,
+    isConnected: boolean,
+    message: string,
+    playerId: string | undefined
+) => {
+    const [error, setError] = useState("");
 
-    const sendMessage = async (userInput: string) => {
-        setIsLoading(true);
-        setError(null);
+    const sendMessage = useCallback(async () => {
 
-        try {
-            const response = await axios.post(apiUrl, { message: userInput });
-            return response.data.message;
-        } catch (err) {
-            setError("Failed to connect to the chatbot. Please try again.");
-            console.error("Error sending message to chatbot:", err);
-            return null;
-        } finally {
-            setIsLoading(false);
+        if(client && isConnected) {
+            client.publish({
+                destination: "/app/chat",
+                body: JSON.stringify({message, playerId}),
+            });
+
+            console.log("Question sent through websockets")
         }
+        else{
+            setError("A response could not be generated")
+        }
+
+    }, [client, isConnected, message, playerId]);
+
+    return {
+        sendMessage,
+        error,
     };
-
-    return { isLoading, error, sendMessage };
 };
-
-export default useChatBot;
