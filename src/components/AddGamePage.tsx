@@ -19,7 +19,7 @@ const AddGamePage = () => {
     const [achievementsJson, setAchievementsJson] = useState("");
     const [jsonError, setJsonError] = useState<string | null>(null);
     const [showSuccess, setShowSuccess] = useState(false);
-
+    const [isGameAdded, setIsGameAdded] = useState(false);
     const {mutate: uploadGame, isPending} = useUploadGame(); // Use the custom hook
     const {mutate: uploadAchievements, isPending: isUploadingAchievements} = useUploadAchievements();
     const navigate = useNavigate();
@@ -69,7 +69,9 @@ const AddGamePage = () => {
                     setJsonError(null);
                     setAchievementsJson("");
                     setShowSuccess(true);
-                    setTimeout(() => setShowSuccess(false), 3000); // Hide after 3 seconds
+                    setTimeout(() => {
+                        navigate("/store");
+                    }, 3000);
                 },
                 onError: (error: Error) => {
                     setJsonError(error.message || "Failed to upload achievements. Please try again.");
@@ -99,7 +101,9 @@ const AddGamePage = () => {
         // Use the mutation function to upload game
         uploadGame(payload, {
             onSuccess: () => {
-                navigate("/store"); // Redirect to store after success
+                // navigate("/store"); // Redirect to store after success
+                setIsGameAdded(true);
+                setTimeout(() => setIsGameAdded(false), 3000);
             },
             onError: (error) => {
                 console.error("Error uploading game:", error);
@@ -225,6 +229,40 @@ const AddGamePage = () => {
                             max={5}
                         />
                     </Box>
+                    <Box mt={2} display="flex" justifyContent="center">
+                        <Button
+                            variant="contained"
+                            color={isGameAdded ? "success" : "primary"}
+                            type="submit"
+                            disabled={isPending || isGameAdded}
+                            sx={{
+                                transition: "all 0.3s ease",
+                            }}
+                        >
+                            {isPending ? (
+                                <CircularProgress size={24} color="inherit"/>
+                            ) : isGameAdded ? (
+                                <>
+                                    <CheckCircle2 size={20} style={{marginRight: "8px"}}/>
+                                    Game Added!
+                                </>
+                            ) : (
+                                "Add Game"
+                            )}
+                        </Button>
+                    </Box>
+                    {isGameAdded && (
+                        <Typography
+                            color="success.main"
+                            textAlign="center"
+                            mt={2}
+                            sx={{
+                                animation: "fadeIn 0.5s ease-in",
+                            }}
+                        >
+                            Game added successfully!
+                        </Typography>
+                    )}
 
                     <Box sx={{mt: 3}}>
                         <Typography variant="h6" gutterBottom>
@@ -262,12 +300,6 @@ const AddGamePage = () => {
                                 )}
                             </Button>
                         </Box>
-                    </Box>
-
-                    <Box mt={2} display="flex" justifyContent="center">
-                        <Button variant="contained" color="primary" type="submit" disabled={isPending}>
-                            {isPending ? <CircularProgress size={24} color="inherit"/> : "Add Game"}
-                        </Button>
                     </Box>
                 </form>
             </Paper>
