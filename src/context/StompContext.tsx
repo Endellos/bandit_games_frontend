@@ -19,7 +19,7 @@ const StompContext = createContext<StompContextProps | undefined>(undefined);
 
 export const StompContextProvider = ({ children }: { children: ReactNode }) => {
     const { loggedInUser } = useContext(SecurityContext);
-    const { client, isConnected } = useStompClient("https://mango-sky-053dae803.4.azurestaticapps.net/");
+    const { client, isConnected } = useStompClient("wss://spring-web-app.azurewebsites.net/api/wss");
 
     const matchUrl = useMatchFound(client, isConnected, `/user/${loggedInUser?.userId}/match`);
 
