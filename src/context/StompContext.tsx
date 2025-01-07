@@ -22,7 +22,6 @@ export const StompContextProvider = ({ children }: { children: ReactNode }) => {
     const { client, isConnected } = useStompClient(`wss://${import.meta.env.VITE_WEBSOCKET}/api/wss`);
 
     const matchUrl = useMatchFound(client, isConnected, `/user/${loggedInUser?.userId}/match`);
-
     const [isPopupOpen, inviteData, closePopup] = useNotifyInvitee(client, isConnected, `/user/${loggedInUser?.userId}/invitation`);
 
     return (
