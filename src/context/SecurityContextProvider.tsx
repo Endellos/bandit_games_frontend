@@ -4,6 +4,8 @@ import Keycloak from 'keycloak-js';
 import axios from "axios";
 import {registerUserWithBackend} from "./SendUserInfo.ts";
 import {addAccessTokenToAuthHeader, removeAccessTokenFromAuthHeader, storeToken} from "../services/auth.ts";
+import {useNavigate} from 'react-router-dom';
+import {Box, CircularProgress} from '@mui/material';
 
 
 interface IWithChildren {
@@ -34,12 +36,19 @@ export default function SecurityContextProvider({children}: IWithChildren) {
     const [loggedInUser, setLoggedInUser] = useState<{ name: string; userId: string; roles: string[] } | undefined>(
         undefined
     );
+    const [isInitialized, setIsInitialized] = useState(false);
+    const navigate = useNavigate();
+
 
     useEffect(() => {
         const initializeKeycloak = async () => {
             try {
                 const authenticated = await keycloak.init({
                     onLoad: 'check-sso',
+                    // silentCheckSsoRedirectUri: window.location.origin + '/silent-check-sso.html',
+                    checkLoginIframe: false, // Disable iframe checking
+                    pkceMethod: 'S256', // Enable PKCE
+                    // enableLogging: true // Enable logging for debugging
                 });
 
                 if (authenticated) {
@@ -49,28 +58,70 @@ export default function SecurityContextProvider({children}: IWithChildren) {
 
 
                     const tokenParsed = keycloak.tokenParsed;
-                    console.log('Parsed JWT Token:', tokenParsed);
-
                     const name = tokenParsed?.given_name as string;
                     const userId = tokenParsed?.sub as string;
                     const roles = tokenParsed?.realm_access?.roles || [];
 
                     setLoggedInUser({name, userId, roles});
 
+                    // Set up token refresh handling
+                    keycloak.onTokenExpired = () => {
+                        console.log('Token expired, attempting to refresh...');
+                        keycloak.updateToken(-1)
+                            .then((refreshed) => {
+                                if (refreshed) {
+                                    const newToken = keycloak.token!;
+                                    console.log('Token refreshed successfully');
+                                    storeToken(newToken);
+                                    addAccessTokenToAuthHeader(newToken);
+                                }
+                            })
+                            .catch((error) => {
+                                console.error('Failed to refresh token:', error);
+                                setLoggedInUser(undefined);
+                                navigate('/');
+                            });
+                    };
+
                     console.log('Registering user if necessary...');
                     await registerUserWithBackend(tokenParsed);
+                } else {
+                    // Check if we have stored authentication state
+                    const storedAuth = sessionStorage.getItem('isAuthenticated');
+                    const storedUserData = sessionStorage.getItem('userData');
+
+                    if (storedAuth === 'true' && storedUserData) {
+                        setLoggedInUser(JSON.parse(storedUserData));
+                    }
                 }
+                setIsInitialized(true);
 
             } catch (error) {
                 console.error('Keycloak initialization failed:', error);
+                setIsInitialized(true);
             }
         };
 
         initializeKeycloak();
 
         const refreshInterval = setInterval(() => {
-            keycloak.updateToken(70).catch(() => console.log('Failed to refresh token'));
-        }, 60000);
+            if (keycloak.authenticated) {
+                keycloak.updateToken(60) // Refresh when less than 30 seconds remaining
+                    .then((refreshed) => {
+                        if (refreshed) {
+                            const newToken = keycloak.token!;
+                            console.log('Token refreshed during interval check');
+                            storeToken(newToken);
+                            addAccessTokenToAuthHeader(newToken);
+                        }
+                    })
+                    .catch((error) => {
+                        console.error('Token refresh failed during interval:', error);
+                        setLoggedInUser(undefined);
+                        navigate('/');
+                    });
+            }
+        }, 60000); // Check every 30 seconds
 
         return () => clearInterval(refreshInterval);
     }, []);
@@ -78,6 +129,10 @@ export default function SecurityContextProvider({children}: IWithChildren) {
 
     const logout = async (callback?: () => void) => {
         try {
+            // Clear stored auth state
+            sessionStorage.removeItem('isAuthenticated');
+            sessionStorage.removeItem('userData');
+
             await keycloak.logout();
             setLoggedInUser(undefined);
             removeAccessTokenFromAuthHeader();
@@ -105,6 +160,28 @@ export default function SecurityContextProvider({children}: IWithChildren) {
     };
 
     const getUserId = () => loggedInUser?.userId;
+
+    if (!isInitialized) {
+        return (
+            <Box sx={{
+                position: 'fixed',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: '#1A1A1A', // Matching your navbar gradient
+                zIndex: 9999
+            }}>
+                <CircularProgress sx={{
+                    color: '#FFD700' // Matching your gold color theme
+                }}/>
+            </Box>
+        );
+    }
+
 
     return (
         <SecurityContext.Provider value={{

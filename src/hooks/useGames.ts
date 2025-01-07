@@ -14,7 +14,7 @@ export function useGames() {
         queryKey: ['games'],
         queryFn: fetchGames, // Fetch all games
         staleTime: 5 * 60 * 1000, // 5 minutes
-        refetchOnWindowFocus: false, // Prevent unnecessary refetches
+        refetchOnWindowFocus: true, // Prevent unnecessary refetches
     });
 }
 
@@ -35,7 +35,7 @@ export function useMyGames() {
         queryKey: ['purchasedGames', userId],
         queryFn: () => fetchPurchasedGames(userId),
         staleTime: 5 * 60 * 1000,
-        refetchOnWindowFocus: false,
+        refetchOnWindowFocus: true,
         enabled: isAuthenticated && !!userId,
     });
 }

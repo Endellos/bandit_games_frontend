@@ -16,10 +16,6 @@ export function useStripePayment() {
     const {mutateAsync: confirmPurchase} = useMutation({
         mutationFn: ({gameIds, paymentIntentId}: { gameIds: string[]; paymentIntentId: string }) =>
             confirmGamePurchase(gameIds, paymentIntentId),
-        onSuccess: () => {
-            queryClient.invalidateQueries({queryKey: ['purchasedGames']});
-            queryClient.invalidateQueries({queryKey: ['games']});
-        },
     });
 
     const processPayment = async (
@@ -56,6 +52,9 @@ export function useStripePayment() {
                     gameIds,
                     paymentIntentId: paymentIntent.id,
                 });
+
+                queryClient.invalidateQueries({queryKey: ['purchasedGames']});
+                queryClient.invalidateQueries({queryKey: ['games']});
 
                 return {success: true};
             }
