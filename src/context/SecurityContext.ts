@@ -13,6 +13,7 @@ export interface ISecurityContext {
     register: () => Promise<void>;
     getUserId: () => string | undefined;
     keycloak?: Keycloak;
+    isProfileComplete: boolean;
 }
 
 export default createContext<ISecurityContext>({
@@ -25,4 +26,5 @@ export default createContext<ISecurityContext>({
     register: async () => {
     },
     getUserId: () => undefined,
+    isProfileComplete: false,
 });

@@ -12,6 +12,34 @@ const token = getToken() || undefined;  // Convert null to undefined if no token
 addAccessTokenToAuthHeader(token); // Add the token to the default axios headers if it exists
 
 
+interface DemographicsData {
+    userId: string;
+    birthDate: string;
+    gender: string;
+    country: string;
+}
+
+export const updateUserDemographics = async (data: DemographicsData) => {
+    const token = getToken();
+    if (!token) {
+        throw new Error('No authorization token found');
+    }
+
+    await axios.put(
+        `${BACKEND_CORE_URL}/user/update-demographics`,
+        data,
+        {
+            headers: {Authorization: `Bearer ${token}`}
+        }
+    );
+    // Add a small delay to ensure backend processing
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    // Fetch and return the updated profile
+    return await fetchUserProfile(data.userId);
+};
+
+
 const fetchWithRetry = async (url: string, retries = 3, delay = 1000): Promise<any> => {
     for (let attempt = 0; attempt < retries; attempt++) {
         try {
@@ -25,7 +53,7 @@ const fetchWithRetry = async (url: string, retries = 3, delay = 1000): Promise<a
     }
 };
 
-export async function fetchUserProfile(userId: string) {
+export async function fetchUserProfile(userId: string | undefined) {
     try {
         return await fetchWithRetry(`${BACKEND_CORE_URL}/user/${userId}`, 3, 1000);
     } catch (error) {

@@ -6,6 +6,7 @@ import {registerUserWithBackend} from "./SendUserInfo.ts";
 import {addAccessTokenToAuthHeader, removeAccessTokenFromAuthHeader, storeToken} from "../services/auth.ts";
 import {useNavigate} from 'react-router-dom';
 import {Box, CircularProgress} from '@mui/material';
+import {useUserProfile} from "../hooks/useUserProfile.ts";
 
 
 interface IWithChildren {
@@ -38,6 +39,8 @@ export default function SecurityContextProvider({children}: IWithChildren) {
     );
     const [isInitialized, setIsInitialized] = useState(false);
     const navigate = useNavigate();
+    const {data: userProfile} = useUserProfile(loggedInUser?.userId);
+    const isProfileComplete: boolean = !!userProfile?.birthDate && !!userProfile?.country && !!userProfile?.gender;
 
 
     useEffect(() => {
@@ -45,10 +48,8 @@ export default function SecurityContextProvider({children}: IWithChildren) {
             try {
                 const authenticated = await keycloak.init({
                     onLoad: 'check-sso',
-                    // silentCheckSsoRedirectUri: window.location.origin + '/silent-check-sso.html',
                     checkLoginIframe: false, // Disable iframe checking
                     pkceMethod: 'S256', // Enable PKCE
-                    // enableLogging: true // Enable logging for debugging
                 });
 
                 if (authenticated) {
@@ -63,6 +64,12 @@ export default function SecurityContextProvider({children}: IWithChildren) {
                     const roles = tokenParsed?.realm_access?.roles || [];
 
                     setLoggedInUser({name, userId, roles});
+
+                    if (!isProfileComplete &&
+                        !location.pathname.includes('/profile') &&
+                        (location.pathname === '/' || location.pathname === '/profile')) {
+                        navigate('/profile');
+                    }
 
                     // Set up token refresh handling
                     keycloak.onTokenExpired = () => {
@@ -124,7 +131,7 @@ export default function SecurityContextProvider({children}: IWithChildren) {
         }, 60000); // Check every 30 seconds
 
         return () => clearInterval(refreshInterval);
-    }, []);
+    }, [isProfileComplete]);
 
 
     const logout = async (callback?: () => void) => {
@@ -191,7 +198,8 @@ export default function SecurityContextProvider({children}: IWithChildren) {
             logout,
             register,
             getUserId,
-            keycloak
+            keycloak,
+            isProfileComplete,
         }}>
             {children}
         </SecurityContext.Provider>
