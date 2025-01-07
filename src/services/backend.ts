@@ -10,7 +10,7 @@ const KEYCLOAK_URL: string = import.meta.env.VITE_KC_URL
 const token = getToken() || undefined;  // Convert null to undefined if no token exists
 addAccessTokenToAuthHeader(token); // Add the token to the default axios headers if it exists
 
-
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const fetchWithRetry = async (url: string, retries = 3, delay = 1000): Promise<any> => {
     for (let attempt = 0; attempt < retries; attempt++) {
         try {
@@ -26,7 +26,7 @@ const fetchWithRetry = async (url: string, retries = 3, delay = 1000): Promise<a
 
 export async function fetchUserProfile(userId: string) {
     try {
-        return await fetchWithRetry(`${BACKEND_CORE_URL}/user/${userId}`, 3, 1000);
+        return await fetchWithRetry(`${BACKEND_CORE_URL}/user/id/${userId}`, 3, 1000);
     } catch (error) {
         console.error('Failed to fetch user profile after retries:', error);
         throw error;
@@ -54,7 +54,7 @@ export const fetchPurchasedGames = async (userId: string | undefined): Promise<G
     if (!userId) throw new Error('User not authenticated');
 
     try {
-        const userResponse = await axios.get(`${BACKEND_CORE_URL}/user/${userId}`);
+        const userResponse = await axios.get(`${BACKEND_CORE_URL}/user/id/${userId}`);
         const userData = userResponse.data;
 
         const purchasedGameNames = Object.keys(userData.gameAchievements || {})
@@ -107,6 +107,7 @@ export const fetchKeycloakUserInfo = async () => {
 };
 
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const registerUserInBackend = async (keycloakUser: any) => {
     try {
         const payload = {
@@ -125,6 +126,7 @@ export const registerUserInBackend = async (keycloakUser: any) => {
     }
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const formatGameResponse = (game: any): Game => ({
     id: game.id,
     name: game.name,
