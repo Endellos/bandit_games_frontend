@@ -10,7 +10,7 @@ const useMatchFound = (client: any, isConnected: any,topic: string) => {
     useEffect(() => {
         if (matchUrl) {
             const timer = setTimeout(() => {
-                window.location.assign("https://gray-pond-06ad62603.4.azurestaticapps.net");
+                window.location.assign(matchUrl);
             }, 3000);
 
             return () => clearTimeout(timer);
