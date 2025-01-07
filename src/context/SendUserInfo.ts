@@ -15,7 +15,7 @@ interface UserRegistrationData {
 // Function to check if the user already exists in the backend
 async function checkIfUserExists(userId: string, accessToken: string): Promise<boolean> {
     try {
-        const response = await axios.get(`${BACKEND_CORE_URL}/user/${userId}`, {
+        const response = await axios.get(`${BACKEND_CORE_URL}/user/id/${userId}`, {
             headers: {
                 Authorization: `Bearer ${accessToken}`,
             },
