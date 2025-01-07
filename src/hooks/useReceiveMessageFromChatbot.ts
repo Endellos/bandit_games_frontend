@@ -10,11 +10,14 @@ const useReceiveMessageFromChatbot = (client: any, isConnected: boolean, playerI
 
         if(isConnected && client) {
             client.subscribe(`/user/${playerId}/chat`, (message: IMessage) => {
+
                 const data = JSON.parse(message.body);
-                setResponse(data);
+                setResponse(data.message);
+
             });
+            console.log(`Subscribed to chat topic: ${playerId}` );
         }
-    }, [isConnected, client]);
+    }, [isConnected, client,playerId]);
 
     return response
 };
