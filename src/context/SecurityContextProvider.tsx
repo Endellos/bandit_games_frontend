@@ -147,6 +147,7 @@ export default function SecurityContextProvider({children}: IWithChildren) {
         } catch (error) {
             console.error("Keycloak logout failed", error);
         }
+
     };
 
     const login = async () => {
