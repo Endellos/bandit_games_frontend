@@ -140,7 +140,7 @@ export default function SecurityContextProvider({children}: IWithChildren) {
             sessionStorage.removeItem('isAuthenticated');
             sessionStorage.removeItem('userData');
 
-            await keycloak.logout();
+            await keycloak.logout(import.meta.env.VITE_LOGOUT);
             setLoggedInUser(undefined);
             removeAccessTokenFromAuthHeader();
             if (callback) callback();
