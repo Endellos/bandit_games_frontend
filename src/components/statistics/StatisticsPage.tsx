@@ -51,7 +51,7 @@ const StatisticsPage = () => {
 
     const handleDownload = () => {
         if (statisticsToShow) {
-            downloadCSV(statisticsToShow, 'analytics-data.csv');
+            downloadCSV(statisticsToShow, filterValue + ' analytics-data.csv');
         }
     };
 
