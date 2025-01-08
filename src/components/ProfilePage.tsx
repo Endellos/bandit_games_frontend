@@ -30,10 +30,10 @@ import {
 import React, {useContext, useEffect, useState} from "react";
 import SecurityContext from "../context/SecurityContext.ts";
 import {countries} from "../model/Countries.ts";
-import Friend from "../model/Friend.ts";
 import Game from "../model/Game.ts";
 import playerAvatar from '../assets/player-avatar.png';
 import {useUpdateDemographics, useUserProfile} from "../hooks/useUserProfile.ts";
+import FriendsList from "./FriendList.tsx";
 
 export const ProfilePage = () => {
     const {loggedInUser, isProfileComplete} = useContext(SecurityContext); // Use SecurityContext to access the loggedInUser
@@ -97,36 +97,6 @@ export const ProfilePage = () => {
             ...prev,
             [name]: value,
         }));
-    };
-
-    const renderFriendsList = (friends: Friend[]) => {
-        return (
-            <Card sx={{backgroundColor: "#1f1f1f", color: "#fff"}}>
-                <CardHeader title="My Friends"/>
-                <Divider sx={{backgroundColor: "#444"}}/>
-                <CardContent>
-                    <List>
-                        {friends.map((friend) => (
-                            <ListItem key={friend.friendId}>
-                                <ListItemIcon>
-                                    <Avatar sx={{backgroundColor: "#444"}}>
-                                        {friend.username[0].toUpperCase()}
-                                    </Avatar>
-                                </ListItemIcon>
-                                <ListItemText
-                                    primary={friend.username}
-                                    secondary={`Rating: ${friend.rating} | Country: ${friend.country}`}
-                                    sx={{color: "#fff"}}
-                                />
-                                <Button variant="outlined" color="primary">
-                                    View Profile
-                                </Button>
-                            </ListItem>
-                        ))}
-                    </List>
-                </CardContent>
-            </Card>
-        );
     };
 
     if (!userData) {
@@ -413,10 +383,10 @@ export const ProfilePage = () => {
                         </Grid>
 
                         <Grid item xs={12} md={6}>
-                            {userData.friends && userData.friends.length > 0 &&
-                                renderFriendsList(userData.friends)}
-                            {/*{userData.gameAchievements &&*/}
-                            {/*    renderGameAchievements(userData.gameAchievements)}*/}
+                            <FriendsList
+                                friends={userData.friends}
+                                userId={loggedInUser?.userId || ''}
+                            />
                         </Grid>
                     </Grid>
                 </Box>
