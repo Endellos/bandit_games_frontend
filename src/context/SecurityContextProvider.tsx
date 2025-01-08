@@ -2,11 +2,11 @@ import {ReactNode, useEffect, useState} from 'react';
 import SecurityContext from './SecurityContext';
 import Keycloak from 'keycloak-js';
 import axios from "axios";
-import {registerUserWithBackend} from "../services/sendUserInfo.ts";
 import {addAccessTokenToAuthHeader, removeAccessTokenFromAuthHeader, storeToken} from "../services/auth.ts";
 import {useNavigate} from 'react-router-dom';
 import {Box, CircularProgress} from '@mui/material';
 import {useUserProfile} from "../hooks/useUserProfile.ts";
+import {registerUserWithBackend} from "../services/SendUserInfo.ts";
 
 
 interface IWithChildren {
