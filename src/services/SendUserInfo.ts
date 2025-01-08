@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {getToken} from '../services/auth.ts';
+import {getToken} from './auth.ts';
 import {KeycloakTokenParsed} from 'keycloak-js';
 
 const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL;

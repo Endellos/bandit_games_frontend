@@ -8,7 +8,7 @@ export interface RouteGuardProps {
 }
 
 function RouteGuard({children, allowedRoles = []}: RouteGuardProps) {
-    const {isAuthenticated, loggedInUser} = useContext(SecurityContext);
+    const {isAuthenticated, loggedInUser, isProfileComplete} = useContext(SecurityContext);
     console.log("Authenticated:", isAuthenticated());
     console.log("User roles:", loggedInUser?.roles);
     console.log("Allowed roles:", allowedRoles);
@@ -16,6 +16,12 @@ function RouteGuard({children, allowedRoles = []}: RouteGuardProps) {
         console.log("User not authenticated. Redirecting to /");
         return <Navigate to="/" replace/>;
     }
+
+    // Redirect users with incomplete profiles to the profile page
+    if (!isProfileComplete && window.location.pathname !== '/profile') {
+        return <Navigate to="/profile" replace/>;
+    }
+
 
     // Role-based access check
     const roles = loggedInUser?.roles || [];
