@@ -140,7 +140,7 @@ export default function SecurityContextProvider({children}: IWithChildren) {
             sessionStorage.removeItem('isAuthenticated');
             sessionStorage.removeItem('userData');
 
-            await keycloak.logout(import.meta.env.VITE_LOGOUT);
+            await keycloak.logout({redirectUri:'https://mango-sky-053dae803.4.azurestaticapps.net/'});
             setLoggedInUser(undefined);
             removeAccessTokenFromAuthHeader();
             if (callback) callback();
