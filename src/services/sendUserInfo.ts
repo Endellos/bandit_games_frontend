@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {getToken} from '../services/auth.ts';
+import {getToken} from './auth.ts';
 import {KeycloakTokenParsed} from 'keycloak-js';
 
 const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL;
@@ -15,7 +15,7 @@ interface UserRegistrationData {
 // Function to check if the user already exists in the backend
 async function checkIfUserExists(userId: string, accessToken: string): Promise<boolean> {
     try {
-        const response = await axios.get(`${BACKEND_CORE_URL}/user/${userId}`, {
+        const response = await axios.get(`${BACKEND_CORE_URL}/user/id/${userId}`, {
             headers: {
                 Authorization: `Bearer ${accessToken}`,
             },
