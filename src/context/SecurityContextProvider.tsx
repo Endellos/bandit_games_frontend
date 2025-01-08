@@ -47,7 +47,6 @@
             const initializeKeycloak = async () => {
                 try {
 
-
                     const authenticated = await keycloak.init({
                         onLoad: 'check-sso',
                         checkLoginIframe: false, // Disable iframe checking
