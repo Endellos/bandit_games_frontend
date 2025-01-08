@@ -183,6 +183,7 @@ export const addGameToLibrary = async (gameId: string, userId: string | undefine
         console.error('Failed to add game to user library:', error);
         throw new Error('Failed to add game to library.');
     }
+
 };
 
 // Create a payment intent for purchasing games
