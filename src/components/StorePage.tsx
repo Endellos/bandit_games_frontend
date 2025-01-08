@@ -109,13 +109,13 @@ const StorePage = () => {
                 ) : (
                     <Typography
                         variant="h6"
-                        color="textSecondary"
                         sx={{
                             textAlign: "center",
                             marginTop: "50px",
+                            color:"white",
                         }}
                     >
-                        There are no games for you to buy.
+                        There are no games for you to buy right now.
                     </Typography>
                 )}
             </Box>
