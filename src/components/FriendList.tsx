@@ -33,6 +33,7 @@ export const FriendsList = ({friends, userId}: { friends: Friend[], userId: stri
 
                 {/* Show friends list if there are friends */}
                 {friends && friends.length > 0 ? (
+
                     <List>
                         {friends.map((friend) => (
                             <ListItem key={friend.friendId}>
@@ -43,8 +44,25 @@ export const FriendsList = ({friends, userId}: { friends: Friend[], userId: stri
                                 </ListItemIcon>
                                 <ListItemText
                                     primary={friend.username}
-                                    secondary={`Rating: ${friend.rating} | Country: ${friend.country}`}
-                                    sx={{color: "#fff"}}
+                                    secondary={
+                                        <Typography
+                                            component="span"
+                                            sx={{
+                                                color: '#e0e0e0',
+                                                '& span': {
+                                                    color: '#90caf9',
+                                                    marginLeft: '4px',
+                                                    marginRight: '4px'
+                                                }
+                                            }}
+                                        >
+                                            Rating: <span>{friend.rating}</span> |
+                                            Country: <span>{friend.country}</span>
+                                        </Typography>
+                                    }
+                                    primaryTypographyProps={{
+                                        color: "#fff"
+                                    }}
                                 />
                                 <Button
                                     variant="outlined"
@@ -62,7 +80,6 @@ export const FriendsList = ({friends, userId}: { friends: Friend[], userId: stri
                         ))}
                     </List>
                 ) : (
-                    // Show empty state message when no friends
                     <Box sx={{
                         textAlign: 'center',
                         py: 3,
