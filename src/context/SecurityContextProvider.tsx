@@ -144,6 +144,7 @@ export default function SecurityContextProvider({children}: IWithChildren) {
             setLoggedInUser(undefined);
             removeAccessTokenFromAuthHeader();
             if (callback) callback();
+
         } catch (error) {
             console.error("Keycloak logout failed", error);
         }
