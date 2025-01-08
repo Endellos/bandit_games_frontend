@@ -51,7 +51,6 @@
                     const authenticated = await keycloak.init({
                         onLoad: 'check-sso',
                         checkLoginIframe: false, // Disable iframe checking
-                        redirectUri: window.location.href,
                         pkceMethod: 'S256', // Enable PKCE
                     });
 
