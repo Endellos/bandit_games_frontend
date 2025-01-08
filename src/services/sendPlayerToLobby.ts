@@ -1,5 +1,4 @@
 import axios from "axios";
-
 const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL;
 
 export async function sendPlayerToLobby(playerId: string | undefined, gameId: string) {
