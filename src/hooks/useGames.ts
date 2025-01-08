@@ -1,6 +1,12 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import Game from "../model/Game"; // Adjust the import path as needed
-import {fetchGameById, fetchGames, fetchPurchasedGames, uploadGameMetadata} from "../services/backend";
+import {
+    fetchGameById,
+    fetchGames,
+    fetchPurchasedGames,
+    uploadAchievements,
+    uploadGameMetadata
+} from "../services/backend";
 import {useAuth} from "./useAuth.ts";
 
 export function useGames() {
@@ -8,7 +14,7 @@ export function useGames() {
         queryKey: ['games'],
         queryFn: fetchGames, // Fetch all games
         staleTime: 5 * 60 * 1000, // 5 minutes
-        refetchOnWindowFocus: false, // Prevent unnecessary refetches
+        refetchOnWindowFocus: true, // Prevent unnecessary refetches
     });
 }
 
@@ -29,7 +35,7 @@ export function useMyGames() {
         queryKey: ['purchasedGames', userId],
         queryFn: () => fetchPurchasedGames(userId),
         staleTime: 5 * 60 * 1000,
-        refetchOnWindowFocus: false,
+        refetchOnWindowFocus: true,
         enabled: isAuthenticated && !!userId,
     });
 }
@@ -44,6 +50,15 @@ export function useUploadGame() {
         },
         onError: (error) => {
             console.error("Error uploading game:", error);
+        },
+    });
+}
+
+export function useUploadAchievements() {
+    return useMutation({
+        mutationFn: uploadAchievements,
+        onError: (error) => {
+            console.error("Error uploading achievements:", error);
         },
     });
 }

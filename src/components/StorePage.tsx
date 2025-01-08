@@ -1,6 +1,6 @@
 import {Box, CircularProgress, Drawer, Fab, Typography} from "@mui/material";
 import {GameCard} from "./GameCard.tsx";
-import {useGames} from "../hooks/useGames";
+import {useGames, useMyGames} from "../hooks/useGames";
 import {useState} from "react";
 import {Cart} from "./Cart.tsx";
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
@@ -8,9 +8,10 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 
 const StorePage = () => {
     const {data: games, isLoading, isError, error} = useGames();
+    const {data: purchasedGames, isLoading: isLoadingPurchasedGames} = useMyGames(); // Fetch purchased games
     const [isCartOpen, setCartOpen] = useState(false); // State for controlling drawer visibility
 
-    if (isLoading) {
+    if (isLoading || isLoadingPurchasedGames) {
         return (
             <Box
                 sx={{
@@ -43,6 +44,11 @@ const StorePage = () => {
             </Box>
         );
     }
+
+    // Filter out purchased games
+    const filteredGames = games?.filter(
+        (game) => !purchasedGames?.some((purchasedGame) => purchasedGame.id === game.id)
+    );
 
     return (
         <Box style={{
@@ -97,7 +103,7 @@ const StorePage = () => {
                 maxWidth: "1200px",
                 width: "100%",
             }}>
-                {games?.map((game) => (
+                {filteredGames?.map((game) => (
                     <GameCard game={game} key={game.id} setCartVisible={setCartOpen}/>
                 ))}
             </Box>

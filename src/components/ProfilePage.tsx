@@ -29,22 +29,17 @@ import {
 // import Grid from "@mui/material/Unstable_Grid2";
 import React, {useContext, useEffect, useState} from "react";
 import SecurityContext from "../context/SecurityContext.ts";
-import axios from "axios";
-import {getToken} from "../services/auth.ts";
 import {countries} from "../model/Countries.ts";
-import {fetchUserProfile} from "../services/backend.ts";
-import Friend from "../model/Friend.ts";
-import UserData from "../model/UserData.ts";
 import Game from "../model/Game.ts";
 import playerAvatar from '../assets/player-avatar.png';
-
-
-const BACKEND_CORE_URL: string = import.meta.env.VITE_BACKEND_URL;
-
+import {useUpdateDemographics, useUserProfile} from "../hooks/useUserProfile.ts";
+import FriendsList from "./FriendList.tsx";
 
 export const ProfilePage = () => {
-    const {loggedInUser} = useContext(SecurityContext); // Use SecurityContext to access the loggedInUser
-    const [isProfileComplete, setIsProfileComplete] = useState<boolean>(false);
+    const {loggedInUser, isProfileComplete} = useContext(SecurityContext); // Use SecurityContext to access the loggedInUser
+    const {data: userData} = useUserProfile(loggedInUser?.userId);
+    const {updateDemographics} = useUpdateDemographics();
+
     const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
     const [formData, setFormData] = useState({
         firstName: "",
@@ -54,78 +49,43 @@ export const ProfilePage = () => {
         location: "",
     });
 
-    const [userData, setUserData] = useState<UserData | null>(null); // Holds the full user profile data
-
-
     useEffect(() => {
-        const fetchProfile = async () => {
-            if (!loggedInUser?.userId) return;
+        if (userData) {
+            setFormData({
+                firstName: userData.firstName || "",
+                lastName: userData.lastName || "",
+                birthday: userData.birthDate || "",
+                gender: userData.gender || "",
+                location: userData.country || "",
+            });
+            setIsFormOpen(!isProfileComplete);
+        }
+    }, [userData, isProfileComplete]);
 
-            try {
-                // Fetch user profile
-                const user = await fetchUserProfile(loggedInUser.userId);
-
-                const isIncomplete =
-                    !user.birthDate || !user.gender || !user.country;
-
-                setIsProfileComplete(!isIncomplete);
-
-                setFormData({
-                    firstName: user.firstName || "",
-                    lastName: user.lastName || "",
-                    birthday: user.birthDate || "", // Handle null safely
-                    gender: user.gender || "", // Handle null safely
-                    location: user.country || "", // Handle null safely
-                });
-
-                setIsFormOpen(isIncomplete); // True if the profile is incomplete
-                setUserData(user); // StorePage full user data for dynamic rendering
-            } catch (error) {
-                console.error("Error fetching user profile:", error);
-            }
-        };
-
-        fetchProfile().then(r => console.log("ProfilePage fetched successfully!" + r));
-    }, [loggedInUser]);
-
-
-    const handleFormSubmit = () => {
+    const handleFormSubmit = async () => {
         const {birthday, gender, location} = formData;
 
+        if (!loggedInUser?.userId) {
+            alert("User ID not found.");
+            return;
+        }
         if (!birthday || !gender || !location) {
             alert("Please fill all required fields.");
             return;
         }
-
-        const accessToken = getToken();
-        if (!accessToken) {
-            alert("Authentication token is missing. Please log in again.");
-            return;
-        }
-
-        axios
-            .put(
-                `${BACKEND_CORE_URL}/user/update-demographics`,
-                {
-                    userId: loggedInUser?.userId,
-                    birthDate: birthday,
-                    gender,
-                    country: location,
-                },
-                {
-                    headers: {Authorization: `Bearer ${accessToken}`},
-                }
-            )
-            .then(() => {
-                // Mark profile as complete and close form
-                setIsProfileComplete(true);
-                setIsFormOpen(false);
-                alert("ProfilePage updated successfully!");
-            })
-            .catch((error) => {
-                console.error("Error updating profile:", error.response?.data || error.message);
-                alert("Failed to update profile. Please try again.");
+        try {
+            await updateDemographics({
+                userId: loggedInUser.userId,
+                birthDate: birthday,
+                gender,
+                country: location
             });
+
+            setIsFormOpen(false);
+            alert("Profile updated successfully!");
+        } catch (error) {
+            alert("Failed to update profile. Please try again." + error);
+        }
     };
 
 
@@ -137,36 +97,6 @@ export const ProfilePage = () => {
             ...prev,
             [name]: value,
         }));
-    };
-    
-    const renderFriendsList = (friends: Friend[]) => {
-        return (
-            <Card sx={{backgroundColor: "#1f1f1f", color: "#fff"}}>
-                <CardHeader title="My Friends"/>
-                <Divider sx={{backgroundColor: "#444"}}/>
-                <CardContent>
-                    <List>
-                        {friends.map((friend) => (
-                            <ListItem key={friend.friendId}>
-                                <ListItemIcon>
-                                    <Avatar sx={{backgroundColor: "#444"}}>
-                                        {friend.username[0].toUpperCase()}
-                                    </Avatar>
-                                </ListItemIcon>
-                                <ListItemText
-                                    primary={friend.username}
-                                    secondary={`Rating: ${friend.rating} | Country: ${friend.country}`}
-                                    sx={{color: "#fff"}}
-                                />
-                                <Button variant="outlined" color="primary">
-                                    View Profile
-                                </Button>
-                            </ListItem>
-                        ))}
-                    </List>
-                </CardContent>
-            </Card>
-        );
     };
 
     if (!userData) {
@@ -453,10 +383,10 @@ export const ProfilePage = () => {
                         </Grid>
 
                         <Grid item xs={12} md={6}>
-                            {userData.friends && userData.friends.length > 0 &&
-                                renderFriendsList(userData.friends)}
-                            {/*{userData.gameAchievements &&*/}
-                            {/*    renderGameAchievements(userData.gameAchievements)}*/}
+                            <FriendsList
+                                friends={userData.friends}
+                                userId={loggedInUser?.userId || ''}
+                            />
                         </Grid>
                     </Grid>
                 </Box>

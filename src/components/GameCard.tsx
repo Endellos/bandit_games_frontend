@@ -13,7 +13,7 @@ import {
     Divider,
     Typography,
 } from "@mui/material";
-import {useNavigate} from "react-router-dom";
+// import {useNavigate} from "react-router-dom";
 import Game from "../model/Game.ts";
 import {useGame} from "../hooks/useGames";
 import {getGameImage} from "../utils/gameImageMapping.ts";
@@ -47,16 +47,16 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
     const [openCartDialog, setOpenCartDialog] = useState(false);
     const {data: gameDetails, isLoading} = useGame(game.id);
     const {cart, addToCart} = useCart(); // Use the cart context
-    const navigate = useNavigate();
+    // const navigate = useNavigate();
     const gameImage = getGameImage(game.name);
     const isInCart = cart.some((item) => item.id === game.id);
     const {handlePlayNow, showPopup, setShowPopup} = usePlayNow(game.id);
     const [showPlayWithFriendsPopUp, setShowPlayWithFriendsPopUp] = useState(false);
     const {mutateAsync} = useLeaveLobby(loggedInUser?.userId || "");
     const {mutate, data: friends} = useFriendsToPlayWith(loggedInUser?.userId || "", game.id);
-    const handleCardClick = () => {
-        navigate(`/store/${game.name}`);
-    };
+    // const handleCardClick = () => {
+    //     navigate(`/store/${game.name}`);
+    // };
 
 
     useEffect(() => {
@@ -82,7 +82,7 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
         await mutateAsync();
     }
 
-    const handlePlayWithFriendsPopUpClose = async () =>{
+    const handlePlayWithFriendsPopUpClose = async () => {
         setShowPlayWithFriendsPopUp(false);
     }
 
@@ -108,7 +108,7 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
         <>
             {/* Card */}
             <Card
-                onClick={context === 'store' ? handleCardClick : undefined}
+                // onClick={context === 'store' ? handleCardClick : undefined}
                 sx={{
                     flex: "0 0 300px",
                     maxWidth: "300px",
@@ -224,7 +224,9 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                             >
                                 Play with Friends
                             </Button>
-                            <ListOfFriendsPopUp open={showPlayWithFriendsPopUp} onClose={() => handlePlayWithFriendsPopUpClose()} friends={friends} gameId={game.id} ></ListOfFriendsPopUp>
+                            <ListOfFriendsPopUp open={showPlayWithFriendsPopUp}
+                                                onClose={() => handlePlayWithFriendsPopUpClose()} friends={friends}
+                                                gameId={game.id}></ListOfFriendsPopUp>
                             <Button
                                 size="medium"
                                 variant="outlined"
@@ -428,8 +430,6 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                     </Button>
                 </DialogActions>
             </Dialog>
-
-
         </>
     );
 };

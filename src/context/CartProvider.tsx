@@ -19,8 +19,12 @@ export const CartProvider = ({children}: CartProviderProps) => {
         setCart(cart.filter((item) => item.id !== gameId));
     };
 
+    const clearCart = () => {
+        setCart([]); // Clears all items from the cart
+    };
+
     return (
-        <CartContext.Provider value={{cart, addToCart, removeFromCart}}>
+        <CartContext.Provider value={{cart, addToCart, removeFromCart, clearCart}}>
             {children}
         </CartContext.Provider>
     );
