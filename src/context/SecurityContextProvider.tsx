@@ -47,16 +47,11 @@
             const initializeKeycloak = async () => {
                 try {
 
-                    const storedAuth = sessionStorage.getItem('isAuthenticated');
-                    const storedUserData = sessionStorage.getItem('userData');
-
-                    if (storedAuth === 'true' && storedUserData) {
-                        return;
-                    }
 
                     const authenticated = await keycloak.init({
                         onLoad: 'check-sso',
                         checkLoginIframe: false, // Disable iframe checking
+                        redirectUri: window.location.href,
                         pkceMethod: 'S256', // Enable PKCE
                     });
 
