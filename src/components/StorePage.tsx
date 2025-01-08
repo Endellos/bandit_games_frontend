@@ -5,7 +5,6 @@ import {useState} from "react";
 import {Cart} from "./Cart.tsx";
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 
-
 const StorePage = () => {
     const {data: games, isLoading, isError, error} = useGames();
     const {data: purchasedGames, isLoading: isLoadingPurchasedGames} = useMyGames(); // Fetch purchased games
@@ -103,9 +102,22 @@ const StorePage = () => {
                 maxWidth: "1200px",
                 width: "100%",
             }}>
-                {filteredGames?.map((game) => (
-                    <GameCard game={game} key={game.id} setCartVisible={setCartOpen}/>
-                ))}
+                {filteredGames && filteredGames.length > 0 ? (
+                    filteredGames.map((game) => (
+                        <GameCard game={game} key={game.id} setCartVisible={setCartOpen}/>
+                    ))
+                ) : (
+                    <Typography
+                        variant="h6"
+                        color="textSecondary"
+                        sx={{
+                            textAlign: "center",
+                            marginTop: "50px",
+                        }}
+                    >
+                        There are no games for you to buy.
+                    </Typography>
+                )}
             </Box>
         </Box>
     );
