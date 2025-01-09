@@ -3,16 +3,12 @@ import {useCart} from "../hooks/useCart";
 import {CartItem} from "../context/CartContext";
 import PaymentIcon from '@mui/icons-material/Payment';
 import {useState} from 'react';
-import {loadStripe} from '@stripe/stripe-js';
 import {Elements} from '@stripe/react-stripe-js';
 import {StripePaymentForm} from "./StripePaymentForm.tsx";
 import {useNavigate} from 'react-router-dom';
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-
-
-// Initialize stripe outside of component to avoid recreating it
-const stripePromise = loadStripe('pk_test_51QeB1CAVidmKrgyT2qgZEVku91jGawIw3yLsG5e97q7c4BeqS3y1v4kCoXKU64JBYuFLETQ767dcMILBGpUM2Psp00DruV2fT3');
+import {stripePromise} from "../services/game/stripeService.ts"; // Typo in import path
 
 // Using CartItem type from context
 
