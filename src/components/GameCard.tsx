@@ -48,17 +48,12 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
     const [openCartDialog, setOpenCartDialog] = useState(false);
     const {data: gameDetails, isLoading} = useGame(game.id);
     const {cart, addToCart} = useCart(); // Use the cart context
-    // const navigate = useNavigate();
     const gameImage = getGameImage(game.name);
     const isInCart = cart.some((item) => item.id === game.id);
     const {handlePlayNow, showPopup, setShowPopup} = usePlayNow(game.id);
     const [showPlayWithFriendsPopUp, setShowPlayWithFriendsPopUp] = useState(false);
     const {mutateAsync} = useLeaveLobby(loggedInUser?.userId || "");
     const {mutate, data: friends} = useFriendsToPlayWith(loggedInUser?.userId || "", game.id);
-    // const handleCardClick = () => {
-    //     navigate(`/store/${game.name}`);
-    // };
-
 
     useEffect(() => {
         if (loggedInUser?.userId && game.id) {

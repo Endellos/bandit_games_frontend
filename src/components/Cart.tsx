@@ -10,7 +10,6 @@ import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import {stripePromise} from "../services/game/stripeService.ts"; // Typo in import path
 
-// Using CartItem type from context
 
 export const Cart = () => {
     const {cart, removeFromCart, clearCart} = useCart();

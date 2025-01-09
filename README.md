@@ -1,12 +1,15 @@
 # Bandit Online Games - Frontend Documentation
 
 Welcome to the frontend documentation for the **Bandit Online Games** platform. This guide focuses on the **Player Role
-**, detailing all the features, pages, and interactions available. The platform provides a seamless experience for
-browsing, purchasing, and playing games.
+** and **Admin Role**, detailing all the features, pages, and interactions available. The platform provides a seamless
+experience for browsing, purchasing, and playing games, as well as administrative controls for managing game content and
+player analytics.
 
 ---
 
-## Table of Contents for Player Role
+## Table of Contents
+
+### Player Role
 
 - [Overview](#overview)
 - [Game Store](#game-store)
@@ -24,18 +27,27 @@ browsing, purchasing, and playing games.
     - Mandatory Profile Setup
 - [Chatbot Interaction](#chatbot-interaction)
 
-Additional sections, such as admin role features, will be added as development progresses.
+### Admin Role
+
+- [Add New Game](#add-new-game)
+- [Game Achievements Management](#game-achievements-management)
+- [Statistics](#statistics)
+- [Analytics](#analytics)
+- [Predictions](#predictions)
 
 ---
 
 ## Overview
 
 The **Player Role** in Bandit Online Games allows users to browse available games, make purchases, and play online with
-friends or random players. All features are designed to provide an engaging and intuitive gaming experience.
+friends or random players. The **Admin Role** provides tools for managing game content, tracking player activities, and
+analyzing platform usage data.
 
 ---
 
 ## Game Store
+
+![Store](./src/assets/store.png)
 
 ### Purpose
 
@@ -53,12 +65,17 @@ and add their favorite games to the cart.
 
 #### Add to Cart
 
+![Add To Cart](./src/assets/addToCart.png)
+![Purchase Games](./src/assets/purchaseGames.png)
+
 1. Click the **Add to Cart** button below a game card to add the game to your shopping cart.
 2. Once added, a confirmation popup appears with options to:
     - **Continue Shopping**
     - **View My Cart**
 
 #### Info Popups
+
+![Info Popup](./src/assets/infoPopup.png)
 
 1. Click the **Info** button below a game card to view detailed information about the game.
     - Details include:
@@ -71,6 +88,8 @@ and add their favorite games to the cart.
 
 #### Purchasing Games
 
+![Payment](./src/assets/payment.png)
+
 1. Open your cart by clicking **View My Cart**.
 2. Review the items and click **Proceed to Payment**.
 3. Enter your payment details and click **Pay** to complete the purchase.
@@ -81,6 +100,8 @@ and add their favorite games to the cart.
 
 ## My Games
 
+![My Games](./src/assets/myGames.png)
+
 ### Purpose
 
 The My Games page lists all the games purchased by the player. Players can start a game, invite friends, or view game
@@ -90,12 +111,16 @@ details from this page.
 
 #### Play Now
 
+![Play Now](./src/assets/playNow.png)
+
 1. Click **Play Now** on a game card to start the game immediately.
 2. A popup displays "Waiting in the Lobby" while the system searches for other players.
 3. Once a match is found, the game starts automatically.
 4. To cancel matchmaking, click the **Leave Lobby** button in the popup.
 
 #### Play with Friends
+
+![Play With Friends](./src/assets/playWithFriends.png)
 
 1. Click **Play with Friends** on a game card to invite friends to play.
 2. A popup displays your friend list. Select a friend to send an invitation.
@@ -110,6 +135,8 @@ details from this page.
 ---
 
 ## Profile Page
+
+![Profile](./src/assets/profile.png)
 
 ### Purpose
 
@@ -144,6 +171,8 @@ friends.
 
 #### Mandatory Profile Setup
 
+![Demographic Popup](./src/assets/demographicPopup.png)
+
 1. First-time users must fill out a profile setup popup to proceed:
     - Gender
     - Country
@@ -153,6 +182,8 @@ friends.
 ---
 
 ## Chatbot Interaction
+
+![Chatbot](./src/assets/chatbot.png)
 
 ### Purpose
 
@@ -167,6 +198,91 @@ The chatbot provides an interactive way for players to ask questions and get hel
 
 ---
 
-This document will be updated as new features are developed for the **Player Role**, including future enhancements and
-admin role capabilities. Stay tuned for further updates!
+## Admin Role
+
+### Add New Game
+
+![Add Game](./src/assets/addGame.png)
+
+### Purpose
+
+Allows admins to add new games to the platform.
+
+### Key Features
+
+1. Fill in the following fields:
+    - Price (€)
+    - Release Date
+    - Age Limit
+    - Game URL
+    - Rating (out of 5)
+2. Add Game Achievements:
+    - Upload a JSON file containing achievements.
+3. Click the **Add Game** button to save the game to the platform.
+
+---
+
+### Game Achievements Management
+
+![Add Achievement](./src/assets/addAchievement.png)
+
+### Purpose
+
+Admins can manage the achievements for games on the platform.
+
+### Key Features
+
+1. Upload or modify achievement data using JSON files.
+2. Update existing game achievements as required.
+
+---
+
+### Statistics
+
+### Purpose
+
+Provides real-time data about player activities and game performance.
+
+### Key Features
+
+1. Displays overall statistics:
+    - Total Moves
+    - Total Wins and Losses
+    - Total Time Played (Minutes)
+2. Allows filtering by:
+    - Country
+    - Age
+    - Game Name
+    - Gender
+
+---
+
+### Analytics
+
+### Purpose
+
+Visualize platform data to track trends and performance.
+
+### Key Features
+
+1. **Top 5 Played Games**: Displays the most popular games on the platform.
+2. **Top Players Per Game**: Lists the top-performing players for each game.
+
+---
+
+### Predictions
+
+### Purpose
+
+Utilizes player and game data to generate insights and forecasts.
+
+### Key Features
+
+1. Predicts future trends in game popularity and player activity.
+2. Provides suggestions for platform improvements based on predictive analytics.
+
+---
+
+This document will be updated as new features are developed for both **Player Role** and **Admin Role**. Stay tuned for
+further updates!
 
