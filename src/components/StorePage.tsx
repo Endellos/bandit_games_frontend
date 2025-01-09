@@ -1,14 +1,17 @@
-import {Box, CircularProgress, Drawer, Fab, Typography} from "@mui/material";
+import {Box, Button, CircularProgress, Drawer, Fab, Typography} from "@mui/material";
 import {GameCard} from "./GameCard.tsx";
 import {useGames, useMyGames} from "../hooks/useGames";
 import {useState} from "react";
 import {Cart} from "./Cart.tsx";
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import {useNavigate} from "react-router-dom";
 
 const StorePage = () => {
     const {data: games, isLoading, isError, error} = useGames();
     const {data: purchasedGames, isLoading: isLoadingPurchasedGames} = useMyGames(); // Fetch purchased games
     const [isCartOpen, setCartOpen] = useState(false); // State for controlling drawer visibility
+    const navigate = useNavigate();
 
     if (isLoading || isLoadingPurchasedGames) {
         return (
@@ -107,16 +110,70 @@ const StorePage = () => {
                         <GameCard game={game} key={game.id} setCartVisible={setCartOpen}/>
                     ))
                 ) : (
-                    <Typography
-                        variant="h6"
+                    <Box
                         sx={{
-                            textAlign: "center",
-                            marginTop: "50px",
-                            color:"white",
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: 3,
+                            textAlign: 'center',
+                            padding: 4,
+                            color: 'white'
                         }}
                     >
-                        There are no games for you to buy right now.
-                    </Typography>
+                        {/* Trophy icon for achievement */}
+                        <EmojiEventsIcon sx={{
+                            fontSize: 80,
+                            color: '#FFD700',  // Gold color
+                            animation: 'shine 2s infinite',
+                            '@keyframes shine': {
+                                '0%': {opacity: 0.8},
+                                '50%': {opacity: 1},
+                                '100%': {opacity: 0.8}
+                            }
+                        }}/>
+
+                        <Typography variant="h4" sx={{fontWeight: 'bold'}}>
+                            🎮 Game Master Achievement Unlocked! 🏆
+                        </Typography>
+
+                        <Typography variant="h6" sx={{color: '#CCCCCC'}}>
+                            Wow! You've collected all our games!
+                        </Typography>
+
+                        <Typography
+                            variant="body1"
+                            sx={{
+                                maxWidth: '600px',
+                                color: '#999999',
+                                marginTop: 1
+                            }}
+                        >
+                            Your game library is complete! Take a moment to bask in your legendary status while we craft
+                            new adventures for you. Check back soon for new releases!
+                        </Typography>
+
+                        {/* Button to view collection */}
+                        <Button
+                            variant="contained"
+                            onClick={() => navigate('/my-games')}
+                            sx={{
+                                marginTop: 2,
+                                borderRadius: 2,
+                                padding: '10px 20px',
+                                textTransform: 'none',
+                                fontSize: '1.1rem',
+                                backgroundColor: '#FFD700',  // Match the trophy color
+                                color: '#000000',           // Black text for contrast
+                                '&:hover': {
+                                    backgroundColor: '#E5C100',  // Slightly darker gold on hover
+                                }
+                            }}
+                        >
+                            View My Collection
+                        </Button>
+                    </Box>
                 )}
             </Box>
         </Box>

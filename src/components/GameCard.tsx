@@ -115,7 +115,7 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                     minWidth: "300px",
                     margin: "20px",
                     padding: "20px",
-                    boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+                    boxShadow: "0 4px 15px rgba(255, 215, 0, 0.1)",
                     borderRadius: "20px",
                     textAlign: "center",
                     display: "flex",
@@ -123,7 +123,14 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                     justifyContent: "space-between",
                     alignItems: "center",
                     cursor: "pointer",
-                    backgroundColor: "#fff",
+                    backgroundColor: "#2A2A2A",  // Lighter dark shade
+                    border: "1px solid rgba(255, 215, 0, 0.15)", // Subtle gold border
+                    transition: "all 0.3s ease",
+                    '&:hover': {
+                        transform: "translateY(-5px)",
+                        boxShadow: "0 8px 20px rgba(255, 215, 0, 0.2)", // Enhanced gold glow on hover
+                        backgroundColor: "#2A2A2A"  // Slightly lighter on hover
+                    }
                 }}
             >
                 <CardMedia
@@ -144,11 +151,11 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                     alignItems: "center",
                     padding: "10px 0",
                 }}>
-                    <Typography gutterBottom variant="h5" component="div">
+                    <Typography gutterBottom variant="h5" component="div" sx={{color: '#FFD700'}}>
                         {game.name}
                     </Typography>
                     {context === 'store' && (
-                        <Typography variant="h6" color="text.secondary">
+                        <Typography variant="h6" sx={{color: '#E5C100'}}>
                             {game.price}
                         </Typography>
                     )}
@@ -173,9 +180,15 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                                     width: "80%",
                                     maxWidth: "250px",
                                     height: "45px",
-                                    display: "flex",
-                                    justifyContent: "center",
-                                    alignItems: "center",
+                                    backgroundColor: '#FFD700',
+                                    color: '#000000',
+                                    '&:hover': {
+                                        backgroundColor: '#E5C100',
+                                    },
+                                    '&.Mui-disabled': {
+                                        backgroundColor: '#4A4A4A',
+                                        color: '#888888'
+                                    }
                                 }}
                             >
                                 {isInCart ? "In Cart" : "Add to Cart"}
@@ -190,6 +203,13 @@ export const GameCard = ({game, context = 'store', setCartVisible}: GameCardProp
                                     width: "80%",
                                     maxWidth: "250px",
                                     height: "45px",
+                                    borderColor: '#FFD700',
+                                    color: '#FFD700',
+                                    '&:hover': {
+                                        borderColor: '#E5C100',
+                                        color: '#E5C100',
+                                        backgroundColor: 'rgba(255, 215, 0, 0.1)'
+                                    }
                                 }}
                             >
                                 Info
