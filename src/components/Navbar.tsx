@@ -3,6 +3,7 @@ import {useNavigate} from "react-router-dom";
 import {AppBar, Avatar, Box, Button, IconButton, Menu, MenuItem, Toolbar, Typography} from "@mui/material";
 import SecurityContext from "../context/SecurityContext.ts";
 import logo from '../assets/logo.png';
+import LogoutIcon from '@mui/icons-material/Logout';
 
 const Navbar = () => {
     const navigate = useNavigate();
@@ -20,6 +21,29 @@ const Navbar = () => {
     const handleMenuClose = () => {
         setAnchorEl(null);
     };
+
+    const navButtonStyle = (path: string) => ({
+        fontSize: "1.1rem",
+        color: '#FFD700',
+        padding: '8px 16px',
+        position: 'relative', // For absolute positioning of pseudo-element
+        '&:after': {
+            content: '""',
+            position: 'absolute',
+            bottom: '-4px', // Adjust distance from text
+            left: 0,
+            width: '100%',
+            height: '3px', // Thicker line
+            backgroundColor: location.pathname === path ? '#FFD700' : 'transparent',
+            boxShadow: location.pathname === path ? '0 0 8px #FFD700' : 'none', // Add glow effect
+            transition: 'all 0.3s ease'
+        },
+        '&:hover': {
+            backgroundColor: 'rgba(255, 215, 0, 0.1)',
+            transform: 'translateY(-2px)',
+            transition: 'all 0.2s ease'
+        }
+    });
 
     return (
         <AppBar position="fixed" color="primary" elevation={5} sx={{
@@ -39,7 +63,7 @@ const Navbar = () => {
                 </IconButton>
 
                 {/* Title */}
-                <Typography variant="h6" component="div" sx={{
+                <Typography variant="h4" component="div" sx={{
                     flexGrow: 1,
                     fontWeight: "bold",
                     letterSpacing: "1px",
@@ -52,33 +76,39 @@ const Navbar = () => {
                 <Box sx={{display: "flex", gap: 2}}>
                     {loggedInUser ? (
                         <>
-                            <Button color="inherit" onClick={() => navigate("/store")}>
+                            <Button color="inherit" onClick={() => navigate("/store")} sx={navButtonStyle("/store")}>
                                 Game Store
                             </Button>
                             {hasRole("normal-player") && !hasRole("admin") && (
-                                <Button color="inherit" onClick={() => navigate("/my-games")}>
+                                <Button color="inherit" onClick={() => navigate("/my-games")}
+                                        sx={navButtonStyle("/my-games")}>
                                     My Games
                                 </Button>
                             )}
 
                             {hasRole("normal-player") && !hasRole("admin") && (
-                                <Button color="inherit" onClick={() => navigate("/profile")}>
+                                <Button color="inherit" onClick={() => navigate("/profile")}
+                                        sx={navButtonStyle("/profile")}>
                                     My Profile
                                 </Button>
                             )}
 
                             {hasRole("admin") && (
                                 <>
-                                    <Button color="inherit" onClick={() => navigate("/statistics")}>
+                                    <Button color="inherit" onClick={() => navigate("/statistics")}
+                                            sx={navButtonStyle("/statistics")}>
                                         Statistics
                                     </Button>
-                                    <Button color="inherit" onClick={() => navigate("/analytics")}>
+                                    <Button color="inherit" onClick={() => navigate("/analytics")}
+                                            sx={navButtonStyle("/analytics")}>
                                         Analytics
                                     </Button>
-                                    <Button color="inherit" onClick={() => navigate("/predictions")}>
+                                    <Button color="inherit" onClick={() => navigate("/predictions")}
+                                            sx={navButtonStyle("/predictions")}>
                                         Predictions
                                     </Button>
-                                    <Button color="inherit" onClick={() => navigate("/add-game")}>
+                                    <Button color="inherit" onClick={() => navigate("/add-game")}
+                                            sx={navButtonStyle("/add-game")}>
                                         Add New Game
                                     </Button>
                                 </>
@@ -86,7 +116,17 @@ const Navbar = () => {
 
                             {/* ProfilePage Picture and Menu */}
                             <IconButton onClick={handleMenuOpen} color="inherit">
-                                <Avatar alt={loggedInUser?.name || "Profile"} src="/src/assets/profile-pic.png"/>
+                                <Avatar alt={loggedInUser?.name || "Profile"} src="/src/assets/player-avatar.png" sx={{
+                                    width: 40,
+                                    height: 40,
+                                    border: '2px solid #FFD700',
+                                    boxShadow: '0 0 8px rgba(255, 215, 0, 0.8)',
+                                    backgroundColor: '#444',
+                                    '&:hover': {
+                                        transform: 'scale(1.1)',
+                                        transition: 'transform 0.2s ease-in-out'
+                                    }
+                                }}/>
                             </IconButton>
 
                             {/* Dropdown Menu */}
@@ -94,22 +134,36 @@ const Navbar = () => {
                                 anchorEl={anchorEl}
                                 open={Boolean(anchorEl)}
                                 onClose={handleMenuClose}
+                                PaperProps={{
+                                    sx: {
+                                        backgroundColor: '#242424',
+                                        border: '1px solid rgba(255, 215, 0, 0.2)',
+                                        boxShadow: '0 4px 15px rgba(255, 215, 0, 0.1)',
+                                        minWidth: '200px',
+                                        mt: 1.5  // Margin from the avatar
+                                    }
+                                }}
+                                transformOrigin={{horizontal: 'right', vertical: 'top'}}
+                                anchorOrigin={{horizontal: 'right', vertical: 'bottom'}}
                             >
-                                <MenuItem onClick={() => navigate("/profile")}>My Profile</MenuItem>
-                                <MenuItem onClick={() => {
-                                    logout(() => navigate("/"));
-                                    handleMenuClose();
-                                }}>
+                                <MenuItem
+                                    onClick={() => {
+                                        logout(() => navigate("/"));
+                                        handleMenuClose();
+                                    }}
+                                    sx={navButtonStyle("/")}
+                                >
                                     Logout
+                                    <LogoutIcon sx={{ml: 1}}/> {/* Add margin-right for spacing */}
                                 </MenuItem>
                             </Menu>
                         </>
                     ) : (
                         <>
-                            <Button color="inherit" onClick={() => login()}>
+                            <Button color="inherit" onClick={() => login()} sx={navButtonStyle("/")}>
                                 Log In
                             </Button>
-                            <Button color="inherit" onClick={() => register()}>
+                            <Button color="inherit" onClick={() => register()} sx={navButtonStyle("/")}>
                                 Sign Up
                             </Button>
                         </>
