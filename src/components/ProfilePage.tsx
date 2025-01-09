@@ -1,103 +1,36 @@
 import {
     Avatar,
     Box,
-    Button,
     Card,
     CardContent,
     CardHeader,
     Chip,
     CircularProgress,
-    Dialog,
-    DialogActions,
-    DialogContent,
-    DialogTitle,
     Divider,
-    FormControl,
     Grid,
-    InputLabel,
     List,
     ListItem,
     ListItemIcon,
     ListItemText,
-    MenuItem,
-    Select,
-    SelectChangeEvent,
-    TextField,
     Typography
 } from "@mui/material";
-// import Grid from "@mui/material/Grid2";
-// import Grid from "@mui/material/Unstable_Grid2";
-import React, {useContext, useEffect, useState} from "react";
+import {useContext, useEffect, useState} from "react";
 import SecurityContext from "../context/SecurityContext.ts";
-import {countries} from "../model/Countries.ts";
-import Game from "../model/Game.ts";
 import playerAvatar from '../assets/player-avatar.png';
-import {useUpdateDemographics, useUserProfile} from "../hooks/useUserProfile.ts";
-import FriendsList from "./FriendList.tsx";
+import FriendsList from "./profile/FriendList.tsx";
+import DemographicPopup from "./profile/DemographicPopup.tsx";
+import {useUserProfile} from "../hooks/useUserProfile.ts";
 
 export const ProfilePage = () => {
     const {loggedInUser, isProfileComplete} = useContext(SecurityContext); // Use SecurityContext to access the loggedInUser
     const {data: userData} = useUserProfile(loggedInUser?.userId);
-    const {updateDemographics} = useUpdateDemographics();
-
     const [isFormOpen, setIsFormOpen] = useState<boolean>(false);
-    const [formData, setFormData] = useState({
-        firstName: "",
-        lastName: "",
-        birthday: "",
-        gender: "",
-        location: "",
-    });
 
     useEffect(() => {
-        if (userData) {
-            setFormData({
-                firstName: userData.firstName || "",
-                lastName: userData.lastName || "",
-                birthday: userData.birthDate || "",
-                gender: userData.gender || "",
-                location: userData.country || "",
-            });
-            setIsFormOpen(!isProfileComplete);
+        if (userData && !isProfileComplete) {
+            setIsFormOpen(true);
         }
     }, [userData, isProfileComplete]);
-
-    const handleFormSubmit = async () => {
-        const {birthday, gender, location} = formData;
-
-        if (!loggedInUser?.userId) {
-            alert("User ID not found.");
-            return;
-        }
-        if (!birthday || !gender || !location) {
-            alert("Please fill all required fields.");
-            return;
-        }
-        try {
-            await updateDemographics({
-                userId: loggedInUser.userId,
-                birthDate: birthday,
-                gender,
-                country: location
-            });
-
-            setIsFormOpen(false);
-            alert("Profile updated successfully!");
-        } catch (error) {
-            alert("Failed to update profile. Please try again." + error);
-        }
-    };
-
-
-    const handleChange = (
-        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement> | SelectChangeEvent<string>
-    ) => {
-        const {name, value} = e.target;
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
-    };
 
     if (!userData) {
         return (
@@ -135,65 +68,12 @@ export const ProfilePage = () => {
             boxSizing: "border-box",
             backgroundColor: "#121212",
         }}>
-            <Dialog open={isFormOpen && !isProfileComplete} maxWidth="sm" fullWidth>
-                <DialogTitle>Complete Your Profile</DialogTitle>
-                <DialogContent>
-                    <Typography variant="body2" style={{marginBottom: "20px"}}>
-                        Please complete the form below to proceed. Your data will remain private and secure.
-                    </Typography>
-                    <TextField
-                        type="text"
-                        label="First Name"
-                        name="firstName"
-                        onChange={handleChange}
-                        value={formData.firstName}
-                        fullWidth
-                        style={{marginBottom: "20px"}}
-                    />
-                    <TextField
-                        type="text"
-                        label="Last Name"
-                        name="lastName"
-                        onChange={handleChange}
-                        value={formData.lastName}
-                        fullWidth
-                        style={{marginBottom: "20px"}}
-                    />
-                    <TextField
-                        type="date"
-                        label="Birthday"
-                        name="birthday"
-                        onChange={handleChange}
-                        value={formData.birthday}
-                        fullWidth
-                        InputLabelProps={{shrink: true}}
-                        style={{marginBottom: "20px"}}
-                    />
-                    <FormControl fullWidth style={{marginBottom: "20px"}}>
-                        <InputLabel>Gender</InputLabel>
-                        <Select name="gender" value={formData.gender} onChange={handleChange}>
-                            <MenuItem value="MALE">MALE</MenuItem>
-                            <MenuItem value="FEMALE">FEMALE</MenuItem>
-                            <MenuItem value="OTHER">OTHER</MenuItem>
-                        </Select>
-                    </FormControl>
-                    <FormControl fullWidth>
-                        <InputLabel>Location</InputLabel>
-                        <Select name="location" value={formData.location} onChange={handleChange}>
-                            {countries.map((country, index) => (
-                                <MenuItem key={index} value={country}>
-                                    {country}
-                                </MenuItem>
-                            ))}
-                        </Select>
-                    </FormControl>
-                </DialogContent>
-                <DialogActions>
-                    <Button variant="contained" color="primary" onClick={handleFormSubmit} fullWidth>
-                        Submit and Continue
-                    </Button>
-                </DialogActions>
-            </Dialog>
+            <DemographicPopup
+                isFormOpen={isFormOpen}
+                setIsFormOpen={setIsFormOpen}
+                userData={userData}
+                isProfileComplete={isProfileComplete}
+            />
 
             <Box sx={{mt: 5, display: 'flex', gap: 4, width: "100%", minWidth: "100vw"}}>
                 <Box sx={{
@@ -205,101 +85,90 @@ export const ProfilePage = () => {
                 }}>
                     <Grid container spacing={5}>
                         <Grid item xs={12} md={6}>
-                            <Card sx={{backgroundColor: "#1f1f1f", color: "#fff"}}>
+                            <Card sx={{
+                                backgroundColor: "#1f1f1f",
+                                color: "#FFD700",
+                                borderRadius: '12px',
+                                boxShadow: '0 4px 15px rgba(0, 0, 0, 0.5)'
+                            }}>
                                 <CardHeader
                                     avatar={
                                         <Avatar
-                                            src={playerAvatar}  //Temporary avatar
-                                            // src={userData.avatar}
+                                            src={playerAvatar}
                                             sx={{
                                                 width: 150,
                                                 height: 150,
-                                                border: "2px solid #fff",
+                                                border: "3px solid #FFD700",
                                             }}
                                         />
                                     }
                                     title={<Typography
-                                        variant="h5">{userData.firstName} {userData.lastName}</Typography>}
+                                        variant="h5" sx={{
+                                        color: "#FFD700",
+                                        fontWeight: "bold"
+                                    }}>{userData.firstName} {userData.lastName}</Typography>}
                                     subheader={
-                                        <Typography sx={{color: "#bbb"}}>
+                                        <Typography sx={{color: "#E5C100"}}>
                                             Email: {userData.email}
                                         </Typography>
                                     }
                                 />
-                                <Divider sx={{backgroundColor: "#444"}}/>
+                                <Divider sx={{backgroundColor: "#FFD700"}}/>
                                 <CardContent>
-                                    <Typography variant="body1">
-                                        {/*<strong>Name:</strong> {userData.firstName} {userData.lastName}<br/>*/}
+                                    <Typography variant="body1" sx={{color: "#fff"}}>
                                         <strong>Gender:</strong> {userData.gender}<br/>
                                         <strong>Birth Date:</strong> {userData.birthDate}<br/>
                                         <strong>Country:</strong> {userData.country}
                                     </Typography>
                                 </CardContent>
-                                <Divider sx={{backgroundColor: "#444"}}/>
                             </Card>
 
-                            <Card sx={{backgroundColor: "#1f1f1f", color: "#fff", marginTop: 3}}>
-                                <CardHeader title="Battleship StatisticsPage"/>
-                                <Divider sx={{backgroundColor: "#444"}}/>
+                            <Card sx={{
+                                backgroundColor: "#1f1f1f",
+                                color: "#FFD700",
+                                borderRadius: '12px',
+                                marginTop: 3,
+                                boxShadow: '0 4px 15px rgba(0, 0, 0, 0.5)'
+                            }}>
+                                <CardHeader title="Game Statistics" sx={{color: "#FFD700", fontWeight: "bold"}}/>
+                                <Divider sx={{backgroundColor: "#FFD700"}}/>
                                 <CardContent>
-                                    {/* Always show the Battleship game stats first */}
-                                    <Typography variant="h6">BattleShip</Typography>
-                                    <Typography variant="body1">
-                                        <strong>Games Played:</strong> {userData.gamesPlayed || 0}
-                                        <br/>
-                                        <strong>Games Won:</strong> {userData.gamesWon || 0}
-                                        <br/>
+                                    <Typography variant="body1" sx={{color: "#fff"}}>
+                                        <strong>Games Played:</strong> {userData.gamesPlayed || 0}<br/>
+                                        <strong>Games Won:</strong> {userData.gamesWon || 0}<br/>
                                         <strong>Rating:</strong> {userData.rating ? userData.rating.toFixed(1) : "N/A"}
                                     </Typography>
                                 </CardContent>
-                                <Divider sx={{backgroundColor: "#444", marginY: 2}}/>
+                            </Card>
+
+                            <Card sx={{
+                                backgroundColor: "#1f1f1f",
+                                color: "#FFD700",
+                                borderRadius: '12px',
+                                marginTop: 3,
+                                boxShadow: '0 4px 15px rgba(0, 0, 0, 0.5)'
+                            }}>
                                 <CardContent>
-                                    <Typography variant="h6" sx={{marginBottom: 2}}>
-                                        Other Games
-                                    </Typography>
-                                    {userData.games && userData.games.length > 0 ? (
-                                        userData.games
-                                            .filter((game: Game) => game.name !== "BattleShip") // Exclude Battleship to avoid duplication
-                                            .map((game: Game, index: number) => (
-                                                <Box
-                                                    key={index}
-                                                    sx={{
-                                                        backgroundColor: "#2c2c2c",
-                                                        borderRadius: "8px",
-                                                        padding: "10px",
-                                                        marginBottom: "10px",
-                                                    }}
-                                                >
-                                                    <Typography variant="subtitle1">{game.name}</Typography>
-                                                    <Typography variant="body2">
-                                                        <strong>Description:</strong> {game.description}
-                                                    </Typography>
-                                                    <Typography variant="body2">
-                                                        <strong>Genre:</strong> {game.genre}
-                                                    </Typography>
-                                                    <Typography variant="body2">
-                                                        <strong>Price:</strong> ${Number(game.price).toFixed(2)}
-                                                    </Typography>
-                                                    <Typography variant="body2">
-                                                        <strong>Age Limit:</strong> {game.ageLimit}+
-                                                    </Typography>
-                                                </Box>
-                                            ))
-                                    ) : (
-                                        <Typography variant="body2" sx={{color: "#ccc"}}>
-                                            No other games found.
-                                        </Typography>
-                                    )}
+                                    <FriendsList
+                                        friends={userData.friends}
+                                        userId={loggedInUser?.userId || ''}
+                                    />
                                 </CardContent>
                             </Card>
                         </Grid>
 
-                        {/* Right Section */}
+
                         <Grid item xs={12} md={6}>
                             {/* Achievements Card */}
-                            <Card sx={{backgroundColor: "#1f1f1f", color: "#fff", marginBottom: 3}}>
-                                <CardHeader title="Game Achievements"/>
-                                <Divider sx={{backgroundColor: "#444"}}/>
+                            <Card sx={{
+                                backgroundColor: "#1f1f1f",
+                                color: "#FFD700",
+                                borderRadius: '12px',
+                                marginBottom: 3,
+                                boxShadow: '0 4px 15px rgba(0, 0, 0, 0.5)'
+                            }}>
+                                <CardHeader title="Game Achievements" sx={{color: "#FFD700", fontWeight: "bold"}}/>
+                                <Divider sx={{backgroundColor: "#FFD700"}}/>
                                 <CardContent>
                                     {userData?.gameAchievements ? (
                                         Object.entries(userData.gameAchievements).map(([gameKey, achievements], index) => {
@@ -309,68 +178,75 @@ export const ProfilePage = () => {
                                             const gameDescription = gameDetails?.[2] || "No description available.";
 
                                             return (
-                                                <Box key={index} sx={{marginBottom: 3}}>
-                                                    <Typography variant="h6" sx={{marginBottom: 1}}>
-                                                        {gameName}
-                                                    </Typography>
-                                                    <Typography variant="body2" sx={{marginBottom: 2}}>
-                                                        {gameDescription}
-                                                    </Typography>
-
-                                                    {/* Unlocked Achievements */}
-                                                    <Typography variant="subtitle1">Unlocked Achievements</Typography>
-                                                    <Box sx={{marginBottom: 2}}>
-                                                        {achievements
-                                                            .filter((achievement) => !achievement.locked)
-                                                            .map((achievement, index) => (
-                                                                <Chip
-                                                                    key={index}
-                                                                    label={achievement.achievementName}
-                                                                    sx={{
-                                                                        backgroundColor: "#4caf50",
-                                                                        color: "#fff",
-                                                                        margin: "5px",
-                                                                    }}
-                                                                />
-                                                            ))}
-                                                        {achievements.filter((achievement) => !achievement.locked).length === 0 && (
-                                                            <Typography variant="body2" sx={{color: "#bbb"}}>
-                                                                No unlocked achievements.
-                                                            </Typography>
-                                                        )}
-                                                    </Box>
-
-                                                    {/* Locked Achievements */}
-                                                    <Typography variant="subtitle1">Locked Achievements</Typography>
-                                                    <List>
-                                                        {achievements
-                                                            .filter((achievement) => achievement.locked)
-                                                            .map((achievement, index) => (
-                                                                <ListItem key={index}>
-                                                                    <ListItemIcon>
-                                                                        <Avatar
-                                                                            sx={{
-                                                                                backgroundColor: "#444",
-                                                                            }}
-                                                                        >
-                                                                            🔒
-                                                                        </Avatar>
-                                                                    </ListItemIcon>
-                                                                    <ListItemText
-                                                                        primary={achievement.achievementName}
+                                                <Card key={index} sx={{
+                                                    marginBottom: 3,
+                                                    backgroundColor: "#1f1f1f",
+                                                    borderRadius: '8px',
+                                                    boxShadow: '0 4px 10px rgba(0, 0, 0, 0.3)'
+                                                }}>
+                                                    <CardContent>
+                                                        <Typography variant="h6"
+                                                                    sx={{marginBottom: 1, color: "#FFD700"}}>
+                                                            {gameName}
+                                                        </Typography>
+                                                        <Divider sx={{backgroundColor: "#FFD700", marginBottom: 2}}/>
+                                                        <Typography variant="body2"
+                                                                    sx={{marginBottom: 2, color: "#fff"}}>
+                                                            {gameDescription}
+                                                        </Typography>
+                                                        <Typography variant="subtitle1" sx={{color: "#4CAF50"}}>Unlocked
+                                                            Achievements</Typography>
+                                                        <Box sx={{marginBottom: 2}}>
+                                                            {achievements
+                                                                .filter((achievement) => !achievement.locked)
+                                                                .map((achievement, index) => (
+                                                                    <Chip
+                                                                        key={index}
+                                                                        label={achievement.achievementName}
                                                                         sx={{
-                                                                            color: "#bbb",
+                                                                            backgroundColor: "#4CAF50",
+                                                                            color: "#fff",
+                                                                            margin: "5px",
+                                                                            fontWeight: "bold"
                                                                         }}
                                                                     />
-                                                                </ListItem>
-                                                            ))}
-                                                        {achievements.filter((achievement) => achievement.locked).length === 0 && (
-                                                            <Typography variant="body2" sx={{color: "#bbb"}}>
-                                                                All achievements unlocked!
-                                                            </Typography>
-                                                        )}
-                                                    </List>
-                                                </Box>
+                                                                ))}
+                                                            {achievements.filter((achievement) => !achievement.locked).length === 0 && (
+                                                                <Typography variant="body2" sx={{color: "#bbb"}}>
+                                                                    No unlocked achievements!
+                                                                </Typography>
+                                                            )}
+                                                        </Box>
+                                                        <Typography variant="subtitle1" sx={{color: "#FF6F61"}}>Locked
+                                                            Achievements</Typography>
+                                                        <List>
+                                                            {achievements
+                                                                .filter((achievement) => achievement.locked)
+                                                                .map((achievement, index) => (
+                                                                    <ListItem key={index}>
+                                                                        <ListItemIcon>
+                                                                            <Avatar
+                                                                                sx={{
+                                                                                    backgroundColor: "#444",
+                                                                                }}
+                                                                            >
+                                                                                🔒
+                                                                            </Avatar>
+                                                                        </ListItemIcon>
+                                                                        <ListItemText
+                                                                            primary={achievement.achievementName}
+                                                                            sx={{color: "#bbb"}}
+                                                                        />
+                                                                    </ListItem>
+                                                                ))}
+                                                            {achievements.filter((achievement) => achievement.locked).length === 0 && (
+                                                                <Typography variant="body2" sx={{color: "#bbb"}}>
+                                                                    No locked achievements!
+                                                                </Typography>
+                                                            )}
+                                                        </List>
+                                                    </CardContent>
+                                                </Card>
                                             );
                                         })
                                     ) : (
@@ -380,13 +256,6 @@ export const ProfilePage = () => {
                                     )}
                                 </CardContent>
                             </Card>
-                        </Grid>
-
-                        <Grid item xs={12} md={6}>
-                            <FriendsList
-                                friends={userData.friends}
-                                userId={loggedInUser?.userId || ''}
-                            />
                         </Grid>
                     </Grid>
                 </Box>

@@ -1,8 +1,9 @@
 import React, {useState} from "react";
-import {Box, Button, CircularProgress, Paper, Rating, TextField, Typography} from "@mui/material";
+import {Box, Paper, Typography} from "@mui/material";
 import {useNavigate} from "react-router-dom";
 import {useUploadAchievements, useUploadGame} from "../hooks/useGames"; // Import the custom hook
-import {CheckCircle2} from "lucide-react";
+import AddGameForm from "./addGame/AddGameForm.tsx";
+import AddAchievementForm from "./addGame/AddAchievementForm.tsx";
 
 const AddGamePage = () => {
     const [formData, setFormData] = useState({
@@ -24,21 +25,6 @@ const AddGamePage = () => {
     const {mutate: uploadAchievements, isPending: isUploadingAchievements} = useUploadAchievements();
     const navigate = useNavigate();
     const [error, setError] = useState<string | null>(null);
-
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const {name, value} = e.target;
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
-    };
-
-    const handleRatingChange = (_event: React.SyntheticEvent, newValue: number | null) => {
-        setFormData((prev) => ({
-            ...prev,
-            rating: newValue || 0,
-        }));
-    };
 
     const handleAchievementsChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         setAchievementsJson(e.target.value);
@@ -112,6 +98,7 @@ const AddGamePage = () => {
         });
     };
 
+
     return (
         <Box
             component="div"
@@ -121,7 +108,7 @@ const AddGamePage = () => {
                 alignItems: "center",
                 minHeight: "100vh",
                 minWidth: "100vw", // Ensures full width
-                padding: "20px",
+                padding: "120px 20px 40px 20px",
                 backgroundColor: "#121212",
                 boxSizing: "border-box",
             }}
@@ -129,179 +116,51 @@ const AddGamePage = () => {
             <Paper
                 elevation={4}
                 sx={{
-                    padding: "32px",
+                    padding: "40px",
                     width: "100%",
-                    maxWidth: "600px",
-                    borderRadius: "12px",
+                    maxWidth: "800px", // Increased from 600px
+                    borderRadius: "16px",
+                    backgroundColor: "#1A1A1A", // Dark theme
+                    border: "1px solid rgba(255, 215, 0, 0.15)", // Subtle gold border
                 }}
             >
                 <Typography
                     variant="h4"
                     textAlign="center"
                     gutterBottom
-                    sx={{color: "#1A1A1A", fontWeight: "bold"}}
+                    sx={{
+                        color: "#FFD700",
+                        fontWeight: "bold",
+                        marginBottom: "32px",
+                        letterSpacing: "0.5px"
+                    }}
                 >
                     Add New Game
                 </Typography>
+
 
                 {error && (
                     <Typography color="error" textAlign="center" mb={2}>
                         {error}
                     </Typography>
                 )}
+                <AddGameForm
+                    formData={formData}
+                    setFormData={setFormData}
+                    handleSubmit={handleSubmit}
+                    isPending={isPending}
+                    isGameAdded={isGameAdded}
+                    error={error}
+                />
 
-                <form onSubmit={handleSubmit} style={{display: "flex", flexDirection: "column", gap: "20px"}}>
-                    <TextField
-                        label="Game Title"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                    />
-                    <TextField
-                        label="Description"
-                        name="description"
-                        multiline
-                        rows={3}
-                        value={formData.description}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                    />
-                    <TextField
-                        label="Genre"
-                        name="genre"
-                        value={formData.genre}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                    />
-                    <TextField
-                        label="Price (€)"
-                        name="price"
-                        type="number"
-                        value={formData.price}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                    />
-                    <TextField
-                        label="Release Date"
-                        name="releaseDate"
-                        type="date"
-                        InputLabelProps={{shrink: true}}
-                        value={formData.releaseDate}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                    />
-
-                    <TextField
-                        label="Age Limit"
-                        name="ageLimit"
-                        type="number"
-                        value={formData.ageLimit}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                    />
-
-                    <TextField
-                        label="Game URL"
-                        name="url"
-                        multiline
-                        value={formData.url}
-                        onChange={handleChange}
-                        fullWidth
-                        required
-                    />
-
-                    <Box display="flex" flexDirection="column" gap={1}>
-                        <Typography variant="body1" fontWeight="bold">
-                            Rating:
-                        </Typography>
-                        <Rating
-                            name="rating"
-                            value={formData.rating}
-                            onChange={handleRatingChange}
-                            precision={0.5}
-                            max={5}
-                        />
-                    </Box>
-                    <Box mt={2} display="flex" justifyContent="center">
-                        <Button
-                            variant="contained"
-                            color={isGameAdded ? "success" : "primary"}
-                            type="submit"
-                            disabled={isPending || isGameAdded}
-                            sx={{
-                                transition: "all 0.3s ease",
-                            }}
-                        >
-                            {isPending ? (
-                                <CircularProgress size={24} color="inherit"/>
-                            ) : isGameAdded ? (
-                                <>
-                                    <CheckCircle2 size={20} style={{marginRight: "8px"}}/>
-                                    Game Added!
-                                </>
-                            ) : (
-                                "Add Game"
-                            )}
-                        </Button>
-                    </Box>
-                    {isGameAdded && (
-                        <Typography
-                            color="success.main"
-                            textAlign="center"
-                            mt={2}
-                            sx={{
-                                animation: "fadeIn 0.5s ease-in",
-                            }}
-                        >
-                            Game added successfully!
-                        </Typography>
-                    )}
-
-                    <Box sx={{mt: 3}}>
-                        <Typography variant="h6" gutterBottom>
-                            Game Achievements
-                        </Typography>
-                        <TextField
-                            label="Achievements JSON"
-                            multiline
-                            rows={6}
-                            value={achievementsJson}
-                            onChange={handleAchievementsChange}
-                            fullWidth
-                            error={!!jsonError}
-                            helperText={jsonError}
-                            placeholder='{"achievements": [{"gameName": "gameName", "name": "achievement name", ...}]}'
-                        />
-                        <Box mt={2} display="flex" justifyContent="flex-end" alignItems="center" gap={2}>
-                            {showSuccess && (
-                                <Box display="flex" alignItems="center" gap={1}>
-                                    <CheckCircle2 className="text-green-500" size={24}/>
-                                    <Typography color="success.main">
-                                        Achievements uploaded successfully!
-                                    </Typography>
-                                </Box>
-                            )}
-                            <Button
-                                variant="outlined"
-                                onClick={handleUploadAchievements}
-                                disabled={isUploadingAchievements || !achievementsJson}
-                            >
-                                {isUploadingAchievements ? (
-                                    <CircularProgress size={24}/>
-                                ) : (
-                                    "Upload Achievements"
-                                )}
-                            </Button>
-                        </Box>
-                    </Box>
-                </form>
+                <AddAchievementForm
+                    achievementsJson={achievementsJson}
+                    handleAchievementsChange={handleAchievementsChange}
+                    handleUploadAchievements={handleUploadAchievements}
+                    isUploadingAchievements={isUploadingAchievements}
+                    jsonError={jsonError}
+                    showSuccess={showSuccess}
+                />
             </Paper>
         </Box>
     );

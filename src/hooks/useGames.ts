@@ -6,7 +6,7 @@ import {
     fetchPurchasedGames,
     uploadAchievements,
     uploadGameMetadata
-} from "../services/backend";
+} from "../services/game/gameService.ts";
 import {useAuth} from "./useAuth.ts";
 
 export function useGames() {
