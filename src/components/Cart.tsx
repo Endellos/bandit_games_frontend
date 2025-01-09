@@ -7,6 +7,8 @@ import {loadStripe} from '@stripe/stripe-js';
 import {Elements} from '@stripe/react-stripe-js';
 import {StripePaymentForm} from "./StripePaymentForm.tsx";
 import {useNavigate} from 'react-router-dom';
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 
 
 // Initialize stripe outside of component to avoid recreating it
@@ -50,15 +52,31 @@ export const Cart = () => {
                 bgcolor: "background.default"
             }}
         >
+            <Typography
+                variant="h4"
+                style={{
+                    marginBottom: "20px",
+                    textAlign: "center",
+                    fontWeight: "bold",
+                    color: "primary.main",  // Add brand color
+                    fontFamily: "'Roboto', sans-serif",  // More modern font
+                }}
+            >
+                Your Shopping Cart {/* More personalized title */}
+            </Typography>
+
             {cart.length === 0 ? (
                 <Box
                     sx={{
                         display: "flex",
+                        flexDirection: "column",  // Changed to column
                         justifyContent: "center",
                         alignItems: "center",
-                        height: "100%"
+                        height: "100%",
+                        gap: 2  // Add spacing between elements
                     }}
                 >
+                    <ShoppingCartIcon sx={{fontSize: 60, color: 'text.secondary', mb: 2}}/>
                     <Typography variant="h6" color="text.secondary">
                         Your cart is empty
                     </Typography>
@@ -75,23 +93,38 @@ export const Cart = () => {
                                     justifyContent: "space-between",
                                     alignItems: "center",
                                     mb: 2,
-                                    p: 1.25,
-                                    borderRadius: 1
+                                    p: 2,  // Increased padding
+                                    borderRadius: 2,  // More rounded corners
+                                    transition: 'transform 0.2s, box-shadow 0.2s',  // Add hover effect
+                                    '&:hover': {
+                                        transform: 'translateY(-2px)',
+                                        boxShadow: 4
+                                    }
                                 }}
                             >
-                                <Box>
-                                    <Typography variant="h6">
-                                        {game.name}
-                                    </Typography>
-                                    <Typography variant="body2" color="text.secondary">
-                                        {game.price}
-                                    </Typography>
+                                <Box sx={{display: 'flex', alignItems: 'center', gap: 2}}>
+                                    <Box>
+                                        <Typography variant="h6" sx={{fontWeight: 'medium'}}>
+                                            {game.name}
+                                        </Typography>
+                                        <Typography variant="body2" color="primary.main" sx={{fontWeight: 'bold'}}>
+                                            {game.price}
+                                        </Typography>
+                                    </Box>
                                 </Box>
                                 <Button
                                     variant="outlined"
                                     color="error"
                                     size="small"
+                                    startIcon={<DeleteOutlineIcon/>}  // Add icon
                                     onClick={() => removeFromCart?.(game.id)}
+                                    sx={{
+                                        borderRadius: 2,
+                                        '&:hover': {
+                                            backgroundColor: 'error.light',
+                                            color: 'white'
+                                        }
+                                    }}
                                 >
                                     Remove
                                 </Button>
@@ -106,7 +139,8 @@ export const Cart = () => {
                             borderRadius: "10px",
                             bgcolor: "background.paper",
                             position: "sticky",
-                            bottom: 0
+                            bottom: 0,
+                            boxShadow: theme => `0 -4px 20px ${theme.palette.divider}`  // Subtle shadow
                         }}
                     >
                         <Typography
@@ -114,7 +148,8 @@ export const Cart = () => {
                             sx={{
                                 textAlign: "center",
                                 fontWeight: "bold",
-                                mb: 2.5
+                                mb: 2.5,
+                                color: 'primary.main'  // Brand color
                             }}
                         >
                             Total: ${total.toFixed(2)}
@@ -128,10 +163,14 @@ export const Cart = () => {
                             onClick={() => setIsPaymentOpen(true)}
                             sx={{
                                 py: 1.5,
-                                fontSize: "1rem",
+                                fontSize: "1.1rem",
                                 fontWeight: "bold",
-                                borderRadius: 1,
-                                textTransform: "none"
+                                borderRadius: 2,
+                                textTransform: "none",
+                                boxShadow: 4,
+                                '&:hover': {
+                                    boxShadow: 6
+                                }
                             }}
                         >
                             Proceed to Payment
