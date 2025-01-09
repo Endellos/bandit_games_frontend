@@ -3,6 +3,7 @@ import {useNavigate} from "react-router-dom";
 import {AppBar, Avatar, Box, Button, IconButton, Menu, MenuItem, Toolbar, Typography} from "@mui/material";
 import SecurityContext from "../context/SecurityContext.ts";
 import logo from '../assets/logo.png';
+import LogoutIcon from '@mui/icons-material/Logout';
 
 const Navbar = () => {
     const navigate = useNavigate();
@@ -115,7 +116,17 @@ const Navbar = () => {
 
                             {/* ProfilePage Picture and Menu */}
                             <IconButton onClick={handleMenuOpen} color="inherit">
-                                <Avatar alt={loggedInUser?.name || "Profile"} src="/src/assets/profile-pic.png"/>
+                                <Avatar alt={loggedInUser?.name || "Profile"} src="/src/assets/player-avatar.png" sx={{
+                                    width: 40,
+                                    height: 40,
+                                    border: '2px solid #FFD700',
+                                    boxShadow: '0 0 8px rgba(255, 215, 0, 0.8)',
+                                    backgroundColor: '#444',
+                                    '&:hover': {
+                                        transform: 'scale(1.1)',
+                                        transition: 'transform 0.2s ease-in-out'
+                                    }
+                                }}/>
                             </IconButton>
 
                             {/* Dropdown Menu */}
@@ -136,12 +147,6 @@ const Navbar = () => {
                                 anchorOrigin={{horizontal: 'right', vertical: 'bottom'}}
                             >
                                 <MenuItem
-                                    onClick={() => navigate("/profile")}
-                                    sx={navButtonStyle("/profile")}
-                                >
-                                    My Profile
-                                </MenuItem>
-                                <MenuItem
                                     onClick={() => {
                                         logout(() => navigate("/"));
                                         handleMenuClose();
@@ -149,6 +154,7 @@ const Navbar = () => {
                                     sx={navButtonStyle("/")}
                                 >
                                     Logout
+                                    <LogoutIcon sx={{ml: 1}}/> {/* Add margin-right for spacing */}
                                 </MenuItem>
                             </Menu>
                         </>

@@ -1,7 +1,7 @@
 import {Avatar, Box, Button, Card, CardContent, CircularProgress, TextField, Typography} from "@mui/material";
 import {useMemo, useState} from "react";
-import {useFriendManagement} from "../hooks/useFriendManagement.ts";
-import Friend from "../model/Friend.ts";
+import {useFriendManagement} from "../../hooks/useFriendManagement.ts";
+import Friend from "../../model/Friend.ts";
 
 const FriendSearch = ({userId, friends}: { userId: string, friends: Friend[] }) => {
     const [searchQuery, setSearchQuery] = useState('');
@@ -38,11 +38,13 @@ const FriendSearch = ({userId, friends}: { userId: string, friends: Friend[] }) 
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Search friend by username"
                         sx={{
-                            backgroundColor: '#2c2c2c',
+                            backgroundColor: '#1f1f1f',
                             input: {color: '#fff'},
                             '& .MuiOutlinedInput-root': {
-                                '& fieldset': {borderColor: '#444'},
-                                '&:hover fieldset': {borderColor: '#666'},
+                                '& fieldset': {borderColor: '#FFD700'},
+                                '&:hover fieldset': {borderColor: '#E5C100'},
+                                '&.Mui-focused fieldset': {borderColor: '#FFD700', boxShadow: '0 0 5px #FFD700'}
+
                             }
                         }}
                     />
@@ -50,9 +52,16 @@ const FriendSearch = ({userId, friends}: { userId: string, friends: Friend[] }) 
                         variant="contained"
                         type="submit"
                         disabled={isSearching}
-                        sx={{minWidth: '100px'}}
+                        sx={{
+                            backgroundColor: '#FFD700',
+                            color: '#000',
+                            '&:hover': {
+                                backgroundColor: '#E5C100'
+                            },
+                            minWidth: '100px'
+                        }}
                     >
-                        {isSearching ? <CircularProgress size={24}/> : 'Search'}
+                        {isSearching ? <CircularProgress size={24} sx={{color: '#000'}}/> : 'Search'}
                     </Button>
                 </Box>
             </form>
@@ -64,13 +73,18 @@ const FriendSearch = ({userId, friends}: { userId: string, friends: Friend[] }) 
             )}
 
             {searchResult && (
-                <Card sx={{backgroundColor: '#2c2c2c', mb: 2}}>
+                <Card sx={{
+                    backgroundColor: '#1f1f1f',
+                    mb: 3,
+                    borderRadius: '8px',
+                    boxShadow: '0 4px 10px rgba(0, 0, 0, 0.3)'
+                }}>
                     <CardContent sx={{display: 'flex', alignItems: 'center', gap: 2}}>
                         <Avatar sx={{bgcolor: '#444'}}>
                             {searchResult.username?.[0]?.toUpperCase()}
                         </Avatar>
                         <Box sx={{flex: 1}}>
-                            <Typography color="white">{searchResult.username}</Typography>
+                            <Typography color="white" sx={{fontWeight: 'bold'}}>{searchResult.username}</Typography>
                             <Typography color="#bbb" variant="body2">
                                 {searchResult.country}
                             </Typography>
@@ -92,7 +106,13 @@ const FriendSearch = ({userId, friends}: { userId: string, friends: Friend[] }) 
                         ) : (
                             <Button
                                 variant="contained"
-                                color="primary"
+                                sx={{
+                                    backgroundColor: '#4CAF50',
+                                    color: '#fff',
+                                    '&:hover': {
+                                        backgroundColor: '#45A049'
+                                    }
+                                }}
                                 onClick={() => handleAddFriend(searchResult.userId)}
                                 disabled={isAddingFriend}
                             >
