@@ -27,6 +27,17 @@ const AddGamePage = () => {
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const {name, value} = e.target;
+        if (name === 'releaseDate') {
+            // Convert input date to timestamp for validation
+            const inputDate = new Date(value).getTime();
+            const minDate = new Date('1970-01-01').getTime();
+            const maxDate = new Date('2030-12-31').getTime();
+
+            // Check if date is within valid range
+            if (inputDate < minDate || inputDate > maxDate) {
+                return; // Don't update if date is invalid
+            }
+        }
         setFormData((prev) => ({
             ...prev,
             [name]: value,
@@ -112,6 +123,32 @@ const AddGamePage = () => {
         });
     };
 
+    const textFieldStyle = {
+        '& .MuiOutlinedInput-root': {
+            backgroundColor: 'rgba(255, 215, 0, 0.05)',  // Subtle gold background
+            '& fieldset': {
+                borderColor: 'rgba(255, 215, 0, 0.3)',
+            },
+            '&:hover fieldset': {
+                borderColor: 'rgba(255, 215, 0, 0.5)',
+            },
+            '&.Mui-focused fieldset': {
+                borderColor: '#FFD700',
+            },
+        },
+        '& .MuiInputLabel-root': {
+            color: '#FFD700',
+            '&.Mui-focused': {
+                color: '#FFD700'  // Keep gold color when focused
+            }
+        },
+        '& .MuiInputBase-input': {
+            color: '#FFFFFF',
+        },
+        mb: 2
+    };
+
+
     return (
         <Box
             component="div"
@@ -121,7 +158,7 @@ const AddGamePage = () => {
                 alignItems: "center",
                 minHeight: "100vh",
                 minWidth: "100vw", // Ensures full width
-                padding: "20px",
+                padding: "120px 20px 40px 20px",
                 backgroundColor: "#121212",
                 boxSizing: "border-box",
             }}
@@ -129,20 +166,28 @@ const AddGamePage = () => {
             <Paper
                 elevation={4}
                 sx={{
-                    padding: "32px",
+                    padding: "40px",
                     width: "100%",
-                    maxWidth: "600px",
-                    borderRadius: "12px",
+                    maxWidth: "800px", // Increased from 600px
+                    borderRadius: "16px",
+                    backgroundColor: "#1A1A1A", // Dark theme
+                    border: "1px solid rgba(255, 215, 0, 0.15)", // Subtle gold border
                 }}
             >
                 <Typography
                     variant="h4"
                     textAlign="center"
                     gutterBottom
-                    sx={{color: "#1A1A1A", fontWeight: "bold"}}
+                    sx={{
+                        color: "#FFD700",
+                        fontWeight: "bold",
+                        marginBottom: "32px",
+                        letterSpacing: "0.5px"
+                    }}
                 >
                     Add New Game
                 </Typography>
+
 
                 {error && (
                     <Typography color="error" textAlign="center" mb={2}>
@@ -158,6 +203,7 @@ const AddGamePage = () => {
                         onChange={handleChange}
                         fullWidth
                         required
+                        sx={textFieldStyle}
                     />
                     <TextField
                         label="Description"
@@ -168,6 +214,8 @@ const AddGamePage = () => {
                         onChange={handleChange}
                         fullWidth
                         required
+                        sx={textFieldStyle}
+
                     />
                     <TextField
                         label="Genre"
@@ -176,6 +224,8 @@ const AddGamePage = () => {
                         onChange={handleChange}
                         fullWidth
                         required
+                        sx={textFieldStyle}
+
                     />
                     <TextField
                         label="Price (€)"
@@ -185,6 +235,8 @@ const AddGamePage = () => {
                         onChange={handleChange}
                         fullWidth
                         required
+                        sx={textFieldStyle}
+
                     />
                     <TextField
                         label="Release Date"
@@ -195,6 +247,8 @@ const AddGamePage = () => {
                         onChange={handleChange}
                         fullWidth
                         required
+                        sx={textFieldStyle}
+
                     />
 
                     <TextField
@@ -205,6 +259,8 @@ const AddGamePage = () => {
                         onChange={handleChange}
                         fullWidth
                         required
+                        sx={textFieldStyle}
+
                     />
 
                     <TextField
@@ -215,10 +271,29 @@ const AddGamePage = () => {
                         onChange={handleChange}
                         fullWidth
                         required
+                        sx={textFieldStyle}
+
                     />
 
-                    <Box display="flex" flexDirection="column" gap={1}>
-                        <Typography variant="body1" fontWeight="bold">
+                    <Box
+                        sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: 1,
+                            padding: "16px",
+                            backgroundColor: 'rgba(255, 215, 0, 0.05)',
+                            borderRadius: '8px',
+                            border: '1px solid rgba(255, 215, 0, 0.15)'
+                        }}
+                    >
+                        <Typography
+                            variant="body1"
+                            sx={{
+                                color: '#FFD700',
+                                fontWeight: "bold",
+                                fontSize: '1.1rem'
+                            }}
+                        >
                             Rating:
                         </Typography>
                         <Rating
@@ -227,20 +302,40 @@ const AddGamePage = () => {
                             onChange={handleRatingChange}
                             precision={0.5}
                             max={5}
+                            sx={{
+                                '& .MuiRating-iconFilled': {
+                                    color: '#FFD700',
+                                },
+                                '& .MuiRating-iconEmpty': {
+                                    color: 'rgba(255, 215, 0, 0.3)'
+                                },
+                                '& .MuiRating-iconHover': {
+                                    color: '#E5C100',
+                                }
+                            }}
                         />
                     </Box>
-                    <Box mt={2} display="flex" justifyContent="center">
+
+                    <Box sx={{display: "flex", justifyContent: "center", mt: 2}}>
                         <Button
                             variant="contained"
-                            color={isGameAdded ? "success" : "primary"}
                             type="submit"
                             disabled={isPending || isGameAdded}
                             sx={{
-                                transition: "all 0.3s ease",
+                                backgroundColor: isGameAdded ? '#4CAF50' : '#FFD700',
+                                color: '#000000',
+                                padding: '12px 40px',
+                                fontSize: '1.1rem',
+                                fontWeight: 'bold',
+                                '&:hover': {
+                                    backgroundColor: isGameAdded ? '#45a049' : '#E5C100',
+                                    transform: 'translateY(-2px)',
+                                },
+                                transition: 'all 0.3s ease',
                             }}
                         >
                             {isPending ? (
-                                <CircularProgress size={24} color="inherit"/>
+                                <CircularProgress size={24} sx={{color: '#000000'}}/>
                             ) : isGameAdded ? (
                                 <>
                                     <CheckCircle2 size={20} style={{marginRight: "8px"}}/>
@@ -264,8 +359,20 @@ const AddGamePage = () => {
                         </Typography>
                     )}
 
-                    <Box sx={{mt: 3}}>
-                        <Typography variant="h6" gutterBottom>
+                    <Box sx={{
+                        mt: 3,
+                        padding: "24px",
+                        borderRadius: '12px',
+                        border: '1px solid rgba(255, 215, 0, 0.15)'
+                    }}>
+                        <Typography
+                            variant="h6"
+                            sx={{
+                                color: '#FFD700',
+                                fontWeight: 'bold',
+                                mb: 2
+                            }}
+                        >
                             Game Achievements
                         </Typography>
                         <TextField
@@ -278,6 +385,8 @@ const AddGamePage = () => {
                             error={!!jsonError}
                             helperText={jsonError}
                             placeholder='{"achievements": [{"gameName": "gameName", "name": "achievement name", ...}]}'
+                            sx={textFieldStyle}
+
                         />
                         <Box mt={2} display="flex" justifyContent="flex-end" alignItems="center" gap={2}>
                             {showSuccess && (
@@ -289,16 +398,33 @@ const AddGamePage = () => {
                                 </Box>
                             )}
                             <Button
-                                variant="outlined"
+                                variant="contained"
                                 onClick={handleUploadAchievements}
                                 disabled={isUploadingAchievements || !achievementsJson}
+                                sx={{
+                                    backgroundColor: '#FFD700',
+                                    color: '#000000',
+                                    padding: '10px 24px',
+                                    fontSize: '1rem',
+                                    fontWeight: 'bold',
+                                    '&:hover': {
+                                        backgroundColor: '#E5C100',
+                                        transform: 'translateY(-2px)',
+                                    },
+                                    '&.Mui-disabled': {
+                                        backgroundColor: 'rgba(255, 215, 0, 0.3)',
+                                        color: 'rgba(0, 0, 0, 0.5)'
+                                    },
+                                    transition: 'all 0.2s ease',
+                                }}
                             >
                                 {isUploadingAchievements ? (
-                                    <CircularProgress size={24}/>
+                                    <CircularProgress size={24} sx={{color: '#000000'}}/>
                                 ) : (
                                     "Upload Achievements"
                                 )}
                             </Button>
+
                         </Box>
                     </Box>
                 </form>
