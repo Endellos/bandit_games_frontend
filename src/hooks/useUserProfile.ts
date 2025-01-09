@@ -1,6 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
 import UserData from '../model/UserData';
-import {fetchUserProfile, updateUserDemographics} from '../services/backend';
+import {fetchUserProfile, updateUserDemographics} from '../services/user/userService.ts';
 
 type DemographicsUpdate = Pick<UserData, 'userId' | 'birthDate' | 'gender' | 'country'>;
 

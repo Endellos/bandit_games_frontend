@@ -1,7 +1,7 @@
 // Create a new file: hooks/useFriendManagement.ts
 
 import {useMutation, useQueryClient} from "@tanstack/react-query";
-import {addFriend, removeFriend, searchUserByUsername} from '../services/backend';
+import {addFriend, removeFriend, searchUserByUsername} from '../services/user/friendService.ts';
 import {useState} from 'react';
 
 export const useFriendManagement = (userId: string) => {

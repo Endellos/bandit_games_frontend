@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {useMutation, useQueryClient} from '@tanstack/react-query';
-import {addGameToLibrary, confirmGamePurchase, createPaymentIntent} from '../services/backend';
+import {addGameToLibrary, confirmGamePurchase, createPaymentIntent} from '../services/game/paymentService.ts';
 import {stripePromise} from '../services/stripe';
 import {PaymentMethod} from '@stripe/stripe-js';
 
