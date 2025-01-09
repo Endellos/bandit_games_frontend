@@ -66,17 +66,33 @@ const StorePage = () => {
             {/* View Cart Button */}
             <Fab
                 variant="extended"
-                onClick={() => setCartOpen(true)} // Open the drawer
-                color="primary"
-                style={{
+                onClick={() => setCartOpen(true)}
+                sx={{
                     position: "fixed",
-                    top: "100px",
+                    top: "110px",
                     right: "20px",
                     zIndex: 1000,
+                    backgroundColor: '#FFD700',
+                    color: '#000000',
+                    padding: '0 20px',
+                    transition: 'all 0.3s ease',
+                    boxShadow: '0 4px 10px rgba(255, 215, 0, 0.3)',
+                    '&:hover': {
+                        backgroundColor: '#E5C100',
+                        transform: 'translateY(-2px)',
+                        boxShadow: '0 6px 15px rgba(255, 215, 0, 0.4)',
+                    },
+                    '& .MuiSvgIcon-root': {
+                        marginRight: '8px',
+                        fontSize: '20px'
+                    },
+                    fontWeight: 'bold',
+                    letterSpacing: '0.5px',
+                    fontSize: '1rem'
                 }}
             >
-                <ShoppingCartIcon style={{marginRight: "8px"}}/>
-                Cart
+                <ShoppingCartIcon/>
+                CART
             </Fab>
 
             {/* Drawer for the Cart */}
